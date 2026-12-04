@@ -76,24 +76,7 @@ Deno.serve(async (request: Request) => {
     },
   });
 
-  const { error: progressError } = await adminClient
-      .from('progress')
-      .delete()
-      .eq('user_id', user.id);
-
-  if (progressError) {
-    return new Response(
-      JSON.stringify({ error: progressError.message }),
-      {
-        status: 500,
-        headers: {
-          ...corsHeaders,
-          'Content-Type': 'application/json',
-        },
-      },
-    );
-  }
-
+  // The database cascades this deletion to the user's profile and progress.
   const { error: deleteError } = await adminClient.auth.admin.deleteUser(
     user.id,
   );
