@@ -51,7 +51,7 @@ Le app include actualmente:
 * quiz rapide e repaso rapide con audio de pronunciation super parolas e phrases
 * dialogos, construction e reformulation de phrases, comprehension del lecturas, phrases a completar e dictato con le audios existente
 * registro interne local de tentativas e adjutas pro le practica
-* jocos como le sopa de litteras con audio quando on toca le parola
+* quatro jocos de vocabulario — Memotest, Anagrammas, Ver o false? e Cerca de parolas
 * synchronization de progresso con Supabase quando le usator aperi session
 * deletion de conto con passos de confirmation pro evitar deletion accidental
 * supporto pro web, Android, iOS e macOS ab le mesme base de codice
@@ -98,6 +98,14 @@ Pro mesurar le carga initial, le recercas e le salveguarda de un responsa in un 
 * Un sincere gratias a tote illes qui contribue a meliorar iste repositorio con lor suggestiones e aportes.
 * Un regratiamento special a Jacinto Jay Bowks pro su valorose collaboration e supporto al projecto.
 
+
+### Jocos de vocabulario
+
+In `/jocos` on pote eliger un de quatro jocos. In **Memotest** on cerca 4, 6 o 8 pares de cartas. Cata parola in Interlingua forma un par con su traduction. Un vice per partita on pote vider tote le cartas durante tres secundas.
+
+In **Anagrammas** on ordina le litteras de cinque parolas. In **Ver o false?** on judica octo traductiones per le buttones o per glissar le carta al dextra (ver) o al sinistra (false). Iste tres jocos usa le lingua seligite in Config. In **Cerca de parolas** on pote ancora audir le parolas per toccar los. Le ligamine `/jocos/wordsearch` remane valide.
+
+Pro verificar le jocos, executa `flutter test test/games_test.dart test/anagrams_test.dart test/true_false_test.dart` in `flutter_app/`.
 
 ### Dialogos in quatro turnos
 

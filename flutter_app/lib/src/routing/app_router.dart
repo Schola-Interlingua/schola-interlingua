@@ -7,6 +7,7 @@ import '../screens/course_screen.dart';
 import '../screens/conversations_screen.dart';
 import '../screens/decks_screen.dart';
 import '../screens/home_screen.dart';
+import '../screens/games_screen.dart';
 import '../screens/guided_session_screen.dart';
 import '../screens/lesson_screen.dart';
 import '../screens/login_screen.dart';
@@ -15,7 +16,6 @@ import '../screens/reading_screen.dart';
 import '../screens/scaffold/app_shell.dart';
 import '../screens/settings_screen.dart';
 import '../screens/srs_review_screen.dart';
-import '../screens/wordsearch_screen.dart';
 
 final class AppRouter {
   static Widget _withShell(Widget child) => AppShell(child: child);
@@ -160,11 +160,14 @@ final class AppRouter {
       // Keep old bookmarks usable after retiring the assistant.
       GoRoute(path: '/chat', redirect: (_, _) => '/'),
       GoRoute(
-        path: '/jocos/wordsearch',
-        builder: (BuildContext context, GoRouterState state) {
-          return _withShell(const WordsearchScreen());
-        },
+        path: '/jocos',
+        builder: (context, state) => _withShell(const GamesScreen()),
       ),
+      for (final game in CourseGame.values)
+        GoRoute(
+          path: game.path,
+          builder: (context, state) => _withShell(GameScreen(game: game)),
+        ),
     ],
   );
 }

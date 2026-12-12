@@ -1,0 +1,15 @@
+const Map<String, String> languageLabels = <String, String>{
+  'es': 'Español',
+  'en': 'English',
+  'ru': 'Русский',
+  'de': 'Deutsch',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'la': 'Lingua Latina',
+  'eo': 'Esperanto',
+  'pt': 'Português',
+  'zh': '中文',
+  'ja': '日本語',
+  'ca': 'Català',
+  'ko': '한국어',
+};

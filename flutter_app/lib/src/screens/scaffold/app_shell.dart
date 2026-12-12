@@ -28,7 +28,9 @@ class _AppShellState extends State<AppShell> {
         final wide = constraints.maxWidth >= 900;
         final path = GoRouterState.of(context).uri.path;
         final double maxWidth = switch (path) {
-          '/review' || '/practica' || '/settings' || '/jocos/wordsearch' => 800,
+          '/review' || '/practica' || '/settings' => 800,
+          '/jocos' => 1040,
+          _ when path.startsWith('/jocos/') => 800,
           _ when path.endsWith('/quiz') || path.startsWith('/appendix/') => 800,
           _ => 1120,
         };
@@ -233,7 +235,7 @@ class _Navigation extends StatelessWidget {
       const _NavItemData(
         label: 'Jocos',
         icon: Icons.extension_rounded,
-        route: '/jocos/wordsearch',
+        route: '/jocos',
       ),
       const _NavItemData(
         label: 'Config',
@@ -268,8 +270,7 @@ class _Navigation extends StatelessWidget {
                       location.startsWith('/session/') ||
                       location.startsWith('/reading/') ||
                       location.startsWith('/appendix/'))) ||
-              (item.route == '/jocos/wordsearch' &&
-                  location.startsWith('/jocos')) ||
+              (item.route == '/jocos' && location.startsWith('/jocos')) ||
               (item.route == '/settings' && location.startsWith('/settings'));
           return Expanded(
             child: Padding(

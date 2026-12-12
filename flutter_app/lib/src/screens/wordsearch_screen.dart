@@ -374,14 +374,8 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Center(
-            child: MeaningRichText(
-              text: 'Cerca de parolas',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ),
-          const SizedBox(height: 24),
           ExpansionTile(
+            key: const PageStorageKey('wordsearch-instructions'),
             title: const Text('Instructiones'),
             leading: const Icon(Icons.help_outline_rounded),
             shape: const Border(),

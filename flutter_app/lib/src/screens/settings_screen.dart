@@ -3,25 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../app_state.dart';
+import '../data/language_labels.dart';
 import '../services/anki_export_manifest.dart';
 import '../services/deck_download.dart';
 import '../theme/app_theme.dart';
-
-const Map<String, String> _languageLabels = <String, String>{
-  'es': 'Español',
-  'en': 'English',
-  'ru': 'Русский',
-  'de': 'Deutsch',
-  'fr': 'Français',
-  'it': 'Italiano',
-  'la': 'Lingua Latina',
-  'eo': 'Esperanto',
-  'pt': 'Português',
-  'zh': '中文',
-  'ja': '日本語',
-  'ca': 'Català',
-  'ko': '한국어',
-};
 
 const List<_FooterLinkData> _footerLinks = <_FooterLinkData>[
   _FooterLinkData(
@@ -128,7 +113,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       controller.selectedLanguage,
     );
     final String selectedLanguageLabel =
-        _languageLabels[controller.selectedLanguage] ??
+        languageLabels[controller.selectedLanguage] ??
         controller.selectedLanguage;
 
     return Column(
@@ -160,7 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Wrap(
                 spacing: 10,
                 runSpacing: 10,
-                children: _languageLabels.entries.map((
+                children: languageLabels.entries.map((
                   MapEntry<String, String> entry,
                 ) {
                   final bool selected =
