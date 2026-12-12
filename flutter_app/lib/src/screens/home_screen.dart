@@ -1,3 +1,4 @@
+import '../widgets/continue_learning.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
@@ -31,22 +32,215 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    const gap = SizedBox(height: 16);
+    const tools = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: const <Widget>[
+      children: [
         _InlineVocabSearch(),
-        SizedBox(height: 24),
+        gap,
         _TextReaderCard(),
-        SizedBox(height: 24),
-        _ProgressCard(),
-        SizedBox(height: 16),
-        _SrsOverviewCard(),
-        SizedBox(height: 24),
-        _QuickReviewCard(),
-        SizedBox(height: 24),
+        gap,
         _AccessCard(),
       ],
+    );
+    const progress = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ProgressCard(),
+        gap,
+        _QuickReviewCard(),
+        gap,
+        _SrsOverviewCard(),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const _Welcome(),
+        gap,
+        const _Shortcuts(),
+        gap,
+        if (wide)
+          const Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 6, child: tools),
+              SizedBox(width: 20),
+              Expanded(flex: 4, child: progress),
+            ],
+          )
+        else ...const [
+          _InlineVocabSearch(),
+          gap,
+          _TextReaderCard(),
+          gap,
+          progress,
+          gap,
+          _AccessCard(),
+        ],
+      ],
+    );
+  }
+}
+
+class _Welcome extends StatelessWidget {
+  const _Welcome();
+  @override
+  Widget build(BuildContext context) {
+    final narrow = MediaQuery.sizeOf(context).width < 600;
+    return Container(
+      constraints: BoxConstraints(minHeight: narrow ? 172 : 246),
+
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        color: AppTheme.primary,
+        image: const DecorationImage(
+          image: AssetImage('assets/images/course/riviera.webp'),
+          fit: BoxFit.cover,
+          alignment: Alignment(.24, -.45),
+        ),
+      ),
+      child: Container(
+        alignment: Alignment.centerLeft,
+        padding: EdgeInsets.all(narrow ? 20 : 36),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          gradient: LinearGradient(
+            colors: const [
+              Color(0xF5092850),
+              Color(0xB90A315B),
+              Color(0x000B2952),
+            ],
+            stops: [0, narrow ? .39 : .23, narrow ? .88 : .62],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Salute!',
+              style: TextStyle(
+                fontSize: narrow ? 34 : 46,
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+                letterSpacing: -1,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Tu session guidate',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 18),
+            const ContinueLearning(featured: true),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Shortcuts extends StatelessWidget {
+  const _Shortcuts();
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= 980;
+        return Row(
+          children: [
+            for (final entry in const [
+              ('Curso', Icons.school_rounded, Color(0xFF165EBA), '/course'),
+              (
+                'Practica',
+                Icons.psychology_alt_rounded,
+                Color(0xFF00796B),
+                '/practica',
+              ),
+              ('Dialogos', Icons.forum_rounded, Color(0xFFAC580C), '/dialogos'),
+              ('Decks', Icons.style_rounded, Color(0xFF7045BA), '/decks'),
+              (
+                'Favoritos',
+                Icons.favorite_rounded,
+                Color(0xFFCA375B),
+                '/decks/favorites',
+              ),
+            ]) ...[
+              if (entry.$4 != '/course')
+                SizedBox(width: constraints.maxWidth < 400 ? 5 : 10),
+              Expanded(
+                child: Material(
+                  color: AppTheme.cardColor(context),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: AppTheme.borderColor(context)),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => context.push(entry.$4),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: wide ? 16 : 10,
+                        horizontal: wide ? 14 : 4,
+                      ),
+                      child: Flex(
+                        direction: wide ? Axis.horizontal : Axis.vertical,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CircleAvatar(
+                            radius: wide ? 20 : 16,
+                            backgroundColor: entry.$3.withValues(alpha: .13),
+                            child: Icon(
+                              entry.$2,
+                              size: wide ? 23 : 19,
+                              color:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? Color.lerp(entry.$3, Colors.white, .46)
+                                  : entry.$3,
+                            ),
+                          ),
+                          const SizedBox(width: 12, height: 5),
+                          if (wide)
+                            Expanded(
+                              child: Text(
+                                entry.$1,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            )
+                          else
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                entry.$1,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          if (wide) ...[
+                            const Icon(Icons.chevron_right_rounded, size: 20),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }
@@ -95,7 +289,7 @@ class _InlineVocabSearch extends StatefulWidget {
 
 class _InlineVocabSearchState extends State<_InlineVocabSearch> {
   final TextEditingController _controller = TextEditingController();
-  String _query = '';
+  final _query = ValueNotifier<String>('');
   VocabSearchIndex? _searchIndex;
   List<Map<String, String>>? _indexedItems;
   int _indexedCount = -1;
@@ -103,6 +297,7 @@ class _InlineVocabSearchState extends State<_InlineVocabSearch> {
 
   @override
   void dispose() {
+    _query.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -114,20 +309,6 @@ class _InlineVocabSearchState extends State<_InlineVocabSearch> {
     final String language =
         _languageLabels[controller.selectedLanguage] ??
         controller.selectedLanguage;
-    final bool showResults = _query.trim().isNotEmpty;
-    final items = controller.allVocabItems;
-    if (showResults &&
-        (!identical(_indexedItems, items) ||
-            _indexedCount != items.length ||
-            _indexedLanguage != controller.selectedLanguage)) {
-      _searchIndex = VocabSearchIndex(items, controller.selectedLanguage);
-      _indexedItems = items;
-      _indexedCount = items.length;
-      _indexedLanguage = controller.selectedLanguage;
-    }
-    final List<VocabSearchResult> results = showResults
-        ? _searchIndex!.search(_query)
-        : const <VocabSearchResult>[];
     final bool compact = MediaQuery.sizeOf(context).width < 430;
 
     return Column(
@@ -160,11 +341,7 @@ class _InlineVocabSearchState extends State<_InlineVocabSearch> {
               Expanded(
                 child: TextField(
                   controller: _controller,
-                  onChanged: (String value) {
-                    setState(() {
-                      _query = value;
-                    });
-                  },
+                  onChanged: (value) => _query.value = value.trim(),
                   style: TextStyle(
                     fontSize: compact ? 18 : 20,
                     color: AppTheme.textColor(context),
@@ -191,57 +368,79 @@ class _InlineVocabSearchState extends State<_InlineVocabSearch> {
                   ),
                 ),
               ),
-              if (showResults)
-                IconButton(
+              ValueListenableBuilder<String>(
+                valueListenable: _query,
+                builder: (_, query, clearButton) =>
+                    query.isEmpty ? const SizedBox.shrink() : clearButton!,
+                child: IconButton(
+                  tooltip: 'Vacuar',
                   onPressed: () {
                     _controller.clear();
-                    setState(() {
-                      _query = '';
-                    });
+                    _query.value = '';
                   },
                   icon: const Icon(Icons.close_rounded),
                   color: AppTheme.mutedTextColor(context),
                 ),
+              ),
             ],
           ),
         ),
-        if (showResults) ...<Widget>[
-          const SizedBox(height: 12),
-          Container(
-            decoration: BoxDecoration(
-              color: dark
-                  ? Colors.white.withValues(alpha: 0.08)
-                  : Colors.white.withValues(alpha: 0.34),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: AppTheme.borderColor(context),
-                width: 1.2,
-              ),
-              boxShadow: AppTheme.glassShadow(context),
-            ),
-            child: results.isEmpty
-                ? Padding(
-                    padding: const EdgeInsets.all(22),
-                    child: Text(
-                      'Nulle resultato trovate pro "${_controller.text.trim()}".',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppTheme.mutedTextColor(context),
-                      ),
-                    ),
-                  )
-                : Column(
-                    children: List<Widget>.generate(results.length, (
-                      int index,
-                    ) {
-                      return _SearchResultTile(
-                        item: results[index],
-                        isLast: index == results.length - 1,
-                      );
-                    }),
-                  ),
-          ),
-        ],
+        ValueListenableBuilder<String>(
+          valueListenable: _query,
+          builder: (context, query, _) =>
+              _results(context, controller, dark, query),
+        ),
       ],
+    );
+  }
+
+  Widget _results(
+    BuildContext context,
+    AppController controller,
+    bool dark,
+    String query,
+  ) {
+    if (query.isEmpty) return const SizedBox.shrink();
+    final items = controller.allVocabItems;
+    if (!identical(_indexedItems, items) ||
+        _indexedCount != items.length ||
+        _indexedLanguage != controller.selectedLanguage) {
+      _searchIndex = VocabSearchIndex(items, controller.selectedLanguage);
+      _indexedItems = items;
+      _indexedCount = items.length;
+      _indexedLanguage = controller.selectedLanguage;
+    }
+    final results = _searchIndex!.search(query);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        decoration: BoxDecoration(
+          color: dark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.white.withValues(alpha: 0.34),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppTheme.borderColor(context), width: 1.2),
+          boxShadow: AppTheme.glassShadow(context),
+        ),
+        child: results.isEmpty
+            ? Padding(
+                padding: const EdgeInsets.all(22),
+                child: Text(
+                  'Nulle resultato trovate pro "$query".',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppTheme.mutedTextColor(context),
+                  ),
+                ),
+              )
+            : Column(
+                children: List<Widget>.generate(results.length, (int index) {
+                  return _SearchResultTile(
+                    item: results[index],
+                    isLast: index == results.length - 1,
+                  );
+                }),
+              ),
+      ),
     );
   }
 }
@@ -256,7 +455,13 @@ class _TextReaderCard extends StatefulWidget {
 class _TextReaderCardState extends State<_TextReaderCard> {
   late final _ReaderTextEditingController _controller;
   final GlobalKey _readerFieldKey = GlobalKey();
-  String _text = '';
+  static final _visibleText = RegExp(r'\S');
+  static final _space = RegExp(r'\s');
+  static final _wordPattern = RegExp(
+    r"[\wáéíóúüñàèìòùâêîôûäëïöç]+(?:[-'][\wáéíóúüñàèìòùâêîôûäëïöç]+)*",
+    unicode: true,
+  );
+  bool _hasText = false;
   Offset? _pointerDownPosition;
 
   @override
@@ -268,7 +473,8 @@ class _TextReaderCardState extends State<_TextReaderCard> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    AppStateScope.of(context).loadVocab();
+    final controller = AppStateScope.of(context);
+    if (!controller.vocabLoaded) controller.loadVocab();
   }
 
   @override
@@ -280,9 +486,7 @@ class _TextReaderCardState extends State<_TextReaderCard> {
   void _clear() {
     _controller.clear();
     FocusScope.of(context).unfocus();
-    setState(() {
-      _text = '';
-    });
+    setState(() => _hasText = false);
   }
 
   void _showMeaningAt(Offset globalPosition) {
@@ -293,33 +497,21 @@ class _TextReaderCardState extends State<_TextReaderCard> {
 
     final TextPosition position = editable.getPositionForPoint(globalPosition);
     final int offset = position.offset.clamp(0, _controller.text.length);
-    final RegExp wordPattern = RegExp(
-      r"[\wáéíóúüñàèìòùâêîôûäëïöç]+(?:[-'][\wáéíóúüñàèìòùâêîôûäëïöç]+)*",
-      unicode: true,
-    );
-    RegExpMatch? tappedWord;
-    for (final RegExpMatch match in wordPattern.allMatches(_controller.text)) {
-      if (offset >= match.start && offset <= match.end) {
-        tappedWord = match;
-        break;
+    // A tap near the end of a pasted document only needs the local word.
+    final text = _controller.text;
+    final start = offset == 0 ? 0 : text.lastIndexOf(_space, offset - 1) + 1;
+    for (final match in _wordPattern.allMatches(text, start)) {
+      if (match.start > offset) break;
+      if (offset <= match.end) {
+        showWordMeaningMenu(
+          context: context,
+          globalPosition: globalPosition,
+          word: match.group(0)!,
+          unfocus: true,
+        );
+        return;
       }
     }
-    if (tappedWord == null) {
-      return;
-    }
-
-    final String word = tappedWord.group(0)!;
-    final AppController controller = AppStateScope.of(context);
-    if (controller.resolveMeaning(word, controller.selectedLanguage) == null) {
-      return;
-    }
-
-    FocusScope.of(context).unfocus();
-    showWordMeaningMenu(
-      context: context,
-      globalPosition: globalPosition,
-      word: word,
-    );
   }
 
   RenderEditable? _findRenderEditable() {
@@ -347,7 +539,6 @@ class _TextReaderCardState extends State<_TextReaderCard> {
 
   @override
   Widget build(BuildContext context) {
-    final bool hasText = _text.trim().isNotEmpty;
     final bool compact = MediaQuery.sizeOf(context).width < 520;
 
     return ScholaCard(
@@ -380,12 +571,12 @@ class _TextReaderCardState extends State<_TextReaderCard> {
                   children: <Widget>[
                     Text(
                       'Lector de textos',
-                      style: Theme.of(context).textTheme.headlineSmall,
+                      style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 6),
                     Text(
                       'Incolla un texto in Interlingua e tocca le parolas sublineate pro vider lor traduction.',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppTheme.mutedTextColor(context),
                       ),
                     ),
@@ -418,20 +609,19 @@ class _TextReaderCardState extends State<_TextReaderCard> {
             child: TextField(
               key: const Key('home-reader-input'),
               controller: _controller,
-              minLines: 4,
+              minLines: 3,
               maxLines: 9,
               keyboardType: TextInputType.multiline,
               textCapitalization: TextCapitalization.sentences,
               autocorrect: false,
               enableSuggestions: false,
               onChanged: (String value) {
-                setState(() {
-                  _text = value;
-                });
+                final hasText = _visibleText.hasMatch(value);
+                if (hasText != _hasText) setState(() => _hasText = hasText);
               },
               decoration: InputDecoration(
                 hintText: 'Incolla hic le texto que tu vole leger...',
-                suffixIcon: hasText
+                suffixIcon: _hasText
                     ? IconButton(
                         key: const Key('home-reader-clear'),
                         onPressed: _clear,
@@ -449,37 +639,83 @@ class _TextReaderCardState extends State<_TextReaderCard> {
 }
 
 class _ReaderTextEditingController extends TextEditingController {
+  // Keep words separate for highlighting. Spaces and punctuation need no lookup.
+  static final _tokens = RegExp(
+    r'([\wáéíóúüñàèìòùâêîôûäëïöç]+)|[^\wáéíóúüñàèìòùâêîôûäëïöç]+',
+    unicode: true,
+  );
+  (AppController, bool, String, Color)? _dictionary;
+  String _rendered = '';
+  List<TextSpan> _spans = const [];
+
   @override
   TextSpan buildTextSpan({
     required BuildContext context,
     TextStyle? style,
     required bool withComposing,
   }) {
-    final AppController controller = AppStateScope.of(context);
-    final String language = controller.selectedLanguage;
-    final List<String> tokens = RegExp(
-      r'[\wáéíóúüñàèìòùâêîôûäëïöç]+|\s+|[^\s\wáéíóúüñàèìòùâêîôûäëïöç]+',
-      unicode: true,
-    ).allMatches(text).map((RegExpMatch match) => match.group(0)!).toList();
+    final controller = AppStateScope.of(context);
+    final language = controller.selectedLanguage;
+    final color = AppTheme.interactiveTextColor(context);
+    final dictionary = (controller, controller.vocabLoaded, language, color);
+    if (_dictionary != dictionary) {
+      _rendered = '';
+      _spans = const [];
+      _dictionary = dictionary;
+    }
+    if (_rendered != text) {
+      _spans = _highlight(controller, language, color);
+      _rendered = text;
+    }
+    return TextSpan(style: style, children: _spans);
+  }
 
-    return TextSpan(
-      style: style,
-      children: <InlineSpan>[
-        for (final String token in tokens)
-          TextSpan(
-            text: token,
-            style: controller.resolveMeaning(token, language) == null
-                ? null
-                : TextStyle(
-                    decoration: TextDecoration.underline,
-                    decorationStyle: TextDecorationStyle.dotted,
-                    decorationColor: AppTheme.interactiveTextColor(context),
-                    color: AppTheme.interactiveTextColor(context),
-                    fontWeight: FontWeight.w500,
-                  ),
-          ),
-      ],
+  List<TextSpan> _highlight(
+    AppController controller,
+    String language,
+    Color color,
+  ) {
+    if (text.isEmpty) return const [];
+    final active = TextStyle(
+      decoration: TextDecoration.underline,
+      decorationStyle: TextDecorationStyle.dotted,
+      decorationColor: color,
+      color: color,
+      fontWeight: FontWeight.w500,
     );
+
+    // Reuse the unedited prefix. Rescan its final token because typing or
+    // deleting a separator can join it to the next word. Never mutate a
+    // previous TextSpan's list, which may still be on screen.
+    final spans = <TextSpan>[];
+    var start = 0;
+    if (text.startsWith(_rendered)) {
+      spans.addAll(_spans);
+      start = _rendered.length;
+    } else {
+      for (final span in _spans) {
+        final token = span.text!;
+        if (!text.startsWith(token, start)) break;
+        start += token.length;
+        spans.add(span);
+      }
+    }
+    if (spans.isNotEmpty) start -= spans.removeLast().text!.length;
+
+    // Per-edit only. Discard removed words rather than retaining an input history.
+    final tokens = <String, TextSpan>{};
+    for (final match in _tokens.allMatches(text, start)) {
+      final token = match.group(0)!;
+      spans.add(
+        tokens.putIfAbsent(token, () {
+          final known =
+              match.group(1) != null &&
+              controller.resolveMeaning(token, language) != null;
+          return TextSpan(text: token, style: known ? active : null);
+        }),
+      );
+    }
+    return spans;
   }
 }
 
@@ -505,44 +741,21 @@ class _ProgressCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            'Tu progresso',
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          Text('Tu progresso', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           Text(summary, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 16),
-          Container(
-            height: 14,
-            decoration: BoxDecoration(
-              color: AppTheme.surfaceVariant(context),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: AppTheme.borderColor(context)),
-              boxShadow: AppTheme.glassShadow(context),
-            ),
-            child: FractionallySizedBox(
-              alignment: Alignment.centerLeft,
-              widthFactor: progress.clamp(0, 1),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: <Color>[AppTheme.primary, AppTheme.primaryLight],
-                  ),
-                  borderRadius: const BorderRadius.all(Radius.circular(999)),
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: AppTheme.primaryLight.withValues(alpha: 0.35),
-                      blurRadius: 16,
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          LinearProgressIndicator(
+            value: progress,
+            semanticsLabel: 'Tu progresso',
           ),
           const SizedBox(height: 16),
           Row(
             children: <Widget>[
-              const Text('🔥', style: TextStyle(fontSize: 24)),
+              const Icon(
+                Icons.local_fire_department_rounded,
+                color: Color(0xFFF47B29),
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -604,7 +817,7 @@ class _SrsOverviewCard extends StatelessWidget {
         children: <Widget>[
           Text(
             'Parolas e repetition',
-            style: Theme.of(context).textTheme.headlineMedium,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 12),
           Text(
@@ -789,10 +1002,7 @@ class _QuickReviewCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            'Repaso rapide',
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          Text('Repaso rapide', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           Text(
             due == 0

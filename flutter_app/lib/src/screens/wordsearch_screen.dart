@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../services/option_audio_service.dart';
+import '../services/random_sample.dart';
 import 'scaffold/app_shell.dart';
 import '../theme/app_theme.dart';
 import '../widgets/meaning_rich_text.dart';
@@ -22,6 +23,9 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
   static const String _letters = 'abcdefghijklmnopqrstuvwxyz';
 
   final Random _random = Random();
+  List<Map<String, String>>? _source;
+  List<String> _candidates = const [];
+  _GridCell? _lastCell;
   final Set<String> _foundWords = <String>{};
   final Set<_GridCell> _foundCells = <_GridCell>{};
   final GlobalKey _boardKey = GlobalKey();
@@ -47,31 +51,26 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
 
   void _newRound() {
     final AppController controller = AppStateScope.of(context);
-    final List<String> allTerms =
-        controller.allVocabItems
-            .map((Map<String, String> item) => item['term'] ?? '')
-            .where((String term) {
-              final String normalized = _normalizeWord(term);
-              return normalized.length >= 3 && normalized.length <= 8;
-            })
-            .toSet()
-            .toList()
-          ..shuffle(_random);
-    final List<String> fallbackWords = <String>[
-      'io',
-      'tu',
-      'nos',
-      'gratia',
-      'schola',
-      'lingua',
-    ];
-
-    final int targetCount =
-        _minWords + _random.nextInt(_maxWords - _minWords + 1);
-    final List<String> selectedWords =
-        (allTerms.isEmpty ? fallbackWords : allTerms)
-            .take(targetCount)
-            .toList();
+    final rows = controller.allVocabItems;
+    if (!identical(_source, rows)) {
+      _source = rows;
+      final bySpelling = <String, String>{};
+      for (final row in rows) {
+        final term = row['term'] ?? '';
+        final spelling = _normalizeWord(term);
+        if (spelling.length >= 3 && spelling.length <= 8) {
+          bySpelling.putIfAbsent(spelling, () => term);
+        }
+      }
+      _candidates = bySpelling.values.toList(growable: false);
+    }
+    const fallback = ['casa', 'libro', 'nos', 'gratia', 'schola', 'lingua'];
+    final count = _minWords + _random.nextInt(_maxWords - _minWords + 1);
+    final selectedWords = sampleWithoutReplacement(
+      _candidates.isEmpty ? fallback : _candidates,
+      count,
+      _random,
+    );
 
     setState(() {
       _words = selectedWords;
@@ -86,13 +85,16 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
   }
 
   List<List<String>> _buildGrid(List<String> words) {
-    for (int attempt = 0; attempt < 80; attempt++) {
+    // Place the longest words first to leave room for the shorter ones.
+    final spellings = words.map(_normalizeWord).toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+    for (int attempt = 0; attempt < 8; attempt++) {
       final List<List<String>> grid = List<List<String>>.generate(
         _gridSize,
         (_) => List<String>.filled(_gridSize, ''),
       );
       bool success = true;
-      for (final String word in words) {
+      for (final String word in spellings) {
         if (!_placeWord(grid, word)) {
           success = false;
           break;
@@ -107,11 +109,19 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
       _gridSize,
       (_) => List<String>.filled(_gridSize, ''),
     );
+    // One word per row always fits, even if random placements failed.
+    for (var row = 0; row < spellings.length; row++) {
+      final word = spellings[row];
+      fallback[row].setAll(
+        _random.nextInt(_gridSize - word.length + 1),
+        word.split(''),
+      );
+    }
     _fillRandom(fallback);
     return fallback;
   }
 
-  bool _placeWord(List<List<String>> grid, String word) {
+  bool _placeWord(List<List<String>> grid, String normalizedWord) {
     const List<Offset> directions = <Offset>[
       Offset(0, 1),
       Offset(1, 0),
@@ -119,12 +129,13 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
       Offset(1, -1),
     ];
 
-    final String normalizedWord = _normalizeWord(word);
-
-    for (int attempt = 0; attempt < 120; attempt++) {
+    for (int attempt = 0; attempt < 40; attempt++) {
       final Offset direction = directions[_random.nextInt(directions.length)];
-      final int startRow = _random.nextInt(_gridSize);
-      final int startCol = _random.nextInt(_gridSize);
+      final starts = _gridSize - normalizedWord.length + 1;
+      final startRow = direction.dy < 0
+          ? _gridSize - 1 - _random.nextInt(starts)
+          : _random.nextInt(direction.dy == 0 ? _gridSize : starts);
+      final startCol = _random.nextInt(direction.dx == 0 ? _gridSize : starts);
 
       if (_canPlaceWord(
         grid,
@@ -181,17 +192,35 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
     }
   }
 
-  String _normalizeWord(String value) {
-    return value
-        .toLowerCase()
-        .replaceAllMapped(RegExp(r'[áàäâ]'), (_) => 'a')
-        .replaceAllMapped(RegExp(r'[éèëê]'), (_) => 'e')
-        .replaceAllMapped(RegExp(r'[íìïî]'), (_) => 'i')
-        .replaceAllMapped(RegExp(r'[óòöô]'), (_) => 'o')
-        .replaceAllMapped(RegExp(r'[úùüû]'), (_) => 'u')
-        .replaceAllMapped(RegExp(r'[ñ]'), (_) => 'n')
-        .replaceAll(RegExp(r'[^a-z]'), '');
-  }
+  static final _special = RegExp('[^a-z]');
+  static const _lettersFolded = {
+    'á': 'a',
+    'à': 'a',
+    'ä': 'a',
+    'â': 'a',
+    'é': 'e',
+    'è': 'e',
+    'ë': 'e',
+    'ê': 'e',
+    'í': 'i',
+    'ì': 'i',
+    'ï': 'i',
+    'î': 'i',
+    'ó': 'o',
+    'ò': 'o',
+    'ö': 'o',
+    'ô': 'o',
+    'ú': 'u',
+    'ù': 'u',
+    'ü': 'u',
+    'û': 'u',
+    'ñ': 'n',
+  };
+
+  String _normalizeWord(String value) => value.toLowerCase().replaceAllMapped(
+    _special,
+    (m) => _lettersFolded[m[0]] ?? '',
+  );
 
   _GridCell? _cellFromGlobal(Offset globalPosition) {
     final BuildContext? boardContext = _boardKey.currentContext;
@@ -218,6 +247,7 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
     setState(() {
       _isSelecting = true;
       _startCell = cell;
+      _lastCell = cell;
       _selectedCells = <_GridCell>[cell];
     });
   }
@@ -226,7 +256,8 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
     if (!_isSelecting || _startCell == null) return;
     final Offset globalPosition = details.globalPosition;
     final _GridCell? cell = _cellFromGlobal(globalPosition);
-    if (cell == null) return;
+    if (cell == null || cell == _lastCell) return;
+    _lastCell = cell;
 
     final List<_GridCell> nextSelection = _cellsInLine(_startCell!, cell);
     if (nextSelection.isEmpty) return;
@@ -350,7 +381,12 @@ class _WordsearchScreenState extends State<WordsearchScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          _InstructionCard(mobile: mobile),
+          ExpansionTile(
+            title: const Text('Instructiones'),
+            leading: const Icon(Icons.help_outline_rounded),
+            shape: const Border(),
+            children: [_InstructionCard(mobile: mobile)],
+          ),
           const SizedBox(height: 24),
           _GameInfo(
             words: _words,
@@ -507,11 +543,6 @@ class _InstructionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          MeaningRichText(
-            text: 'Instructiones',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 12),
           ...<String>[
             'Trova le parolas occultate in le quadrato.',
             'Le parolas pote esser in horizontal, vertical o diagonal.',

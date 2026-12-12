@@ -1,3 +1,4 @@
+import '../widgets/story_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -109,15 +110,13 @@ class _LessonScreenState extends State<LessonScreen> {
                             ? Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
+                                  if (content.imageAsset != null) ...<Widget>[
+                                    StoryImage(imageAsset: content.imageAsset!),
+                                    const SizedBox(height: 16),
+                                  ],
                                   _LessonTextBlock(
                                     paragraphs: content.paragraphs,
                                   ),
-                                  if (content.imageAsset != null) ...<Widget>[
-                                    const SizedBox(height: 24),
-                                    _LessonImage(
-                                      imageAsset: content.imageAsset!,
-                                    ),
-                                  ],
                                 ],
                               )
                             : Row(
@@ -138,7 +137,7 @@ class _LessonScreenState extends State<LessonScreen> {
                                     const SizedBox(width: 32),
                                     Expanded(
                                       flex: 2,
-                                      child: _LessonImage(
+                                      child: StoryImage(
                                         imageAsset: content.imageAsset!,
                                       ),
                                     ),
@@ -260,27 +259,6 @@ class _LessonTextBlock extends StatelessWidget {
             ),
           )
           .toList(),
-    );
-  }
-}
-
-class _LessonImage extends StatelessWidget {
-  const _LessonImage({required this.imageAsset});
-
-  final String imageAsset;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppTheme.borderColor(context)),
-        boxShadow: AppTheme.glassShadow(context),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: Image.asset(imageAsset, fit: BoxFit.cover),
-      ),
     );
   }
 }

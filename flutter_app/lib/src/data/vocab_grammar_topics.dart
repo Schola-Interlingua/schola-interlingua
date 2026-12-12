@@ -53,6 +53,93 @@ const vocabGrammarTopics = <String, List<LessonGrammarTopic>>{
       sections: "§§56–63",
     ),
   ],
+  "phrases-quotidian": [
+    LessonGrammarTopic(
+      "Como va tu? Como va vos?",
+      [],
+      [
+        GrammarExample(
+          "Un amico",
+          "Tu incontra un amico.",
+          "Salute, Hugo! Como va tu?",
+          "Tu indica que tu parla a Hugo de maniera familiar.",
+        ),
+        GrammarExample(
+          "Formal",
+          "Tu saluta un persona formalmente.",
+          "Bon die, doctor! Como va vos?",
+          "Vos se dirige hic a un sol persona.",
+        ),
+        GrammarExample(
+          "Un gruppo",
+          "Tu incontra Hugo e Ana.",
+          "Salute, Hugo e Ana! Como va vos?",
+          "Le duo nomines monstra que vos es plural.",
+        ),
+      ],
+      explanation:
+          "Ante de salutar, pensa a qui tu parla. Tu es familiar e se dirige a un sol persona. Vos pote esser formal con un persona o indicar un gruppo. Le contexto te adjuta a distinguer le duo usos de vos.",
+      source:
+          "https://www.interlingua.com/grammatica/grammatica/pronomines-personal/",
+      sections: "§57",
+    ),
+  ],
+  "alimentos": [
+    LessonGrammarTopic(
+      "Pan o le pan?",
+      [],
+      [
+        GrammarExample(
+          "Pan",
+          "Io compra pan.",
+          "Io compra le pan de iste furnero.",
+          "Le secunde phrase identifica le pan per su origine.",
+        ),
+        GrammarExample(
+          "Carotas",
+          "Nos mangia carotas.",
+          "Nos mangia le carotas de nostre jardin.",
+          "Le indica qual carotas nos mangia.",
+        ),
+      ],
+      explanation:
+          "Al mercato, tu pote nominar un alimento sin indicar qual tu vole. Adde le quando le altere persona pote identificar le alimento del qual tu parla.",
+      source:
+          "https://www.interlingua.com/grammatica/grammatica/articulo-definite/",
+      sections: "§18",
+    ),
+  ],
+  "animales": [
+    LessonGrammarTopic(
+      "Comparar duo animales",
+      [],
+      [
+        GrammarExample(
+          "Plus",
+          "Le elephante es grande.",
+          "Le elephante es plus grande que le mus.",
+          "Plus grande que compara le dimensiones del duo animales.",
+        ),
+        GrammarExample(
+          "Minus",
+          "Le tortuca es lente.",
+          "Le tortuca es minus rapide que le lepore.",
+          "Minus rapide que exprime un velocitate inferior.",
+        ),
+        GrammarExample(
+          "Tanto",
+          "Le duo canes ha le mesme peso.",
+          "Mi can es tanto pesante como tu can.",
+          "Tanto e como indica que le duo canes pesa le mesme.",
+        ),
+      ],
+      explanation:
+          "Pro exprimer un differentia, usa plus o minus ante le adjectivo e que ante le secunde animal. Pro indicar equalitate, tu pote usar tanto e como.",
+      source:
+          "https://www.interlingua.com/grammatica/grammatica/comparation-de-adjectivos/",
+      sections: "§§34–35",
+    ),
+  ],
   "adjectivos1": [
     LessonGrammarTopic(
       "Adjectivo o adverbio?",
@@ -142,6 +229,37 @@ const vocabGrammarTopics = <String, List<LessonGrammarTopic>>{
       source:
           "https://www.interlingua.com/grammatica/grammatica/tempore-presente/",
       sections: "§101; particulas: il ha",
+    ),
+  ],
+  "vestimentos": [
+    LessonGrammarTopic(
+      "Qual camisa vole tu?",
+      [],
+      [
+        GrammarExample(
+          "Hic",
+          "Le camisa es hic.",
+          "Io vole iste camisa.",
+          "Iste indica le camisa que es hic con me.",
+        ),
+        GrammarExample(
+          "Illac",
+          "Le cappello es illac.",
+          "Io vole ille cappello.",
+          "Ille indica le cappello plus distante.",
+        ),
+        GrammarExample(
+          "Un par",
+          "Le scarpas es hic.",
+          "Io vole iste scarpas.",
+          "Scarpas es plural. Iste resta identic ante le nomine.",
+        ),
+      ],
+      explanation:
+          "In un boteca, usa iste pro indicar un vestimento proxime e ille pro un vestimento plus distante. Ante le nomine, conserva le mesme forma anque si tu indica plure cosas.",
+      source:
+          "https://www.interlingua.com/grammatica/grammatica/demonstrativos/",
+      sections: "§§78–79",
     ),
   ],
   "adjectivos-possessive": [
@@ -425,6 +543,36 @@ const vocabGrammarTopics = <String, List<LessonGrammarTopic>>{
       sections: "§§118–122",
     ),
   ],
+  "familia": [
+    LessonGrammarTopic(
+      "Su fratre o lor fratre?",
+      [],
+      [
+        GrammarExample(
+          "Ana",
+          "le fratre de Ana",
+          "su fratre",
+          "Su se refere a Ana.",
+        ),
+        GrammarExample(
+          "Duo fratres",
+          "le fratres de Ana",
+          "su fratres",
+          "Ana ha duo fratres. Su continua a indicar un sol persona.",
+        ),
+        GrammarExample(
+          "Ana e Hugo",
+          "le fratre de Ana e Hugo",
+          "lor fratre",
+          "Ana e Hugo ha un fratre in commun. Lor se refere a ambes.",
+        ),
+      ],
+      explanation:
+          "Pensa al persona o al personas que ha un fratre. Si tu parla de Ana, usa su. Si tu parla de Ana e Hugo insimul, usa lor. Le numero de fratres non determina le forma del possessivo.",
+      source: "https://www.interlingua.com/grammatica/grammatica/possessivos/",
+      sections: "§§64–65",
+    ),
+  ],
   "possessives2": [
     LessonGrammarTopic(
       "Sin repeter le nomine",
@@ -618,6 +766,31 @@ const vocabGrammarTopics = <String, List<LessonGrammarTopic>>{
       sections: "§§45–47",
     ),
   ],
+  "occupationes": [
+    LessonGrammarTopic(
+      "Parlar de un labor anterior",
+      [],
+      [
+        GrammarExample(
+          "Laborar",
+          "laborar como jornalista",
+          "Io laborava como jornalista.",
+          "De laborar, retira -r e adde -va. Tu obtene laborava.",
+        ),
+        GrammarExample(
+          "Esser",
+          "esser inseniante",
+          "Mi matre esseva inseniante.",
+          "Esser perde le -r ante -va. Mi matre era inseniante exprime le mesme idea.",
+        ),
+      ],
+      explanation:
+          "Pro contar lo que tu faceva in un altere empleo, forma le passato simple. Retira le -r final del infinitivo e adde -va. Pro esser, tu pote usar esseva o era.",
+      source:
+          "https://www.interlingua.com/grammatica/grammatica/tempore-passate/",
+      sections: "§§102–104",
+    ),
+  ],
   "verbos6": [
     LessonGrammarTopic(
       "Le action e le persona",
@@ -706,6 +879,55 @@ const vocabGrammarTopics = <String, List<LessonGrammarTopic>>{
           "Le adverbio modifica un action o un grado. Pro formar lo, adde -mente al adjectivo complete. Post un -c final, insere -a- ante -mente.",
       source: "https://www.interlingua.com/grammatica/grammatica/adverbios/",
       sections: "§§45, 52",
+    ),
+  ],
+  "prender-casa": [
+    LessonGrammarTopic(
+      "Qui servi le prandio?",
+      [],
+      [
+        GrammarExample(
+          "Servir",
+          "Nos servi le prandio a un hora.",
+          "On servi le prandio a un hora.",
+          "Nos include le persona qui parla. Con on, le persona qui servi le prandio remane incognite.",
+        ),
+        GrammarExample(
+          "Usar",
+          "Nos usa le sofa como lecto.",
+          "On usa le sofa como lecto.",
+          "Con on, le attention cade super le uso del sofa.",
+        ),
+      ],
+      explanation:
+          "Usa on como subjecto quando tu vole describer un activitate sin precisar qui lo face. Compara un habitude de tu familia con un habitude general.",
+      source:
+          "https://www.interlingua.com/grammatica/grammatica/pronomines-personal/",
+      sections: "§60",
+    ),
+  ],
+  "technologia": [
+    LessonGrammarTopic(
+      "Identificar un dispositivo o un documento",
+      [],
+      [
+        GrammarExample(
+          "Subjecto",
+          "Le dispositivo prende photos.",
+          "Ecce le dispositivo que prende photos.",
+          "Que representa le dispositivo. Es le dispositivo que face le action.",
+        ),
+        GrammarExample(
+          "Objecto",
+          "Tu cerca un documento.",
+          "Ecce le documento que tu cerca.",
+          "Tu es le subjecto de cerca. Que representa le documento que tu vole trovar.",
+        ),
+      ],
+      explanation:
+          "Usa que pro ligar un nomine a un phrase que lo identifica. Que pote representar le subjecto o le objecto de un verbo. In interlingua, conserva le pronomine relative in ambe casos.",
+      source: "https://www.interlingua.com/grammatica/grammatica/relativos/",
+      sections: "§§74, 76",
     ),
   ],
 };

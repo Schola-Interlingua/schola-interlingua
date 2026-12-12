@@ -4,7 +4,7 @@ const Map<String, ReadingContent> readingContent = <String, ReadingContent>{
   'mi-familia': ReadingContent(
     slug: 'mi-familia',
     title: 'Mi familia',
-    imageAsset: 'assets/images/lectura-mi-familia.png',
+    imageAsset: 'assets/images/course/lectura-mi-familia.webp',
     paragraphs: <String>[
       'Mi familia es parve, ma multo unite. Nos habita in un casa in le suburbios de un citate tranquille. In mi familia, il ha quatro personas: mi patre, mi matre, mi soror minor e io.',
       'Mi patre labora como medico in un hospital local. Ille es un homine intelligente e dedicate, qui ama su profession e cura ben su patientes. Cata die, ille reveni tarde del labor, ma ille trova sempre tempore pro parlar con nos e narrar historias amusante.',

@@ -155,54 +155,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('Deck Anki', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 16),
-              Text(
-                '${deckAsset?.noteCount ?? deckPreview.cardsCount} cartas, ${deckPreview.levelCount} nivellos, ${deckPreview.sourceCount} gruppos de vocabulario',
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              if (deckAsset != null) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  'Dimension estimate: ${_formatBytes(deckAsset.sizeBytes)}',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ],
-              if (_ankiManifestError != null) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  'Le manifesto del deck non pote esser cargate: $_ankiManifestError',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: Colors.red.shade300),
-                ),
-              ] else if (_ankiManifest != null &&
-                  deckAsset == null) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  'Le package pro $selectedLanguageLabel non es ancora generate. Usa le script de generation ante publicar iste lingua.',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ],
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: _exporting || deckAsset == null
-                    ? null
-                    : () => _exportDeck(context, deckAsset),
-                child: Text(
-                  _exporting
-                      ? 'Preparante deck...'
-                      : 'Discargar deck Anki (.apkg)',
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        ScholaCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
               Text('Lingua', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),
               Wrap(
@@ -251,6 +203,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Modo obscur'),
                   subtitle: const Text('Alterna inter modo clar e obscur.'),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        ScholaCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text('Deck Anki', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 16),
+              Text(
+                '${deckAsset?.noteCount ?? deckPreview.cardsCount} cartas, ${deckPreview.levelCount} nivellos, ${deckPreview.sourceCount} gruppos de vocabulario',
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              if (deckAsset != null) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  'Dimension estimate: ${_formatBytes(deckAsset.sizeBytes)}',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+              if (_ankiManifestError != null) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  'Le manifesto del deck non pote esser cargate: $_ankiManifestError',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: Colors.red.shade300),
+                ),
+              ] else if (_ankiManifest != null &&
+                  deckAsset == null) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  'Le package pro $selectedLanguageLabel non es ancora generate. Usa le script de generation ante publicar iste lingua.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _exporting || deckAsset == null
+                    ? null
+                    : () => _exportDeck(context, deckAsset),
+                child: Text(
+                  _exporting
+                      ? 'Preparante deck...'
+                      : 'Discargar deck Anki (.apkg)',
                 ),
               ),
             ],

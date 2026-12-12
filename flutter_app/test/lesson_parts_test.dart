@@ -32,7 +32,7 @@ void main() {
                     i.kind == CourseItemKind.vocabulary,
               )) {
         final parts = lessonParts(catalog, item.slug);
-        final ids = parts.expand((p) => p.activities).map((a) => a.id).toList();
+        final ids = parts.expand((p) => p.sequence).map((a) => a.id).toList();
         final all = catalog.activities
             .where((a) => a.sourceSlug == item.slug)
             .map((a) => a.id)
@@ -40,6 +40,9 @@ void main() {
         expect(ids.toSet(), all.toSet(), reason: item.slug);
         expect(ids.length, ids.toSet().length);
         expect(parts.every((p) => p.activities.length <= 4), isTrue);
+        expect(parts.every((p) => p.applications.length <= 2), isTrue);
+        expect(parts.first.sequence.first.mode, PracticeMode.dialogue);
+        expect(parts.every((p) => p.sequence.length <= 6), isTrue);
         expect(
           parts.expand((p) => p.terms).toSet(),
           catalog.termsBySource[item.slug]!.toSet(),

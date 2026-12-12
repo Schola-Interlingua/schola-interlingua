@@ -48,7 +48,11 @@ LearningActivity? priorPracticeActivity(
   PracticeDueIndex? dates;
   var checked = 0;
   for (final activity in activities) {
-    if (activity.sourceSlug == sourceSlug) continue;
+    // A comprehension question needs its passage on screen.
+    if (activity.sourceSlug == sourceSlug ||
+        activity.mode == PracticeMode.reading) {
+      continue;
+    }
     // Keep the common early match cheap; build the full index only when the
     // search continues, instead of repeatedly scanning a large history.
     final due = ++checked <= 3
@@ -215,6 +219,8 @@ class GuidedSession {
 class GuidedSessionStore extends ChangeNotifier {
   static final instance = GuidedSessionStore();
   static const storageKey = 'guided_session_v1';
+  static const _draftKey = 'guided_session_draft_v1';
+  int _revision = 0;
   GuidedSession? get current => _current;
   GuidedSession? _current;
   final Map<String, GuidedSession> _sessions = {};
@@ -226,8 +232,10 @@ class GuidedSessionStore extends ChangeNotifier {
   GuidedSession? forPart(String slug, String partId) =>
       _partSessions['$slug:$partId'];
   int nextPartIndex(String slug, int total) {
+    final completed = _completedParts[slug];
+    if (completed == null) return 0;
     for (var i = 0; i < total; i++) {
-      if (!completedParts(slug).contains('$slug-part-${i + 1}')) return i;
+      if (!completed.contains('$slug-part-${i + 1}')) return i;
     }
     return total;
   }
@@ -268,6 +276,16 @@ class GuidedSessionStore extends ChangeNotifier {
           }
         }
         _current = _sessions[data['current']];
+        _revision = data['revision'] as int? ?? 0;
+        final draft = prefs.getString(_draftKey);
+        if (draft != null && _current != null) {
+          final cursor = jsonDecode(draft) as Map<String, dynamic>;
+          if (cursor['revision'] == _revision &&
+              cursor['run'] == _current!.runId &&
+              cursor['slug'] == _current!.slug) {
+            _setCurrent(_current!.copy(draft: cursor['text'] as String));
+          }
+        }
       } on FormatException {
         /* A damaged cursor must not block the course. */
       } on TypeError {
@@ -276,47 +294,77 @@ class GuidedSessionStore extends ChangeNotifier {
     }
   }
 
+  void _setCurrent(GuidedSession session) {
+    _current = session;
+    _sessions[session.slug] = session;
+    if (session.partId != null) {
+      _partSessions['${session.slug}:${session.partId}'] = session;
+    }
+  }
+
+  // GuidedSession.copy keeps its lists when only the input changes. Never
+  // treat a change of position, review status or exercise order as a draft.
+  bool _sameStep(GuidedSession a, GuidedSession b) =>
+      a.slug == b.slug &&
+      a.id == b.id &&
+      a.index == b.index &&
+      a.partId == b.partId &&
+      a.partIndex == b.partIndex &&
+      a.partCount == b.partCount &&
+      a.isReview == b.isReview &&
+      identical(a.steps, b.steps) &&
+      identical(a.repeated, b.repeated);
+
   Future<void> save(GuidedSession session) {
     final operation = _writes.then((_) async {
       await load();
       final prefs = await SharedPreferences.getInstance();
-      final updated = {..._sessions, session.slug: session};
-      final completed = {
-        for (final entry in _completedParts.entries)
-          entry.key: {...entry.value},
-      };
-      final partSessions = {..._partSessions};
-      if (session.partId != null) {
-        partSessions['${session.slug}:${session.partId}'] = session;
-        if (session.steps[session.index] == 'finish' && !session.isReview) {
-          completed.putIfAbsent(session.slug, () => {}).add(session.partId!);
+      final current = _current;
+      if (current != null && _sameStep(current, session)) {
+        if (current.draft == session.draft) return;
+        // Persist each keystroke immediately without serializing other lessons.
+        // The next full checkpoint will contain it and change the revision.
+        final draft = jsonEncode({
+          'revision': _revision,
+          'run': session.runId,
+          'slug': session.slug,
+          'text': session.draft,
+        });
+        if (!await prefs.setString(_draftKey, draft)) {
+          throw StateError('Could not save draft');
         }
+        _setCurrent(session);
+        // No lesson progress changed. Do not rebuild the course behind us.
+        return;
       }
-      if (!await prefs.setString(
-        storageKey,
-        jsonEncode({
-          'current': session.slug,
-          'completedParts': completed.map(
-            (key, value) => MapEntry(key, value.toList()),
-          ),
-          'partSessions': partSessions.map(
-            (key, value) => MapEntry(key, value.toJson()),
-          ),
-          'sessions': updated.map(
-            (key, value) => MapEntry(key, value.toJson()),
-          ),
-        }),
-      )) {
+      final partKey = session.partId == null
+          ? null
+          : '${session.slug}:${session.partId}';
+      final finished =
+          partKey != null &&
+          session.steps[session.index] == 'finish' &&
+          !session.isReview;
+      final completed = <String, List<String>>{
+        for (final entry in _completedParts.entries)
+          entry.key: entry.value.toList(),
+      };
+      if (finished &&
+          !(_completedParts[session.slug]?.contains(session.partId) ?? false)) {
+        (completed[session.slug] ??= []).add(session.partId!);
+      }
+      final checkpoint = jsonEncode({
+        'revision': _revision + 1,
+        'current': session.slug,
+        'completedParts': completed,
+        'partSessions': {..._partSessions, ?partKey: session},
+        'sessions': {..._sessions, session.slug: session},
+      });
+      if (!await prefs.setString(storageKey, checkpoint)) {
         throw StateError('Could not save session');
       }
-      _completedParts
-        ..clear()
-        ..addAll(completed);
-      _partSessions
-        ..clear()
-        ..addAll(partSessions);
-      _current = session;
-      _sessions[session.slug] = session;
+      _revision++;
+      if (finished) (_completedParts[session.slug] ??= {}).add(session.partId!);
+      _setCurrent(session);
       notifyListeners();
     });
     _writes = operation.catchError((Object _) {});

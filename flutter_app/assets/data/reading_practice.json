@@ -1,0 +1,770 @@
+[
+  {
+    "id": "mi-familia-reading-1",
+    "sourceSlug": "mi-familia",
+    "mode": "reading",
+    "prompt": "Ubi labora le matre?",
+    "answers": [
+      "In un schola primari."
+    ],
+    "choices": [
+      "In un hospital.",
+      "In un schola primari.",
+      "In un bibliotheca."
+    ],
+    "hint": "Cerca le paragrapho que parla de su profession.",
+    "explanation": "Le matre insenia infantes in un schola primari. Es le patre qui labora in un hospital."
+  },
+  {
+    "id": "mi-familia-reading-2",
+    "sourceSlug": "mi-familia",
+    "mode": "reading",
+    "prompt": "Que vole devenir le soror minor?",
+    "answers": [
+      "Scriptrice."
+    ],
+    "choices": [
+      "Medico.",
+      "Inseniante.",
+      "Scriptrice."
+    ],
+    "hint": "Que ama illa facer con su imagination?",
+    "explanation": "Le soror ama scriber historias imaginari e vole devenir scriptrice."
+  },
+  {
+    "id": "mi-familia-reading-3",
+    "sourceSlug": "mi-familia",
+    "mode": "reading",
+    "prompt": "«Io es le primogenite.» Qui nasceva primo?",
+    "answers": [
+      "Le persona qui conta le historia."
+    ],
+    "choices": [
+      "Le persona qui conta le historia.",
+      "Le soror de dece annos.",
+      "Le duo nasceva le mesme die."
+    ],
+    "hint": "Compara le etate del duo infantes.",
+    "explanation": "Le primogenite es le prime infante del familia. Le narrator ha dece-septe annos e su soror ha dece."
+  },
+  {
+    "id": "mi-familia-reading-4",
+    "sourceSlug": "mi-familia",
+    "mode": "reading",
+    "prompt": "Que face le familia cata sabbato?",
+    "answers": [
+      "Passa tempore insimul."
+    ],
+    "choices": [
+      "Lege sempre in le bibliotheca.",
+      "Passa tempore insimul.",
+      "Visita sempre le granmatre."
+    ],
+    "hint": "Observa le parola «o» in le lista de activitates.",
+    "explanation": "Le activitate varia inter le bibliotheca, le picnic e le visita al granmatre. Le familia es insimul in tote le tres casos."
+  },
+  {
+    "id": "un-die-in-scola-reading-1",
+    "sourceSlug": "un-die-in-scola",
+    "mode": "reading",
+    "prompt": "Proque le narrator va a schola a pede?",
+    "answers": [
+      "Le schola es proxime al casa."
+    ],
+    "choices": [
+      "Le schola es proxime al casa.",
+      "Le classe comencia tarde.",
+      "Le amicos vole facer sport."
+    ],
+    "hint": "Relege le initio del secunde paragrapho.",
+    "explanation": "Le schola «non es multo longe» del casa. Le narrator pote dunque vader a pede con su amicos."
+  },
+  {
+    "id": "un-die-in-scola-reading-2",
+    "sourceSlug": "un-die-in-scola",
+    "mode": "reading",
+    "prompt": "Qual lection seque immediatemente le mathematica?",
+    "answers": [
+      "Historia."
+    ],
+    "choices": [
+      "Scientia.",
+      "Interlingua.",
+      "Historia."
+    ],
+    "hint": "Cerca le mention del civilisationes antique.",
+    "explanation": "Post mathematica le classe studia historia. Le lectiones de linguas comencia post le recreation."
+  },
+  {
+    "id": "un-die-in-scola-reading-3",
+    "sourceSlug": "un-die-in-scola",
+    "mode": "reading",
+    "prompt": "Que significa «le recreation» in iste historia?",
+    "answers": [
+      "Un pausa inter le lectiones."
+    ],
+    "choices": [
+      "Un lection de sport.",
+      "Un pausa inter le lectiones.",
+      "Un experimento in le laboratorio."
+    ],
+    "hint": "Que face le alumnos in le cortil?",
+    "explanation": "Durante le recreation, le alumnos pote jocar, parlar o mangiar. Post iste pausa, le lectiones continua."
+  },
+  {
+    "id": "un-die-in-scola-reading-4",
+    "sourceSlug": "un-die-in-scola",
+    "mode": "reading",
+    "prompt": "Qual activitate illustra «apprender con le manos»?",
+    "answers": [
+      "Observar le effecto del calor super le aqua."
+    ],
+    "choices": [
+      "Observar le effecto del calor super le aqua.",
+      "Ascoltar le explication del maestra.",
+      "Parlar de Roma e Egypto."
+    ],
+    "hint": "Relege le description del ultime lection.",
+    "explanation": "In le laboratorio le alumnos face un experimento. Illes observa como le aqua cambia de stato con le calor."
+  },
+  {
+    "id": "un-visita-al-mercato-reading-1",
+    "sourceSlug": "un-visita-al-mercato",
+    "mode": "reading",
+    "prompt": "Proque le narrator compra tulipas?",
+    "answers": [
+      "Pro decorar su camera."
+    ],
+    "choices": [
+      "Pro facer un regalo a un amica.",
+      "Pro decorar le posto del furnero.",
+      "Pro decorar su camera."
+    ],
+    "hint": "Cerca lo que le narrator face post le salutation del venditrice.",
+    "explanation": "Le venditrice offere un ramo de tulipas. Le narrator lo compra pro decorar su camera."
+  },
+  {
+    "id": "un-visita-al-mercato-reading-2",
+    "sourceSlug": "un-visita-al-mercato",
+    "mode": "reading",
+    "prompt": "Que pote le narrator gustar ante de comprar lo?",
+    "answers": [
+      "Caseo con herbas."
+    ],
+    "choices": [
+      "Caseo con herbas.",
+      "Torta de pomo.",
+      "Pan integral."
+    ],
+    "hint": "Cerca le parola «degustation».",
+    "explanation": "Un degustation permitte gustar un producto. Le narrator gusta le caseo con herbas e compra un poco pro le familia."
+  },
+  {
+    "id": "un-visita-al-mercato-reading-3",
+    "sourceSlug": "un-visita-al-mercato",
+    "mode": "reading",
+    "prompt": "Qui compra bananas?",
+    "answers": [
+      "Un amica de classe."
+    ],
+    "choices": [
+      "Le matre del narrator.",
+      "Un amica de classe.",
+      "Le femina qui vende flores."
+    ],
+    "hint": "Relege le incontro inter le duo personas que studia insimul.",
+    "explanation": "In «Illa comprava bananas», «illa» indica le amica de classe. Le narrator trova herbas aromatic."
+  },
+  {
+    "id": "un-visita-al-mercato-reading-4",
+    "sourceSlug": "un-visita-al-mercato",
+    "mode": "reading",
+    "prompt": "Que monstra le aspecto social del visita?",
+    "answers": [
+      "Le conversation con un amica."
+    ],
+    "choices": [
+      "Le varietate del colores del fructos.",
+      "Le odor del pan calide.",
+      "Le conversation con un amica."
+    ],
+    "hint": "Cerca un momento in que duo personas face plus que comprar o vender.",
+    "explanation": "Le narrator e su amica parla e dice que illes ama le atmosphera del mercato. Le mercato es anque un loco de incontro."
+  },
+  {
+    "id": "un-excursion-al-parco-reading-1",
+    "sourceSlug": "un-excursion-al-parco",
+    "mode": "reading",
+    "prompt": "Ubi pone le familia le copertura pro le picnic?",
+    "answers": [
+      "Super le herba sub un arbore."
+    ],
+    "choices": [
+      "Al summitate de un collina.",
+      "Super le herba sub un arbore.",
+      "In le area de jocos."
+    ],
+    "hint": "Relege le description del arrivata al parco.",
+    "explanation": "Le familia trova un loco sub un arbore e pone le copertura super le herba. Illes visita le collina plus tarde."
+  },
+  {
+    "id": "un-excursion-al-parco-reading-2",
+    "sourceSlug": "un-excursion-al-parco",
+    "mode": "reading",
+    "prompt": "Que face le familia post le picnic?",
+    "answers": [
+      "Alcunos lege e alteres dormi un poco."
+    ],
+    "choices": [
+      "Alcunos lege e alteres dormi un poco.",
+      "Totes comencia un partita de football.",
+      "Totes retorna immediatemente a casa."
+    ],
+    "hint": "Cerca le phrase que seque le lista de alimentos.",
+    "explanation": "Post le picnic le familia se relaxa. Un siesta es un breve periodo de somno durante le die."
+  },
+  {
+    "id": "un-excursion-al-parco-reading-3",
+    "sourceSlug": "un-excursion-al-parco",
+    "mode": "reading",
+    "prompt": "«Ab le summitate, nos poteva vider tote le parco.» Que es le summitate?",
+    "answers": [
+      "Le parte le plus alte del collina."
+    ],
+    "choices": [
+      "Le initio del sentiero.",
+      "Le centro del laco.",
+      "Le parte le plus alte del collina."
+    ],
+    "hint": "De qual loco es il facile vider tote le parco?",
+    "explanation": "Le sentiero conduce a un collina. Ab su puncto le plus alte, le familia ha un vista de tote le parco."
+  },
+  {
+    "id": "un-excursion-al-parco-reading-4",
+    "sourceSlug": "un-excursion-al-parco",
+    "mode": "reading",
+    "prompt": "Como se senti le familia al fin del die?",
+    "answers": [
+      "Fatigate e contente."
+    ],
+    "choices": [
+      "Fatigate e contente.",
+      "Reposate e preste a jocar.",
+      "Fatigate e disappunctate."
+    ],
+    "hint": "Cerca duo sentimentos unite per «ma».",
+    "explanation": "Le familia retorna «un poco fatigate, ma multo contente». Malgrado le fatiga, le familia ha gaudite del die insimul."
+  },
+  {
+    "id": "le-casa-de-libros-reading-1",
+    "sourceSlug": "le-casa-de-libros",
+    "mode": "reading",
+    "prompt": "Que es «Le casa de libros»?",
+    "answers": [
+      "Le bibliotheca public del citate."
+    ],
+    "choices": [
+      "Un libreria que vende libros antique.",
+      "Un schola de traduction.",
+      "Le bibliotheca public del citate."
+    ],
+    "hint": "Relege le explication del signo supra le entrata.",
+    "explanation": "Le signo indica le nomine del bibliotheca public. Le narrator visita iste loco cata septimana."
+  },
+  {
+    "id": "le-casa-de-libros-reading-2",
+    "sourceSlug": "le-casa-de-libros",
+    "mode": "reading",
+    "prompt": "Qual section permitte al narrator viagiar in imagination con piratas?",
+    "answers": [
+      "Le section de aventuras."
+    ],
+    "choices": [
+      "Le section de geographia.",
+      "Le section de aventuras.",
+      "Le section de linguas."
+    ],
+    "hint": "Cerca le paragrapho que describe le section favorite.",
+    "explanation": "Le narrator associa exploratores, piratas e viages inter continentes con le historias de aventuras."
+  },
+  {
+    "id": "le-casa-de-libros-reading-3",
+    "sourceSlug": "le-casa-de-libros",
+    "mode": "reading",
+    "prompt": "Qual del tres libros prendite a presto pote adjutar le narrator a traducer textos?",
+    "answers": [
+      "Un dictionario de interlingua."
+    ],
+    "choices": [
+      "Un dictionario de interlingua.",
+      "Un roman de mysterio.",
+      "Un libro de photos historic."
+    ],
+    "hint": "Pensa al libro que tu consultarea pro comprender un parola.",
+    "explanation": "Le narrator traduce textos in interlingua. Un dictionario permitte cercar le signification del parolas durante le traduction."
+  },
+  {
+    "id": "le-casa-de-libros-reading-4",
+    "sourceSlug": "le-casa-de-libros",
+    "mode": "reading",
+    "prompt": "Proque le narrator spera que le bibliotheca remane aperte pro sempre?",
+    "answers": [
+      "Pro compartir le placer de leger con generationes futur."
+    ],
+    "choices": [
+      "Pro poter conservar le tres libros a casa.",
+      "Pro poter laborar ibi como bibliothecario.",
+      "Pro compartir le placer de leger con generationes futur."
+    ],
+    "hint": "In le ultime paragrapho, qui potera visitar le bibliotheca in le futuro?",
+    "explanation": "Le narrator desira que nove generationes senti le mesme fascino que ille senti quando ille entra in le bibliotheca."
+  },
+  {
+    "id": "un-viage-in-tren-reading-1",
+    "sourceSlug": "un-viage-in-tren",
+    "mode": "reading",
+    "prompt": "Que face le familia le die ante le viage?",
+    "answers": [
+      "Prepara le valises."
+    ],
+    "choices": [
+      "Prepara le valises.",
+      "Attende le traino in le station.",
+      "Prende caffe in le wagon restaurante."
+    ],
+    "hint": "Cerca le expression «le die anterior».",
+    "explanation": "Le familia prepara le valises le die anterior. Le matino del viage, illes arriva al station con tempore sufficiente."
+  },
+  {
+    "id": "un-viage-in-tren-reading-2",
+    "sourceSlug": "un-viage-in-tren",
+    "mode": "reading",
+    "prompt": "Proque sede le narrator vicino al fenestra?",
+    "answers": [
+      "Pro poter admirar le paisage."
+    ],
+    "choices": [
+      "Pro audir melio le annuncios.",
+      "Pro esser plus proxime al restaurante.",
+      "Pro poter admirar le paisage."
+    ],
+    "hint": "Pensa al campanias verde e al casas colorate.",
+    "explanation": "Le narrator elige iste loco pro vider le campanias, le montanias e le villas durante le viage."
+  },
+  {
+    "id": "un-viage-in-tren-reading-3",
+    "sourceSlug": "un-viage-in-tren",
+    "mode": "reading",
+    "prompt": "Como sape le viagiatores que le traino se approxima al station sequente?",
+    "answers": [
+      "Le conductor face un annuncio."
+    ],
+    "choices": [
+      "Le conductor verifica le billetes.",
+      "Le conductor face un annuncio.",
+      "Le wagon restaurante claude."
+    ],
+    "hint": "Cerca le description de un voce.",
+    "explanation": "Le conductor annuncia le proxime station con un voce clar e cortese. Le viagiatores recipe assi le information durante le trajecto."
+  },
+  {
+    "id": "un-viage-in-tren-reading-4",
+    "sourceSlug": "un-viage-in-tren",
+    "mode": "reading",
+    "prompt": "Qual avantage del traino explica le preferentia del narrator?",
+    "answers": [
+      "On pote relaxar e leger durante le viage."
+    ],
+    "choices": [
+      "On pote relaxar e leger durante le viage.",
+      "Le billetes costa minus que le benzina.",
+      "On pote seliger le hora de partita sin consultar un horario."
+    ],
+    "hint": "Relege le comparation con le automobile al fin del texto.",
+    "explanation": "Le narrator aprecia le libertate de leger, parlar e admirar le paisage durante le viage. Le texto non compara le precios."
+  },
+  {
+    "id": "le-inventores-reading-1",
+    "sourceSlug": "le-inventores",
+    "mode": "reading",
+    "prompt": "Qual question exprime le objectivo del inventores secundo le prime paragrapho?",
+    "answers": [
+      "Como meliorar le maniera de facer cosas?"
+    ],
+    "choices": [
+      "Como devenir celebre in le mundo integre?",
+      "Como meliorar le maniera de facer cosas?",
+      "Como evitar tote experimento?"
+    ],
+    "hint": "Cerca le objectivo commun del personas creative que le texto describe.",
+    "explanation": "Le inventores observa problemas e cerca solutiones. Lor ideas pote meliorar activitates quotidian."
+  },
+  {
+    "id": "le-inventores-reading-2",
+    "sourceSlug": "le-inventores",
+    "mode": "reading",
+    "prompt": "Proque mentiona le autor hospitales, scholas, casas e industrias?",
+    "answers": [
+      "Pro monstrar ubi le inventiones quotidian es utile."
+    ],
+    "choices": [
+      "Pro monstrar ubi le inventiones quotidian es utile.",
+      "Pro indicar ubi le inventores del passato studiava.",
+      "Pro presentar le ordine de quatro inventiones historic."
+    ],
+    "hint": "Observa le passage del inventores celebre al personas que inventa cata die.",
+    "explanation": "Le lista monstra le varietate de ambientes in que nove instrumentos e mechanismos meliora le vita quotidian."
+  },
+  {
+    "id": "le-inventores-reading-3",
+    "sourceSlug": "le-inventores",
+    "mode": "reading",
+    "prompt": "Que pote un inventor apprender de un experimento que falle?",
+    "answers": [
+      "Que un del methodos essayate non functiona."
+    ],
+    "choices": [
+      "Que il es necessari abandonar le projecto.",
+      "Que le problema ha jam un solution.",
+      "Que un del methodos essayate non functiona."
+    ],
+    "hint": "Pensa al duo materiales que se rumpe in le experimento.",
+    "explanation": "Un tentativa sin successo monstra qual methodo non functiona. Le inventor pote usar iste information pro orientar le proxime experimento."
+  },
+  {
+    "id": "le-inventores-reading-4",
+    "sourceSlug": "le-inventores",
+    "mode": "reading",
+    "prompt": "Que vole illustrar le autor con le infante qui construe cosas con pecias de plastico?",
+    "answers": [
+      "Le possibilitate de disveloppar le creativitate desde le infantia."
+    ],
+    "choices": [
+      "Le necessitate de usar technologia costose.",
+      "Le possibilitate de disveloppar le creativitate desde le infantia.",
+      "Le superioritate del plastico super altere materiales."
+    ],
+    "hint": "Relege le recommendation que precede le exemplo del infante.",
+    "explanation": "Le autor invita a incoragiar le juventute a explorar su ideas. Un activitate simple de hodie pote esser le initio de un vita de inventor."
+  },
+  {
+    "id": "le-linguas-del-mundo-reading-1",
+    "sourceSlug": "le-linguas-del-mundo",
+    "mode": "reading",
+    "prompt": "Qual exemplo monstra un variation regional del mesme lingua?",
+    "answers": [
+      "Le portugese de Brasil e de Portugal."
+    ],
+    "choices": [
+      "Le portugese de Brasil e de Portugal.",
+      "Le anglese e le hindi in le mundo.",
+      "Le espaniol e le italiano in Europa."
+    ],
+    "hint": "Cerca duo paises ubi on parla le mesme lingua.",
+    "explanation": "Le autor compara le portugese in Brasil e Portugal pro illustrar differentias regional intra un lingua."
+  },
+  {
+    "id": "le-linguas-del-mundo-reading-2",
+    "sourceSlug": "le-linguas-del-mundo",
+    "mode": "reading",
+    "prompt": "Que significa que le linguas es «cosas vivente»?",
+    "answers": [
+      "Que lor vocabulario e grammatica pote cambiar."
+    ],
+    "choices": [
+      "Que tote le linguas ha le mesme etate.",
+      "Que lor numero de parlatores cresce sempre.",
+      "Que lor vocabulario e grammatica pote cambiar."
+    ],
+    "hint": "Observa lo que occurre al parolas con le passar del tempore.",
+    "explanation": "Nove parolas appare, alteres dispare e le grammatica evolue. Le autor usa «vivente» pro exprimer iste capacitate de cambiar."
+  },
+  {
+    "id": "le-linguas-del-mundo-reading-3",
+    "sourceSlug": "le-linguas-del-mundo",
+    "mode": "reading",
+    "prompt": "Proque labora organisationes international pro proteger linguas con pauc parlatores?",
+    "answers": [
+      "Pro conservar un parte del patrimonio human."
+    ],
+    "choices": [
+      "Pro dar a tote le linguas un alphabeto commun.",
+      "Pro conservar un parte del patrimonio human.",
+      "Pro simplificar le grammatica de iste linguas."
+    ],
+    "hint": "Relaciona le idea de un «tresor cultural» con le periculo de disparer.",
+    "explanation": "Cata lingua reflecte le maniera de viver e pensar de un populo. Si un lingua dispare, un parte de iste patrimonio se perde."
+  },
+  {
+    "id": "le-linguas-del-mundo-reading-4",
+    "sourceSlug": "le-linguas-del-mundo",
+    "mode": "reading",
+    "prompt": "Que significa «un ponte linguistic» in le paragrapho sur interlingua?",
+    "answers": [
+      "Un medio de communication inter personas de linguas differente."
+    ],
+    "choices": [
+      "Un inventario de tote le linguas del mundo.",
+      "Un regula que fixa le ordine del parolas.",
+      "Un medio de communication inter personas de linguas differente."
+    ],
+    "hint": "Pensa al function de un ponte inter duo ripas.",
+    "explanation": "Un ponte uni duo ripas. In le texto, interlingua pote unir personas de culturas differente per le communication."
+  },
+  {
+    "id": "proque-interlingua-es-utile-reading-1",
+    "sourceSlug": "proque-interlingua-es-utile",
+    "mode": "reading",
+    "prompt": "Qual par de phrases illustra le regula verbal mentionate in le texto?",
+    "answers": [
+      "Io parla. Nos parla."
+    ],
+    "choices": [
+      "Io parla. Io parlava.",
+      "Io parla. Nos parla.",
+      "Io parla. Io lege."
+    ],
+    "hint": "Cambia le persona e observa lo que occurre al verbo.",
+    "explanation": "In «io parla» e «nos parla», le persona cambia e le forma «parla» resta identic. In «io parla» e «io parlava», le tempore verbal cambia."
+  },
+  {
+    "id": "proque-interlingua-es-utile-reading-2",
+    "sourceSlug": "proque-interlingua-es-utile",
+    "mode": "reading",
+    "prompt": "Proque pote interlingua facilitar le divulgation scientific?",
+    "answers": [
+      "Proque multe terminos es recognoscibile in plure linguas."
+    ],
+    "choices": [
+      "Proque le scientistas usa sempre le mesme lingua.",
+      "Proque le textos scientific non contine terminos technic.",
+      "Proque multe terminos es recognoscibile in plure linguas."
+    ],
+    "hint": "Cerca le passage sur medicina, biologia e technologia.",
+    "explanation": "Le autor indica que le lectores pote recognoscer multe terminos de iste disciplinas. Isto pote facilitar le comprehension de un texto scientific."
+  },
+  {
+    "id": "proque-interlingua-es-utile-reading-3",
+    "sourceSlug": "proque-interlingua-es-utile",
+    "mode": "reading",
+    "prompt": "Que pote ganiar un projecto si le lectores comprende le texto sin traduction?",
+    "answers": [
+      "Il pote economisar tempore e moneta."
+    ],
+    "choices": [
+      "Il pote economisar tempore e moneta.",
+      "Il pote evitar le publication del texto.",
+      "Il pote limitar su publico a un sol pais."
+    ],
+    "hint": "Relege le paragrapho sur traduction e projectos international.",
+    "explanation": "Si un texto servi a plure publicos, le projecto pote necessitar minus traductiones. Le autor associa isto con un reduction de costos e de tempore."
+  },
+  {
+    "id": "proque-interlingua-es-utile-reading-4",
+    "sourceSlug": "proque-interlingua-es-utile",
+    "mode": "reading",
+    "prompt": "Qual exemplo illustra le valor humanistic que le autor attribue a interlingua?",
+    "answers": [
+      "Meliorar le comprehension inter culturas."
+    ],
+    "choices": [
+      "Identificar un termino de biologia.",
+      "Meliorar le comprehension inter culturas.",
+      "Reducer le costo de un traduction."
+    ],
+    "hint": "Relege le passage sur tolerantia e cooperation.",
+    "explanation": "Le autor liga le communication inter populos al tolerantia e al cooperation. Le valor humanistic concerne le relationes inter personas."
+  },
+  {
+    "id": "un-futuro-interlingual-reading-1",
+    "sourceSlug": "un-futuro-interlingual",
+    "mode": "reading",
+    "prompt": "«Isto permitterea un accesso plus equitabile…» A que se refere «isto»?",
+    "answers": [
+      "Al disponibilitate de textos e informationes in interlingua."
+    ],
+    "choices": [
+      "Al augmento del numero de conferentias.",
+      "Al uso de robots in le scholas.",
+      "Al disponibilitate de textos e informationes in interlingua."
+    ],
+    "hint": "Relege le phrase que comencia con «Imagina».",
+    "explanation": "Le autor imagina textos official, instructiones e informationes scientific disponibile in interlingua. «Isto» resume tote ille proposition."
+  },
+  {
+    "id": "un-futuro-interlingual-reading-2",
+    "sourceSlug": "un-futuro-interlingual",
+    "mode": "reading",
+    "prompt": "Que intende le autor per «neutralitate linguistic»?",
+    "answers": [
+      "Interlingua non pertine a un nation specific."
+    ],
+    "choices": [
+      "Interlingua non pertine a un nation specific.",
+      "Interlingua non ha parolas de origine romanic.",
+      "Interlingua es parlate per le mesme numero de personas in cata pais."
+    ],
+    "hint": "Cerca le expression «proprietate commun».",
+    "explanation": "Le texto presenta interlingua como un instrumento commun a personas de plure nationes. Su neutralitate concerne a qui pertine le lingua."
+  },
+  {
+    "id": "un-futuro-interlingual-reading-3",
+    "sourceSlug": "un-futuro-interlingual",
+    "mode": "reading",
+    "prompt": "Qual uso digital corresponde al futuro imaginate per le autor?",
+    "answers": [
+      "Facilitar le communication inter humanos e robots."
+    ],
+    "choices": [
+      "Reservar le publication in linea al universitates.",
+      "Facilitar le communication inter humanos e robots.",
+      "Limitar le traduction automatic a textos official."
+    ],
+    "hint": "Cerca le applicationes mentionate in le paragrapho sur le sphera digital.",
+    "explanation": "Le autor propone interlingua pro le communication inter robots e humanos. Secundo le texto, su structura simple pote facilitar le comprehension per machinas."
+  },
+  {
+    "id": "un-futuro-interlingual-reading-4",
+    "sourceSlug": "un-futuro-interlingual",
+    "mode": "reading",
+    "prompt": "Qual decision de un schola concorda con le conclusion del texto?",
+    "answers": [
+      "Inseniar interlingua al latere del linguas local."
+    ],
+    "choices": [
+      "Inseniar interlingua al latere del linguas local.",
+      "Reimplaciar tote le linguas local per interlingua.",
+      "Reservar interlingua al alumnos qui jam parla un lingua romanic."
+    ],
+    "hint": "Observa le parolas «auxiliar» e «supplementar».",
+    "explanation": "Le autor propone conservar le linguas local e adder un instrumento commun. Un lingua auxiliar completa le repertorio del alumnos."
+  },
+  {
+    "id": "duo-appartamentos-reading-1",
+    "sourceSlug": "duo-appartamentos",
+    "mode": "reading",
+    "prompt": "Proque vole Eva visitar le appartamento un altere vice?",
+    "answers": [
+      "Pro audir le traffico durante le horas de su lectiones."
+    ],
+    "choices": [
+      "Pro audir le traffico durante le horas de su lectiones.",
+      "Pro mesurar le distantia al metro.",
+      "Pro comparar le luce in le duo dormitorios."
+    ],
+    "hint": "Compara le dominica matino con le lunedi postmeridie.",
+    "explanation": "Eva insenia musica a casa. Le silentio de un dominica matino non garanti le mesme conditiones durante le septimana."
+  },
+  {
+    "id": "duo-appartamentos-reading-2",
+    "sourceSlug": "duo-appartamentos",
+    "mode": "reading",
+    "prompt": "A que se refere «illos» in «a condition que illos finiva»?",
+    "answers": [
+      "Al lectiones de violoncello."
+    ],
+    "choices": [
+      "Al sorores.",
+      "Al lectiones de violoncello.",
+      "Al fenestras del camera."
+    ],
+    "hint": "Que pote finir a un hora determinate?",
+    "explanation": "Le restriction se refere al horario del lectiones. Le proprietaria permitte a Eva de inseniar ante octo horas del vespere."
+  },
+  {
+    "id": "duo-appartamentos-reading-3",
+    "sourceSlug": "duo-appartamentos",
+    "mode": "reading",
+    "prompt": "Si Eva debe usar un studio in le prime caso, quanto economisa le sorores per mense in le secunde?",
+    "answers": [
+      "Vinti euros."
+    ],
+    "choices": [
+      "Trenta euros.",
+      "Cinquanta euros.",
+      "Vinti euros."
+    ],
+    "hint": "Compara le costo del studio con le differentia de precio inter le appartamentos.",
+    "explanation": "Le sorores paga trenta euros de plus pro le habitation, ma economisa cinquanta euros pro le studio. Le differentia es vinti euros."
+  },
+  {
+    "id": "duo-appartamentos-reading-4",
+    "sourceSlug": "duo-appartamentos",
+    "mode": "reading",
+    "prompt": "Proque Clara barra «perfecte»?",
+    "answers": [
+      "Illa ha discoperite un costo que illa non habeva considerate."
+    ],
+    "choices": [
+      "Illa ha discoperite un costo que illa non habeva considerate.",
+      "Le proprietaria del secunde appartamento ha prohibite le musica.",
+      "Le prime appartamento es troppo distante del metro."
+    ],
+    "hint": "Que cambia inter le prime impression e le calculo final?",
+    "explanation": "Le balcon e le metro pareva decisive al initio. Le necessitate de un studio cambia le comparation."
+  },
+  {
+    "id": "le-ultime-autobus-reading-1",
+    "sourceSlug": "le-ultime-autobus",
+    "mode": "reading",
+    "prompt": "Que face Sara dubitar del horario de Hugo?",
+    "answers": [
+      "Le data al pede del pagina."
+    ],
+    "choices": [
+      "Le data al pede del pagina.",
+      "Le nomine del station.",
+      "Un error in le hora imprimite."
+    ],
+    "hint": "Distingue lo que Sara observa del resultato de su verification.",
+    "explanation": "Le folio es de martio e on es in novembre. Le hora pote haber cambiate inter le duo datas."
+  },
+  {
+    "id": "le-ultime-autobus-reading-2",
+    "sourceSlug": "le-ultime-autobus",
+    "mode": "reading",
+    "prompt": "Proque le observation del ascoltator non suffice?",
+    "answers": [
+      "Le observation concerne un dominica."
+    ],
+    "choices": [
+      "Ille non ha vidite le autobus.",
+      "Le observation concerne un dominica.",
+      "Ille ha telephonate post le emission."
+    ],
+    "hint": "Compara «heri» con le dies mentionate per le employata.",
+    "explanation": "Le horario del dominica pote differer del horario del lunedi. Le testimonio pote esser exacte sin esser applicabile hodie."
+  },
+  {
+    "id": "le-ultime-autobus-reading-3",
+    "sourceSlug": "le-ultime-autobus",
+    "mode": "reading",
+    "prompt": "Qual instruction debe sequer un passager iste nocte?",
+    "answers": [
+      "Attender ante le bibliotheca pro le partita a vinti-tres horas."
+    ],
+    "choices": [
+      "Attender ante le mercato a vinti-tres horas.",
+      "Attender ante le bibliotheca pro le partita a dece e medie.",
+      "Attender ante le bibliotheca pro le partita a vinti-tres horas."
+    ],
+    "hint": "Combina le duo informationes confirmate per le station.",
+    "explanation": "Le hora non ha cambiate, ma le parada ante le mercato es claudite. Le bibliotheca es le puncto de incontro temporari."
+  },
+  {
+    "id": "le-ultime-autobus-reading-4",
+    "sourceSlug": "le-ultime-autobus",
+    "mode": "reading",
+    "prompt": "Que suggere Sara con su ultime question?",
+    "answers": [
+      "Un information exacte pote esser insufficiente."
+    ],
+    "choices": [
+      "Un information exacte pote esser insufficiente.",
+      "Le hora de partita es sempre le unic information utile.",
+      "Le documentos imprimite contine sempre errores."
+    ],
+    "hint": "Imagina un passager qui cognosce le hora, ma non le cambio de parada.",
+    "explanation": "Le folio indica le hora correcte. Sin le aviso sur le parada, un passager poterea attender in le loco errate."
+  }
+]

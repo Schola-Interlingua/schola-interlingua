@@ -45,7 +45,7 @@ List<ExportableVocabCard> buildExportableVocabCatalog(
           cards[id] = ExportableVocabCard(
             id: id,
             term: term,
-            translations: translations,
+            translations: Map.unmodifiable(translations),
             levelSlug: level.slug,
             levelTitle: level.title,
             sourceSlug: item.slug,
@@ -60,8 +60,6 @@ List<ExportableVocabCard> buildExportableVocabCatalog(
     ..sort((ExportableVocabCard a, ExportableVocabCard b) {
       final int byLevel = a.levelTitle.compareTo(b.levelTitle);
       if (byLevel != 0) return byLevel;
-      final int bySource = a.sourceTitle.compareTo(b.sourceTitle);
-      if (bySource != 0) return bySource;
       return a.term.compareTo(b.term);
     });
   return sorted;

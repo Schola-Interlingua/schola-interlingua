@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../app_state.dart';
@@ -6,7 +7,8 @@ import '../models/course_models.dart';
 import '../services/guided_session_store.dart';
 
 class ContinueLearning extends StatefulWidget {
-  const ContinueLearning({super.key, this.store});
+  const ContinueLearning({super.key, this.store, this.featured = false});
+  final bool featured;
   final GuidedSessionStore? store;
   @override
   State<ContinueLearning> createState() => _ContinueLearningState();
@@ -58,15 +60,25 @@ class _ContinueLearningState extends State<ContinueLearning> {
             .firstWhere((i) => i.slug == slug, orElse: () => lessons.first)
             .title;
         return Padding(
-          padding: const EdgeInsets.only(bottom: 16),
+          padding: EdgeInsets.only(bottom: widget.featured ? 0 : 16),
           child: FilledButton.icon(
             key: const Key('continue-learning'),
+            style: widget.featured
+                ? FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFD369),
+                    foregroundColor: AppTheme.primaryDark,
+                    textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  )
+                : null,
             onPressed: snapshot.connectionState != ConnectionState.done
                 ? null
                 : () => context.go('/session/$slug'),
             icon: const Icon(Icons.play_arrow_rounded),
             label: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
+              padding: EdgeInsets.symmetric(vertical: widget.featured ? 0 : 3),
               child: Text(
                 resumable
                     ? current.partId != null

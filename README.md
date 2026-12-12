@@ -49,7 +49,7 @@ Le app include actualmente:
 * lectiones e vocabulario structurate per nivellos
 * lecturas, appendices e practica integrate
 * quiz rapide e repaso rapide con audio de pronunciation super parolas e phrases
-* completar phrases del textos e dictato con le audios existente
+* dialogos, construction e reformulation de phrases, comprehension del lecturas, phrases a completar e dictato con le audios existente
 * registro interne local de tentativas e adjutas pro le practica
 * jocos como le sopa de litteras con audio quando on toca le parola
 * synchronization de progresso con Supabase quando le usator aperi session
@@ -81,9 +81,11 @@ Pro illes qui vole saper como le projecto es construite:
 * **Technologias**: Flutter, Supabase e assets del curso original mantenite in le migration.
 
 ### 🧩 Notas pro le practica del curso
-Le catalogo de practica carga su tres fontes in parallelo e indexa le exercitios per ID, fonte e modo. Le partes del curso es calculate un vice per catalogo e reutilisate; le cache non contine progresso del usator. Le selection de repaso gruppa le historia un vice e ordina solmente le eventos del exercitios considerate.
+Le catalogo de practica carga su fontes in parallelo e indexa le exercitios per ID, fonte e modo. Le lector, le practica e le cartas de repaso divide le mesme vocabulario immutabile. Le partes del curso es calculate un vice per catalogo e reutilisate. Le cache non contine progresso del usator. Le selection de repaso gruppa le historia un vice e ordina solmente le eventos del exercitios considerate.
 
-Pro comparar iste calculos con le implementation anterior: in `flutter_app/`, executa `flutter test tool/benchmark_learning.dart --reporter expanded`. Iste benchmark mesura solmente le algoritmos, non le velocitate total del app o de un dispositivo. Le tests de equivalenta verifica le ordine, le partitiones de contento e le programmation de repaso con historias non ordinate e eventos al mesme instante.
+Pro comparar iste calculos con le implementation anterior, entra in `flutter_app/` e executa `flutter test tool/benchmark_learning.dart --reporter expanded`. Iste benchmark mesura solmente le algoritmos, non le velocitate total del app o de un dispositivo. Le tests de equivalenta verifica le ordine, le partitiones de contento e le programmation de repaso con historias non ordinate e eventos al mesme instante.
+
+Pro mesurar le carga initial, le recercas e le salveguarda de un responsa in un curso de 100 partes, executa `flutter test tool/benchmark_runtime.dart --reporter expanded` in `flutter_app/`. Le dimension in bytes corresponde al valores JSON inviate a `SharedPreferences`. Le sistema operative determina quanto es scribite sur disco.
 
 * Le direction del exercitios de pratica (prompt/answer) segue le mesme logica de **Traducer**: le prompt es `term` e le responsa es `item[lang] || item.es`, ubi `lang` veni del selector de linguas in le navbar.
 * Le teclado in schermo deriva su claves del responsa correcte (le litteras in le parola) e adde extras in base al lingua seligite: pro Espaniol, on include `áéíóúüñ`.
@@ -94,12 +96,26 @@ Pro comparar iste calculos con le implementation anterior: in `flutter_app/`, ex
 * Gratias special a Carmelo Serraino pro le contento fornite pro le curso.
 * Multe gratias etiam a Martijn Dekker pro le audios del dece lectiones e pro su contributiones via pull requests.
 * Un sincere gratias a tote illes qui contribue a meliorar iste repositorio con lor suggestiones e aportes.
-* Un regratiamento special a Jacinto Jay Bowks, creator de Chatina, pro su valorose collaboration e supporto al projecto.
+* Un regratiamento special a Jacinto Jay Bowks pro su valorose collaboration e supporto al projecto.
 
+
+### Dialogos in quatro turnos
+
+Le pagina `/dialogos` contine tres scenas pro cata un del sex nivellos. Le ligamine ab `/practica` conserva le nivello seligite. On pote aperir un scena directemente con `/dialogos/<id>`. In cata scena le studiante elige un responsa, ordina fragmentos, completa un phrase e elige un ultime responsa. Le texto, le personages e le replicationes es predefinite.
+
+Le archivo `flutter_app/assets/data/conversations.json` es cargate al aperir le dialogos. Cata scena ha un identificator stabile e quatro turnos in ordine. Le historia local de practica conserva le responsas verificate, le indicios e le solutiones revelate. On pote reprender le dialogo sin cambiar le session guidate. Le resultato conta solmente le responsas correcte al prime tentativa sin adjuta.
+
+Pro verificar le scenas, executa `flutter test test/conversations_test.dart` in `flutter_app/`.
 
 ### Practica in contexto
-Le nove practica appare intra le lectiones, ante le practica de vocabulario existente. `flutter_app/assets/data/learning_activities.json` contine le phrases a completar, le responsas acceptate e le explicationes. Le dictatos es construite ab `vocab.json` e le manifesto del audios, con un maximo de octo exercitios per session; le session sequente priorisa actividades non ancora practicate o plus ancian.
+Le pagina `/practica` permitte practicar per nivello e thema sin cambiar le session guidate active. Le 10 lectiones e 33 themas de vocabulario include dialogos, phrases a ordinar e reformulationes. Le 12 lecturas include quatro questiones de comprehension cata un. Le exercitios de comprehension remane con le texto original.
 
-Le historia usa le clave local `learning_practice_events_v1`. Illo registra le modo, activitate, responsa, resultato, indicios, revelationes, reproductiones, numero de tentativa e tempore transcurrite. Un correcte post un error, un indicio o un audio repetite es distinguite de un correcte al prime tentativa sin adjuta. Le responsas revelate non conta como correctes. Le registro non modifica le SRS existente e non es synchronisate inter dispositivos. Illo resta interne; le interfacie presenta solmente completar phrases e dictato, sin un tabula de historia o statisticas.
+Le archivos in `flutter_app/assets/data/` contine le exercitios. `dialogue_practice.json`, `construction_practice.json`, `rewrite_practice.json` e `reading_practice.json` usa identificatores stabile, un indicio e un explication per exercitio. In le reformulationes, `answers` enumera le variantes acceptate. Le correction ignora majusculas, spatios superflue e punctuation basic. Le fragmentos de un phrase a ordinar debe esser distincte e non comenciar con un altere fragmento complete. `learning_activities.json` contine le phrases a completar. Le dictatos es construite ab `vocab.json` e le manifesto del audios.
+
+Le nove sessiones guidate distribue le exercitios de application inter le partes existente. Le partes completate conserva lor identificatores e le sessiones jam initiate conserva lor sequentia e responsas.
+
+Le app lege le historia anterior in `learning_practice_events_v1` e conserva le nove eventos in paginas de 16 sub le claves `learning_practice_events_v2_*`. In le session guidate, le texto in curso de redaction es salvate in `guided_session_draft_v1` con le revision del session e le identificator del passo. Un cambio de passo invalida le texto anterior.
+
+Le historia registra le modo, activitate, responsa, resultato, indicios, revelationes, reproductiones, numero de tentativa e tempore transcurrite. Un correcte post un error, un indicio o un audio repetite es distinguite de un correcte al prime tentativa sin adjuta. Le responsas revelate non conta como correctes. Le registro non modifica le SRS existente e non es synchronisate inter dispositivos. Le summario de practica libere indica quante responsas esseva correcte al prime tentativa sin adjuta. On pote repeter solmente le exercitios que requireva adjuta o plus de un tentativa.
 
 Validation del practica (2026-10-16): 35 tests Flutter, analyse sin problemas e build web release correcte. Le nove tests verifica le fontes del 38 phrases, existentia del audios de dictato, correction, indicios, revelationes, errores de audio, persistentia, scripturas concurrente e navigation a un altere lection. Le verification in le navigator local includeva un error e un indicio ante le correcte, un dictato correcte sin indicio, reproduction de un phrase WAV (HTTP 200), repetition del audio, revelation del responsa e historia identic post recargar le pagina. Le tests de widgets include un viewport de 320 px; dispositivos iOS/Android non esseva probate.

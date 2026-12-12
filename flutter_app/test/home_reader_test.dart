@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:schola_interlingua_flutter/src/app_state.dart';
 import 'package:schola_interlingua_flutter/src/screens/home_screen.dart';
 import 'package:schola_interlingua_flutter/src/theme/app_theme.dart';
+import 'package:schola_interlingua_flutter/src/widgets/meaning_rich_text.dart';
 
 void main() {
   testWidgets('search refreshes when the language changes and clears results', (
@@ -25,6 +26,107 @@ void main() {
     await tester.enterText(search, '');
     await tester.pump();
     expect(find.text('to speak'), findsNothing);
+  });
+
+  testWidgets('reader reuses pasted words on selection and edits', (
+    WidgetTester tester,
+  ) async {
+    final controller = _CountingController();
+    await tester.runAsync(controller.loadVocab);
+    await tester.pumpWidget(_ReaderTestApp(controller: controller));
+    final reader = find.byKey(const Key('home-reader-input'));
+    final field = tester.widget<TextField>(reader).controller!;
+    TextSpan rendered() => field.buildTextSpan(
+      context: tester.element(reader),
+      style: const TextStyle(),
+      withComposing: false,
+    );
+
+    final prefix = List.filled(40, 'homine, ').join();
+    controller.lookups.clear();
+    await tester.enterText(reader, '${prefix}parla');
+    await tester.pump();
+    final first = rendered();
+    expect(first.toPlainText(), '${prefix}parla');
+    expect(controller.lookups, ['homine', 'parla']);
+
+    controller.lookups.clear();
+    field.selection = const TextSelection.collapsed(offset: 3);
+    await tester.pump();
+    expect(rendered().children, same(first.children));
+    expect(controller.lookups, isEmpty);
+
+    await tester.enterText(reader, '${prefix}parlax');
+    await tester.pump();
+    final edited = rendered();
+    expect(edited.toPlainText(), '${prefix}parlax');
+    expect(edited.children!.first, same(first.children!.first));
+    expect(edited.children!.last.style, isNull);
+    expect(controller.lookups, ['parlax']);
+    expect(first.toPlainText(), '${prefix}parla');
+
+    await tester.enterText(reader, 'homi ne');
+    await tester.pump();
+    await tester.enterText(reader, 'homine');
+    await tester.pump();
+    expect(
+      rendered().children!.single.style?.decoration,
+      TextDecoration.underline,
+    );
+  });
+
+  testWidgets('interactive paragraphs refresh only when inputs change', (
+    WidgetTester tester,
+  ) async {
+    final controller = _CountingController();
+    Widget paragraph(String text) => AppStateScope(
+      controller: controller,
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        home: Scaffold(body: MeaningRichText(text: text)),
+      ),
+    );
+    TextSpan rendered() =>
+        tester
+                .widget<Text>(
+                  find.descendant(
+                    of: find.byType(MeaningRichText),
+                    matching: find.byType(Text),
+                  ),
+                )
+                .textSpan!
+            as TextSpan;
+    await tester.pumpWidget(paragraph('Homine, homine! qzz, qzz.'));
+    expect(controller.lookups, ['homine', 'qzz']);
+    controller.lookups.clear();
+    await tester.runAsync(controller.loadVocab);
+    await tester.pump();
+    final first = rendered();
+    expect(controller.lookups, ['homine', 'qzz']);
+    final active = first.children!.whereType<TextSpan>().where(
+      (span) => span.recognizer != null,
+    );
+    expect(active, hasLength(2));
+    expect(active.first.recognizer, same(active.last.recognizer));
+
+    controller.lookups.clear();
+    controller.refresh();
+    await tester.pump();
+    expect(rendered(), same(first));
+    expect(controller.lookups, isEmpty);
+
+    controller.setSelectedLanguage('en');
+    await tester.pump();
+    expect(controller.lookups, ['homine', 'qzz']);
+    controller.lookups.clear();
+    await tester.pumpWidget(paragraph('Parla.'));
+    expect(rendered().toPlainText(), 'Parla.');
+    expect(controller.lookups, ['parla']);
+    await tester.tapAt(
+      tester.getTopLeft(find.byType(MeaningRichText)) + const Offset(12, 10),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('to speak'), findsOneWidget);
   });
 
   testWidgets('reader highlights pasted text in place and translates a word', (
@@ -135,6 +237,7 @@ void main() {
 Future<void> _tapWordInReader(WidgetTester tester, String word) async {
   final Finder fieldFinder = find.byKey(const Key('home-reader-input'));
   await tester.ensureVisible(fieldFinder);
+  await tester.pumpAndSettle();
   final TextField field = tester.widget<TextField>(fieldFinder);
   final int wordOffset = field.controller!.text.indexOf(word);
   expect(wordOffset, greaterThanOrEqualTo(0));
@@ -151,6 +254,18 @@ Future<void> _tapWordInReader(WidgetTester tester, String word) async {
   );
   await tester.tapAt(editable.localToGlobal(caret.center));
   await tester.pumpAndSettle();
+}
+
+class _CountingController extends AppController {
+  final lookups = <String>[];
+
+  @override
+  String? resolveMeaning(String term, String language) {
+    lookups.add(term);
+    return super.resolveMeaning(term, language);
+  }
+
+  void refresh() => notifyListeners();
 }
 
 class _ReaderTestApp extends StatelessWidget {

@@ -22,7 +22,7 @@ async function fixture(t) {
   await writeFile(path.join(repoDir, 'public/main.dart.js'), 'old app');
   await writeFile(path.join(buildDir, 'main.dart.js'), 'new compiled app');
   await writeFile(path.join(buildDir, 'flutter_bootstrap.js'), '_flutter.buildConfig = {"mainJsPath":"main.dart.js"};');
-  await writeFile(path.join(buildDir, 'index.html'), '<script src="flutter_bootstrap.js" async></script>');
+  await writeFile(path.join(buildDir, 'index.html'), '<head></head><body><script src="flutter_bootstrap.js" async></script></body>');
   return { repoDir, buildDir, commit: 'reviewed-commit', flutterVersion: '3.44.7' };
 }
 
@@ -32,7 +32,10 @@ test('deploys the new bundle, preserves informational pages and versions bootstr
   assert.equal(await readFile(path.join(options.buildDir, info.mainFile), 'utf8'), 'new compiled app');
   assert.equal(info.mainSha256, createHash('sha256').update('new compiled app').digest('hex'));
   assert.ok((await readFile(path.join(options.buildDir, 'flutter_bootstrap.js'), 'utf8')).includes(info.mainFile));
-  assert.match(await readFile(path.join(options.buildDir, 'index.html'), 'utf8'), /flutter_bootstrap\.js\?v=[a-f0-9]{20}/);
+  const html = await readFile(path.join(options.buildDir, 'index.html'), 'utf8');
+  assert.match(html, /flutter_bootstrap\.js\?v=[a-f0-9]{20}/);
+  assert.ok(html.split('</head>')[0].includes(`<link rel="preload" as="script" href="${info.mainFile}">`));
+  assert.equal(html.match(/<script /g).length, 1);
   for (const entry of staticEntries.filter(e => !e.includes('.'))) {
     assert.equal(await readFile(path.join(options.buildDir, entry, 'index.html'), 'utf8'), entry);
   }

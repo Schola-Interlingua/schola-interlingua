@@ -9,6 +9,14 @@ import '../services/exportable_vocab_catalog.dart';
 import '../theme/app_theme.dart';
 import 'srs_review_screen.dart';
 
+void _returnToOrigin(BuildContext context, String fallback) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    context.go(fallback);
+  }
+}
+
 enum DeckDetailKind { favorites, thematic, custom }
 
 class DecksScreen extends StatefulWidget {
@@ -394,7 +402,9 @@ class _DecksHeader extends StatelessWidget {
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    _DecksHeaderCopy(onBack: () => context.go('/course')),
+                    _DecksHeaderCopy(
+                      onBack: () => _returnToOrigin(context, '/course'),
+                    ),
                     const SizedBox(height: 18),
                     FilledButton.icon(
                       key: const Key('create-deck-primary'),
@@ -408,7 +418,7 @@ class _DecksHeader extends StatelessWidget {
                   children: <Widget>[
                     Expanded(
                       child: _DecksHeaderCopy(
-                        onBack: () => context.go('/course'),
+                        onBack: () => _returnToOrigin(context, '/course'),
                       ),
                     ),
                     const SizedBox(width: 24),
@@ -438,7 +448,7 @@ class _DecksHeaderCopy extends StatelessWidget {
       children: <Widget>[
         IconButton(
           onPressed: onBack,
-          tooltip: 'Retornar a Studia',
+          tooltip: 'Retornar',
           icon: const Icon(Icons.arrow_back_rounded),
         ),
         const SizedBox(width: 8),
@@ -678,8 +688,8 @@ class _DeckDetailHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             IconButton(
-              onPressed: () => context.go('/decks'),
-              tooltip: 'Retornar al decks',
+              onPressed: () => _returnToOrigin(context, '/decks'),
+              tooltip: 'Retornar',
               icon: const Icon(Icons.arrow_back_rounded),
             ),
             const SizedBox(width: 8),

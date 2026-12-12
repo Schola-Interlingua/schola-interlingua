@@ -419,7 +419,7 @@ const List<CourseLevel> _baseCourseLevels = <CourseLevel>[
     learningGoals: [
       'Negar phrases, usar pronomines objecto e unir ideas con phrases relative.',
       'Cambiar le puncto de vista con le passivo e ampliar le uso de verbos e adverbios.',
-      'Parlar de occupationes, habitation e technologia.',
+      'Comparar duo habitationes e verificar un annuncio de transporto.',
     ],
     sections: <CourseSection>[
       CourseSection(
@@ -473,6 +473,24 @@ const List<CourseLevel> _baseCourseLevels = <CourseLevel>[
             title: 'Technologia',
             kind: CourseItemKind.vocabulary,
             icon: Icons.memory_rounded,
+          ),
+        ],
+      ),
+      CourseSection(
+        title: 'Lege',
+        kind: LevelSectionKind.lege,
+        items: <CourseItemRef>[
+          CourseItemRef(
+            slug: 'duo-appartamentos',
+            title: 'Duo appartamentos',
+            kind: CourseItemKind.reading,
+            icon: Icons.auto_stories_rounded,
+          ),
+          CourseItemRef(
+            slug: 'le-ultime-autobus',
+            title: 'Le ultime autobus',
+            kind: CourseItemKind.reading,
+            icon: Icons.auto_stories_rounded,
           ),
         ],
       ),

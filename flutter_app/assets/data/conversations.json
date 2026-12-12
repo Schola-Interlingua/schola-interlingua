@@ -1,0 +1,992 @@
+[
+  {
+    "id": "un-amico-in-le-curso",
+    "level": 1,
+    "title": "Le prime die del curso",
+    "speaker": "Hugo",
+    "goal": "Tu es Ana. Tu habita in Buenos Aires, practica cata die e vole studiar con Hugo.",
+    "image": "lection1",
+    "turns": [
+      {
+        "line": "Salute! Io es Hugo. E tu?",
+        "reply": "Salute, Hugo! Io es Ana.",
+        "choices": [
+          "Io es Eva. Salute!",
+          "Salute, Hugo! Io es Ana.",
+          "Salute! Io me appella Maria."
+        ],
+        "hint": "Presenta te con tu nomine.",
+        "why": "«Io es» con tu nomine es un maniera simple de presentar te."
+      },
+      {
+        "line": "Multo placite, Ana! Ubi habita tu?",
+        "reply": "Io habita in Buenos Aires.",
+        "tiles": [
+          "Io",
+          "habita",
+          "in Buenos Aires."
+        ],
+        "hint": "Comencia con le persona e fini con le citate.",
+        "why": "«Habitar in» introduce le citate ubi on vive."
+      },
+      {
+        "line": "Io habita ibi anque! Tu parla interlingua multo ben. Quando practica tu?",
+        "reply": "Io practica cata die.",
+        "gap": "Io practica ___ die.",
+        "words": [
+          "cata"
+        ],
+        "hint": "Tu practica septe dies per septimana.",
+        "why": "«Cata die» indica que tu practica tote le dies del septimana."
+      },
+      {
+        "line": "Io ha un idea. Vole tu practicar con me post le lection?",
+        "reply": "Si, con placer! Nos pote leger insimul.",
+        "choices": [
+          "Hodie io prefere studiar sol.",
+          "No, gratias. Io debe partir ora.",
+          "Si, con placer! Nos pote leger insimul."
+        ],
+        "hint": "Accepta le invitation e propone un activitate.",
+        "why": "«Con placer» es un maniera cordial de acceptar. «Insimul» indica que vos va leger in compania."
+      }
+    ],
+    "closing": "Perfecte! Io ha un historia breve que nos pote leger."
+  },
+  {
+    "id": "jentaculo-al-caffe",
+    "level": 1,
+    "title": "Jentaculo al caffe",
+    "speaker": "Sara",
+    "goal": "Tu vole pan con butyro, caffe con lacte sin sucro e un vitro de aqua.",
+    "image": "lection4",
+    "turns": [
+      {
+        "line": "Bon die! Que vole vos mangiar pro le jentaculo?",
+        "reply": "Pan con butyro, per favor.",
+        "choices": [
+          "Pan con butyro, per favor.",
+          "Pan con caseo, per favor.",
+          "Un ovo e un pomo, gratias."
+        ],
+        "hint": "Comencia con le alimento, non con le bibita.",
+        "why": "«Con» indica lo que tu vole sur le pan. «Per favor» rende le demanda plus amical."
+      },
+      {
+        "line": "E que vole vos biber?",
+        "reply": "Un caffe con lacte, per favor.",
+        "tiles": [
+          "Un caffe",
+          "con lacte,",
+          "per favor."
+        ],
+        "hint": "Nomina le bibita e pois lo que tu vole adder.",
+        "why": "Post «un caffe con lacte» tu pote adder «per favor» pro esser cortese."
+      },
+      {
+        "line": "Quanto sucro vole vos in le caffe?",
+        "reply": "Io lo prefere sin sucro.",
+        "gap": "Io lo prefere ___ sucro.",
+        "words": [
+          "sin"
+        ],
+        "hint": "Tu non vole adder sucro.",
+        "why": "«Sin» indica que on omitte un ingrediente. «Lo» representa le caffe."
+      },
+      {
+        "line": "De accordo. Desira vos alco plus?",
+        "reply": "Si, un vitro de aqua, per favor.",
+        "choices": [
+          "Si, un vitro de aqua, per favor.",
+          "No, gratias. Isto es toto.",
+          "Si, un altere caffe con sucro."
+        ],
+        "hint": "Il manca ancora un bibita al jentaculo.",
+        "why": "«Un vitro de» indica un quantitate. Tu pote anque demandar «un vitro de lacte»."
+      }
+    ],
+    "closing": "Ecce le aqua. Io va apportar le pan e le caffe subito!"
+  },
+  {
+    "id": "sabbato-al-parco",
+    "level": 1,
+    "title": "Un sabbato al parco",
+    "speaker": "Lia",
+    "goal": "Tu invita Lia al parco le sabbato a tres horas. Tu apporta un ballon e Lia le aqua.",
+    "image": "lectura-un-excursion-al-parco",
+    "turns": [
+      {
+        "line": "Io es libere le sabbato. Que face nos?",
+        "reply": "Vole tu ir al parco con me?",
+        "choices": [
+          "Nos pote ir al cinema.",
+          "Vole tu venir a mi casa?",
+          "Vole tu ir al parco con me?"
+        ],
+        "hint": "Invita Lia a passar le die al aere libere.",
+        "why": "«Vole tu» con un infinitivo introduce un invitation. «Con me» indica tu compania."
+      },
+      {
+        "line": "Bon idea! A que hora?",
+        "reply": "Nos nos vide a tres horas.",
+        "tiles": [
+          "Nos nos vide",
+          "a",
+          "tres horas."
+        ],
+        "hint": "Comencia con «nos». Pone le hora al fin.",
+        "why": "Le prime «nos» indica qui face le action. Le secunde exprime reciprocitate, como in «nos nos adjuta»."
+      },
+      {
+        "line": "Pote nos jocar al football?",
+        "reply": "Si! Io apporta un ballon.",
+        "gap": "Si! Io apporta un ___.",
+        "words": [
+          "ballon"
+        ],
+        "hint": "Pensa al objecto que on usa pro jocar.",
+        "why": "«Apportar» significa portar un cosa al loco del incontro."
+      },
+      {
+        "line": "E io, que pote io apportar?",
+        "reply": "Apporta le aqua, per favor.",
+        "choices": [
+          "Apporta un altere ballon.",
+          "Apporta le aqua, per favor.",
+          "Nihil, io ha tote lo que nos necessita."
+        ],
+        "hint": "Post le joco vos va haber sete.",
+        "why": "«Apporta» es le imperativo de «apportar». «Per favor» rende le demanda plus cortese."
+      }
+    ],
+    "closing": "De accordo! Io apporta le aqua. A sabbato!"
+  },
+  {
+    "id": "pomos-al-mercato",
+    "level": 2,
+    "title": "Pomos pro un torta",
+    "speaker": "Rosa",
+    "goal": "Tu compra sex pomos rubie pro un torta. Tu vole le plus grande e ha tu proprie sacco.",
+    "image": "lectura-un-visita-al-mercato",
+    "turns": [
+      {
+        "line": "Bon die! Nos ha pomos verde e rubie. Qual color prefere vos?",
+        "reply": "Le rubie, per favor.",
+        "choices": [
+          "Le verde, gratias.",
+          "Le rubie, per favor.",
+          "Tres verde e tres rubie."
+        ],
+        "hint": "Elige un sol color pro tote le pomos.",
+        "why": "«Le rubie» substitue «le pomos rubie». Le adjectivo de color resta invariabile."
+      },
+      {
+        "line": "Quante pomos vole vos?",
+        "reply": "Io vole sex pomos rubie.",
+        "tiles": [
+          "Io vole",
+          "sex",
+          "pomos rubie."
+        ],
+        "hint": "Post le verbo, indica le numero e pois le fructo.",
+        "why": "«Pomo» prende un «s» al plural. «Rubie» resta sin «s»."
+      },
+      {
+        "line": "Reguarda, io ha pomos de duo dimensiones. Prefere vos le parve o le grande?",
+        "reply": "Le plus grande, per favor. Io va facer un torta.",
+        "gap": "Le plus ___, per favor. Io va facer un torta.",
+        "words": [
+          "grande"
+        ],
+        "hint": "Elige le pomos que occupa plus spatio.",
+        "why": "«Le plus» ante le adjectivo indica le grado maxime. Le pomos que tu elige es le plus grande del gruppo."
+      },
+      {
+        "line": "Un torta! Que bon idea! Ha vos besonio de un sacco?",
+        "reply": "No, gratias. Io ha le mie.",
+        "choices": [
+          "No, gratias. Io ha le mie.",
+          "Si, da me duo, per favor.",
+          "Si, io ha lassate le mie a casa."
+        ],
+        "hint": "Tu ha jam apportate un cosa pro portar le fructos.",
+        "why": "«Le mie» substitue «mi sacco». Post «mi» on debe nominar le objecto."
+      }
+    ],
+    "closing": "Perfecte! Ecce vostre sex pomos. Bon successo con le torta!"
+  },
+  {
+    "id": "photo-de-familia",
+    "level": 2,
+    "title": "Qui es in le photo?",
+    "speaker": "Inés",
+    "goal": "Tu monstra un photo de tu soror Eva in camisa rubie, su marito e lor duo infantes.",
+    "image": "lectura-mi-familia",
+    "turns": [
+      {
+        "line": "Que belle photo! Qui es le femina al sinistra?",
+        "reply": "Mi soror Eva.",
+        "choices": [
+          "Mi matre, Eva.",
+          "Mi cosina Eva.",
+          "Mi soror Eva."
+        ],
+        "hint": "Tu e Eva ha le mesme parentes.",
+        "why": "«Mi soror» indica que tu e Eva ha al minus un parente in commun. «Mi» indica le relation con te."
+      },
+      {
+        "line": "Io non distingue ben le colores. Que porta Eva?",
+        "reply": "Illa porta un camisa rubie.",
+        "tiles": [
+          "Illa porta",
+          "un camisa",
+          "rubie."
+        ],
+        "hint": "Comencia con le pronomine que representa Eva.",
+        "why": "«Illa» representa Eva. «Rubie» describe le camisa e non cambia de forma."
+      },
+      {
+        "line": "E le puero e le puera?",
+        "reply": "Illes es su duo infantes.",
+        "gap": "Illes es su duo ___.",
+        "words": [
+          "infantes"
+        ],
+        "hint": "Cerca le parola collective pro un filio e un filia.",
+        "why": "«Infantes» es le plural de «infante». «Su» indica le relation con Eva e resta invariabile."
+      },
+      {
+        "line": "Le homine detra le infantes sembla multo contente. Qui es ille?",
+        "reply": "Ille es le marito de Eva.",
+        "choices": [
+          "Ille es le fratre de Eva.",
+          "Ille es le patre de Eva.",
+          "Ille es le marito de Eva."
+        ],
+        "hint": "Pensa al relation inter le duo adultos in le photo.",
+        "why": "«Marito» indica le homine con qui Eva es maritate. Eva es su sposa."
+      }
+    ],
+    "closing": "Ah, ora io comprende! Le puero ha le mesme sorriso que su patre."
+  },
+  {
+    "id": "billetes-pro-cordoba",
+    "level": 2,
+    "title": "Duo billetes pro Córdoba",
+    "speaker": "Pablo",
+    "goal": "Tu reserva duo sedes pro Córdoba le venerdi a octo horas del matino. Vos vole seder insimul.",
+    "image": "lection9",
+    "turns": [
+      {
+        "line": "Bon die! A qual citate vole vos viagiar?",
+        "reply": "A Córdoba, per favor.",
+        "choices": [
+          "A Córdoba, per favor.",
+          "A Rosario, per favor.",
+          "A Buenos Aires, per favor."
+        ],
+        "hint": "Indica le destination del viage.",
+        "why": "«A» introduce le destination. Tu pote responder «a Córdoba» sin repeter «io vole viagiar»."
+      },
+      {
+        "line": "Pro qual die e pro quante personas?",
+        "reply": "Duo billetes pro le proxime venerdi, per favor.",
+        "tiles": [
+          "Duo billetes",
+          "pro le proxime",
+          "venerdi,",
+          "per favor."
+        ],
+        "hint": "Indica primo le numero de billetes e pois le die.",
+        "why": "«Duo billetes» indica le numero de passageros. «Pro le proxime venerdi» specifica le die del viage."
+      },
+      {
+        "line": "Le trainos parti a octo e a dece horas del matino. Qual prefere vos?",
+        "reply": "Le traino de octo horas, per favor.",
+        "gap": "Le traino de ___ horas, per favor.",
+        "words": [
+          "octo",
+          "8"
+        ],
+        "hint": "Vos vole prender le prime traino del matino.",
+        "why": "«Le traino de octo horas» identifica le traino. Pro dicer quando illo parti, usa «a octo horas»."
+      },
+      {
+        "line": "Io ha duo sedes in le mesme vagone, ma un es al fronte e le altere al fundo. Va ben assi?",
+        "reply": "Ha vos duo sedes insimul?",
+        "choices": [
+          "Si, le sedes separate va ben.",
+          "Ha vos duo sedes insimul?",
+          "No, io prefere duo vagones differente."
+        ],
+        "hint": "Vos vole poter parlar durante le viage.",
+        "why": "«In le mesme vagone» non indica le distantia inter le sedes. «Insimul» indica que vos vole seder le un al latere del altere."
+      }
+    ],
+    "closing": "Si, io ha trovate duo sedes insimul in le secunde vagone. Bon viage!"
+  },
+  {
+    "id": "un-sede-presso-le-fenestra",
+    "level": 3,
+    "title": "Un sede presso le fenestra",
+    "speaker": "Pablo",
+    "goal": "Tu viagia a Córdoba. Tu cerca le sede 12 presso le fenestra e vole adjuta con tu valise.",
+    "image": "lectura-un-viage-in-tren",
+    "turns": [
+      {
+        "line": "Bon die! Vostre billete, per favor.",
+        "reply": "Ecce mi billete pro Córdoba.",
+        "choices": [
+          "Ecce mi billete pro Rosario.",
+          "Ecce mi billete pro Mendoza.",
+          "Ecce mi billete pro Córdoba."
+        ],
+        "hint": "Verifica le destination de tu viage.",
+        "why": "«Ecce» accompania le gesto de presentar le billete. «Pro» indica le destination."
+      },
+      {
+        "line": "Gratias. Vos pare un poco perdite. Pote io adjutar vos?",
+        "reply": "Si, ubi es mi sede?",
+        "tiles": [
+          "Si,",
+          "ubi",
+          "es",
+          "mi sede?"
+        ],
+        "hint": "Accepta le offerta e demanda un loco.",
+        "why": "«Ubi» introduce un question de loco. «Mi» identifica le sede que tu cerca."
+      },
+      {
+        "line": "Ha vos le numero del sede?",
+        "reply": "Si, le numero dece-duo.",
+        "gap": "Si, le numero ___.",
+        "words": [
+          "dece-duo",
+          "12",
+          "dece duo"
+        ],
+        "hint": "Le numero figura sur tu billete. Essaya scriber lo in litteras.",
+        "why": "Pro 12, uni «dece» e «duo» con un tracto de union."
+      },
+      {
+        "line": "Justo hic, presso le fenestra. E vostre bagage?",
+        "reply": "Pote vos adjutar me con mi valise?",
+        "choices": [
+          "Pote vos adjutar me con mi valise?",
+          "Mi valise es jam in su loco, gratias.",
+          "Io viagia sin bagage."
+        ],
+        "hint": "Tu valise es pesante. Face un demanda cortese.",
+        "why": "«Pote vos» plus le infinitivo «adjutar» es un maniera cortese de peter adjuta."
+      }
+    ],
+    "closing": "Con placer! Io pone le valise hic, supra vostre sede. Bon viage!"
+  },
+  {
+    "id": "piratas-in-le-bibliotheca",
+    "level": 3,
+    "title": "Piratas in le bibliotheca",
+    "speaker": "Elena",
+    "goal": "Tu cerca un libro de aventuras pro tu filia de septe annos. Illa ama piratas. Tu vole le libro pro un septimana.",
+    "image": "lectura-le-casa-de-libros",
+    "turns": [
+      {
+        "line": "Benvenite al bibliotheca! Que cerca vos hodie?",
+        "reply": "Un libro de aventuras, per favor.",
+        "choices": [
+          "Un libro de aventuras, per favor.",
+          "Un libro de geographia, per favor.",
+          "Un libro de grammatica, per favor."
+        ],
+        "hint": "Pensa al typo de historia que interessa tu filia.",
+        "why": "In «un libro de aventuras», «de» introduce le thema del libro."
+      },
+      {
+        "line": "Es le libro pro vos o pro un infante?",
+        "reply": "Pro mi filia. Illa ama le piratas.",
+        "tiles": [
+          "Pro mi filia.",
+          "Illa",
+          "ama",
+          "le piratas."
+        ],
+        "hint": "Indica qui va leger le libro e que ama le lectrice.",
+        "why": "«Pro mi filia» responde directemente al question. «Illa» evita repeter «mi filia»."
+      },
+      {
+        "line": "Io ha plure historias de piratas. Quante annos ha vostre filia?",
+        "reply": "Illa ha septe annos.",
+        "gap": "Illa ha ___ annos.",
+        "words": [
+          "septe",
+          "7"
+        ],
+        "hint": "Le bibliothecaria vole cognoscer le etate del lectrice.",
+        "why": "Pro indicar le etate, usa «haber» con le numero de annos."
+      },
+      {
+        "line": "Alora io recommenda iste libro. Le capitano es un puera de su etate! Vole vos leger lo hic?",
+        "reply": "Pote io prender lo a presto pro un septimana?",
+        "choices": [
+          "Si, io vole leger lo hic e lassar lo sur le tabula.",
+          "Pote io prender lo a presto pro un mense?",
+          "Pote io prender lo a presto pro un septimana?"
+        ],
+        "hint": "Tu vole portar le libro a casa. Precisa le duration.",
+        "why": "«Prender a presto» significa que tu debe retornar le libro. «Pro un septimana» indica le duration."
+      }
+    ],
+    "closing": "Certo! Vos pote retornar lo le proxime septimana. Bon lectura a vostre filia!"
+  },
+  {
+    "id": "duo-jacos-blau",
+    "level": 3,
+    "title": "Duo jacos blau",
+    "speaker": "Nico",
+    "goal": "Tu cerca tu jaco blau. Le nigre es de tu fratre. Tu claves es in le tasca dextere. Le charpa es de Ana.",
+    "image": "lection8",
+    "turns": [
+      {
+        "line": "Attende, tu oblida tu jaco! Es iste le tue, le nigre?",
+        "reply": "No, le jaco nigre es de mi fratre.",
+        "choices": [
+          "Si, le jaco nigre es le mie.",
+          "No, le jaco nigre es de mi fratre.",
+          "No, le jaco nigre es de Ana."
+        ],
+        "hint": "Le color non corresponde. Indica le proprietario.",
+        "why": "«De mi fratre» indica a qui pertine le jaco. «Mi» describe le relation de familia."
+      },
+      {
+        "line": "Ah, pardon! De qual color es tu jaco?",
+        "reply": "Mi jaco es blau.",
+        "tiles": [
+          "Mi jaco",
+          "es",
+          "blau."
+        ],
+        "hint": "Parla de tu proprie vestimento e termina con le color.",
+        "why": "Quando Nico dice «tu jaco», tu responde «mi jaco». Le proprietario resta le mesme."
+      },
+      {
+        "line": "Il ha duo jacos blau super le sedia. Como pote io distinguer los?",
+        "reply": "Mi claves es in le tasca dextere.",
+        "gap": "Mi claves es in le tasca ___.",
+        "words": [
+          "dextere"
+        ],
+        "hint": "Indica de qual latere Nico debe cercar le claves.",
+        "why": "«In» indica le interior del tasca. «Dextere» distingue un tasca del altere."
+      },
+      {
+        "line": "Si, io senti le claves! Ecce tu jaco. E iste charpa, es illo anque le tue?",
+        "reply": "No, le charpa es de Ana.",
+        "choices": [
+          "Si, illo va con mi jaco.",
+          "No, le charpa es de Ana.",
+          "No, le charpa es de mi fratre."
+        ],
+        "hint": "Le charpa e le jaco nigre ha proprietarios differente.",
+        "why": "«De» pote preceder directemente un nomine proprie, como in «le charpa de Ana»."
+      }
+    ],
+    "closing": "Bon, io da le charpa a Ana. E non oblida tu claves!"
+  },
+  {
+    "id": "le-lampada-del-inventor",
+    "level": 4,
+    "title": "Le lampada del inventor",
+    "speaker": "Lina",
+    "goal": "Tu inventa un lampada pro leger. Le prime modello es hic. Su lumine es debile. Tu vole essayar le secunde.",
+    "image": "lectura-le-inventores",
+    "turns": [
+      {
+        "line": "Que es iste nove invention sur tu tabula?",
+        "reply": "Un lampada pro leger al nocte.",
+        "choices": [
+          "Un lampada pro leger al nocte.",
+          "Un lampada pro le jardin.",
+          "Un lampada pro mi bicycletta."
+        ],
+        "hint": "Explica qual activitate tu invention facilita.",
+        "why": "«Pro» plus le infinitivo «leger» indica le scopo del invention."
+      },
+      {
+        "line": "Io vide duo modellos. Qual es le prime?",
+        "reply": "Iste modello hic es le prime.",
+        "tiles": [
+          "Iste modello",
+          "hic",
+          "es",
+          "le prime."
+        ],
+        "hint": "Comencia con le objecto proxime. Indica le loco ante le verbo.",
+        "why": "«Iste» e «hic» indica ambe que le modello es presso te."
+      },
+      {
+        "line": "Accende lo un momento. Pote tu leger le litteras parve?",
+        "reply": "Non ben. Le lumine es troppo debile.",
+        "gap": "Non ben. Le lumine es troppo ___.",
+        "words": [
+          "debile"
+        ],
+        "hint": "Describe le intensitate del lumine. Le contrario es «forte».",
+        "why": "«Troppo» ante «debile» indica que le lumine non suffice pro leger."
+      },
+      {
+        "line": "Io ha le mesme problema. Que face nos nunc?",
+        "reply": "Nos essaya le secunde modello e compara le duo.",
+        "choices": [
+          "Nos conserva le prime sin comparar le duo.",
+          "Nos pone le secunde de latere e continua con le prime.",
+          "Nos essaya le secunde modello e compara le duo."
+        ],
+        "hint": "Il resta un modello que vos non ha ancora essayate.",
+        "why": "«E» uni duo actiones con le mesme subjecto. Le verbos «essaya» e «compara» es in le presente."
+      }
+    ],
+    "closing": "Ah, ora io pote leger mesmo le ultime linea! Le secunde functiona multo melio."
+  },
+  {
+    "id": "un-phrase-pro-mi-avia",
+    "level": 4,
+    "title": "Un phrase pro mi avia",
+    "speaker": "Luc",
+    "goal": "Tu parla espaniol a casa e apprende francese pro parlar con tu avia. Tu vole practicar lentemente, sin scriber.",
+    "image": "lectura-le-linguas-del-mundo",
+    "turns": [
+      {
+        "line": "Ante de comenciar, dice me un cosa. Qual lingua parla tu a casa?",
+        "reply": "A casa io parla espaniol.",
+        "choices": [
+          "A casa io parla francese.",
+          "A casa io parla espaniol.",
+          "A casa io parla portugese."
+        ],
+        "hint": "Pensa a tu conversationes quotidian in casa.",
+        "why": "«A casa» al initio del phrase precisa le situation in que tu parla espaniol."
+      },
+      {
+        "line": "E perque vole tu apprender francese?",
+        "reply": "Proque io vole parlar con mi avia.",
+        "tiles": [
+          "Proque",
+          "io vole",
+          "parlar",
+          "con mi avia."
+        ],
+        "hint": "Comencia con le conjunction que introduce tu motivo.",
+        "why": "«Proque» introduce un explication con subjecto e verbo. Post «vole», usa «parlar»."
+      },
+      {
+        "line": "Alora, un salutation pro illa. Bonjour, grand-mère, comment vas-tu? Es isto troppo rapide?",
+        "reply": "Si, pote tu parlar plus lentemente?",
+        "gap": "Si, pote tu parlar plus ___?",
+        "words": [
+          "lentemente"
+        ],
+        "hint": "Tu vole cambiar le rhythmo. Forma un adverbio a partir de «lente».",
+        "why": "«Lentemente» describe como Luc parla. «Plus» modifica le adverbio pro demandar un cambio de rhythmo."
+      },
+      {
+        "line": "Bonjour… grand-mère… comment… vas-tu? Vole tu scriber le phrase o repeter lo con me?",
+        "reply": "Io prefere repeter lo con te.",
+        "choices": [
+          "Io prefere copiar lo in mi quaderno.",
+          "Io prefere repeter lo con te.",
+          "Io vole scriber lo ante de parlar."
+        ],
+        "hint": "Selige le activitate que non require un penna.",
+        "why": "«O» presenta duo alternativas. «Repeter lo» reprende «repeter le phrase»."
+      }
+    ],
+    "closing": "Perfecte, nos lo dice insimul, parola per parola. Bonjour, grand-mère!"
+  },
+  {
+    "id": "pizzas-pro-octo",
+    "level": 4,
+    "title": "Pizzas pro octo",
+    "speaker": "Rosa",
+    "goal": "Tu ordina duo pizzas grande con caseo pro octo personas. Tu paga pro totes con le summa exacte.",
+    "image": "lection5",
+    "turns": [
+      {
+        "line": "Bon vespere! Quante pizzas vole vos e de qual dimension?",
+        "reply": "Duo pizzas grande, per favor.",
+        "choices": [
+          "Duo pizzas medie, per favor.",
+          "Tres pizzas grande, per favor.",
+          "Duo pizzas grande, per favor."
+        ],
+        "hint": "Verifica le quantitate e le dimension.",
+        "why": "Le substantivo «pizzas» es plural. Le adjectivo «grande» resta invariable."
+      },
+      {
+        "line": "Con caseo o con tomate?",
+        "reply": "Ambe con caseo, per favor.",
+        "tiles": [
+          "Ambe",
+          "con caseo,",
+          "per favor."
+        ],
+        "hint": "Comencia con un parola que include le duo pizzas.",
+        "why": "«Ambe» indica que tu selige le mesme ingrediente pro le duo pizzas."
+      },
+      {
+        "line": "De accordo. Quante plattos debe io apportar?",
+        "reply": "Nos es octo personas. Un platto pro cata uno, gratias.",
+        "gap": "Nos es ___ personas. Un platto pro cata uno, gratias.",
+        "words": [
+          "octo",
+          "8"
+        ],
+        "hint": "Conta le personas al tabula, non le pizzas.",
+        "why": "«Cata uno» distribue le plattos individualmente. Octo personas ha dunque besonio de octo plattos."
+      },
+      {
+        "line": "Ecce le pizzas e le plattos. Cata pizza costa dece-duo euros. Paga vos separatemente?",
+        "reply": "No, io paga pro totes. Ecce vinti-quatro euros.",
+        "choices": [
+          "No, io paga pro totes. Ecce vinti-quatro euros.",
+          "Si, cata uno paga su parte.",
+          "No, io paga pro totes. Ecce dece-duo euros."
+        ],
+        "hint": "Tu paga le conto integre. Multiplica le precio de un pizza per duo.",
+        "why": "Duo vices dece-duo face vinti-quatro. «Pro totes» include le gruppo integre."
+      }
+    ],
+    "closing": "Gratias, le summa es exacte. Bon appetito a totes!"
+  },
+  {
+    "id": "guida-pro-visitatores",
+    "level": 5,
+    "title": "Del station al bibliotheca",
+    "speaker": "Ada",
+    "goal": "Tu ha finite un guida in Interlingua. Porta un copia venerdi e pede a Ada de sequer le instructiones sin un carta.",
+    "image": "lectura-le-casa-de-libros",
+    "turns": [
+      {
+        "line": "Le prime visitatores arriva lunedi. Como va tu guida?",
+        "reply": "Io ha finite le texto. Vole tu leger lo?",
+        "choices": [
+          "Io ha finite le texto. Vole tu leger lo?",
+          "Io ha solmente le titulo. Me adjuta tu?",
+          "Io comenciara le texto lunedi matino."
+        ],
+        "hint": "Indica quanto del labor tu ha ja facite.",
+        "why": "«Ha finite» indica que le texto es ja preste pro un lector."
+      },
+      {
+        "line": "Con placer! Io vide le bibliotheca sur le copertura. Le promenada comencia ibi o al station?",
+        "reply": "On parti del station e va al bibliotheca.",
+        "tiles": [
+          "On parti",
+          "del station",
+          "e va",
+          "al bibliotheca."
+        ],
+        "hint": "Le titulo indica le initio e le fin del via.",
+        "why": "«Del» indica le puncto de partita e «al» le destination."
+      },
+      {
+        "line": "Io passa per le station cata matino. Quando pote tu portar me un copia?",
+        "reply": "Io te portara un copia venerdi.",
+        "gap": "Io te portara un copia ___.",
+        "words": [
+          "venerdi"
+        ],
+        "hint": "In qual die va tu incontrar Ada?",
+        "why": "«Portara» situa le action in le futuro. Le die precisa quando."
+      },
+      {
+        "line": "Ben. Io ha un carta del citate sur mi telephono. Pote io consultar lo durante le promenada?",
+        "reply": "Proba sin le carta. Io vole saper si le texto es clar.",
+        "choices": [
+          "Proba sin le carta. Io vole saper si le texto es clar.",
+          "Si, consulta le carta a cata cruce.",
+          "Lassa le guida a casa e usa solo le carta."
+        ],
+        "hint": "Como pote Ada verificar si le guida suffice?",
+        "why": "«Proba» invita Ada a facer le percurso como un visitator que ha solo le guida."
+      }
+    ],
+    "closing": "De accordo! Si io me perde, io te dicera exactemente ubi."
+  },
+  {
+    "id": "excursion-dominica",
+    "level": 5,
+    "title": "Un altere die pro le excursion",
+    "speaker": "Bruno",
+    "goal": "Tu labora sabbato. Propone le traino de dominica a dece horas. Tu ha contate sex personas e comprara le billetes hodie.",
+    "image": "lectura-un-viage-in-tren",
+    "turns": [
+      {
+        "line": "Il ha ancora placias pro le excursion de sabbato. Vamos?",
+        "reply": "Io labora sabbato. E si nos va dominica?",
+        "choices": [
+          "Sabbato me conveni. A que hora parti le traino?",
+          "Io es libere sabbato, ma dominica io labora.",
+          "Io labora sabbato. E si nos va dominica?"
+        ],
+        "hint": "Explica le conflicto e propone un altere die.",
+        "why": "«E si nos va…?» propone un cambio e invita Bruno a dar su opinion."
+      },
+      {
+        "line": "Dominica va ben. Il ha un traino a octo e un altere a dece.",
+        "reply": "Que nos prende le traino de dece horas!",
+        "tiles": [
+          "Que nos",
+          "prende",
+          "le traino",
+          "de dece horas!"
+        ],
+        "hint": "Invita le gruppo a prender le traino plus tarde.",
+        "why": "«Que nos» con le presente es un maniera de proponer un action in commun."
+      },
+      {
+        "line": "Con mi soror nos es sex. Ha tu pensate a illa?",
+        "reply": "Si, io ha ja contate tu soror.",
+        "gap": "Si, io ___ ja contate tu soror.",
+        "words": [
+          "ha"
+        ],
+        "hint": "Usa le auxiliar del presente perfecte, como in le question de Bruno.",
+        "why": "«Ha ja contate» confirma que le soror de Bruno figura in le total."
+      },
+      {
+        "line": "Io pote ir al station deman. Vole tu que io compra le billetes?",
+        "reply": "Gratias, ma io los comprara hodie pro nos totes.",
+        "choices": [
+          "Si, compra le sex billetes deman.",
+          "Compra un billet pro te. Le alteres pagara al station.",
+          "Gratias, ma io los comprara hodie pro nos totes."
+        ],
+        "hint": "Confirma qui assume le compra e in qual die.",
+        "why": "«Los» reprende le billetes. «Comprara» exprime le compromisso que tu prende."
+      }
+    ],
+    "closing": "Perfecte, alora io avisara le alteres del nove hora."
+  },
+  {
+    "id": "prime-presentation",
+    "level": 5,
+    "title": "Tres minutas ante le publico",
+    "speaker": "Hugo",
+    "goal": "Tu adjuta Hugo a parlar de Interlingua. Propone un historia personal, tres minutas e un proba con te iste vespere.",
+    "image": "lectura-proque-interlingua-es-utile",
+    "turns": [
+      {
+        "line": "Deman io parla de Interlingua pro le prime vice in publico. Comencia io con un lista de regulas?",
+        "reply": "Conta un historia tue. Quando ha Interlingua essite utile pro te?",
+        "choices": [
+          "Si, explica primo tote le regulas del plural.",
+          "Conta un historia tue. Quando ha Interlingua essite utile pro te?",
+          "Comencia con le datas del historia de Interlingua."
+        ],
+        "hint": "Invita Hugo a parlar de su proprie experientia.",
+        "why": "«Conta» da un consilio directe. «Tue» indica que le historia pertine a Hugo."
+      },
+      {
+        "line": "Io ha cognoscite un amica in Lisboa gratias a Interlingua. Nos ha parlate tota le nocte!",
+        "reply": "Comencia con le nocte que vos passava in Lisboa.",
+        "tiles": [
+          "Comencia",
+          "con le nocte",
+          "que vos passava",
+          "in Lisboa."
+        ],
+        "hint": "Reprende le episodio que Hugo ha justo narrate.",
+        "why": "«Vos» se refere a Hugo e su amica. «Passava» evoca un momento del passato."
+      },
+      {
+        "line": "Io poterea parlar de illa durante un hora. Quanto tempore ha io deman?",
+        "reply": "Tu ha solo tres minutas.",
+        "gap": "Tu ha solo ___ minutas.",
+        "words": [
+          "tres",
+          "3"
+        ],
+        "hint": "Recuerda le limite de tempore de su presentation.",
+        "why": "«Solo» sublinea que le tempore es breve. Hugo debe eliger un sol episodio."
+      },
+      {
+        "line": "Como sapera io si mi historia es troppo longe?",
+        "reply": "Conta me le historia iste vespere. Io guardara le horologio.",
+        "choices": [
+          "Conta me le historia deman post le presentation.",
+          "Inviara tu le texto al organisatores deman?",
+          "Conta me le historia iste vespere. Io guardara le horologio."
+        ],
+        "hint": "Offere de mesurar le tempore ante le presentation.",
+        "why": "«Conta» invita Hugo a practicar. «Io guardara» indica lo que tu facera pro adjutar le."
+      }
+    ],
+    "closing": "Gratias! Io venira con mi notas e un sol historia."
+  },
+  {
+    "id": "precio-con-calefaction",
+    "level": 6,
+    "title": "Quanto costa le calefaction?",
+    "speaker": "Nora",
+    "goal": "Tu pote pagar al maximo 600 euros per mense pro un appartamento, calefaction includite. Pede confirmation per scripto.",
+    "image": "lectura-duo-appartamentos",
+    "turns": [
+      {
+        "line": "Le appartamento del centro costa 540 euros. Illo del parco costa 590. Vole tu visitar primo le minus car?",
+        "reply": "Un momento. Es le calefaction includite in ambe precios?",
+        "choices": [
+          "Si, 540 euros es le total, sin dubita.",
+          "Io pote pagar 650 euros, dunque ambe me conveni.",
+          "Un momento. Es le calefaction includite in ambe precios?"
+        ],
+        "hint": "Verifica si le duo precios comprende le mesme servicios.",
+        "why": "Le precio de base non basta. Tu debe comparar le gastos total de cata mense."
+      },
+      {
+        "line": "In le centro tu paga 90 euros de plus cata mense pro le calefaction. Al parco illo es includite.",
+        "reply": "Alora le appartamento del centro es troppo car pro me.",
+        "tiles": [
+          "Alora",
+          "le appartamento del centro",
+          "es troppo car",
+          "pro me."
+        ],
+        "hint": "Adde le gasto mensual al precio del centro.",
+        "why": "Le total del centro es 630 euros, trenta plus que tu limite."
+      },
+      {
+        "line": "E si tu prende illo del parco, quanto te resta de tu 600 euros?",
+        "reply": "Il me resta dece euros per mense.",
+        "gap": "Il me resta ___ euros per mense.",
+        "words": [
+          "dece",
+          "10"
+        ],
+        "hint": "Subtrahe le total del parco de tu limite mensual.",
+        "why": "Le calefaction es ja includite. Le differentia inter 600 e 590 es dece."
+      },
+      {
+        "line": "Le proprietario del parco me lo ha confirmate per telephono. Es isto sufficiente?",
+        "reply": "Non ancora. Pote ille confirmar lo per scripto?",
+        "choices": [
+          "Si, un confirmation oral me basta.",
+          "Non ancora. Pote ille confirmar lo per scripto?",
+          "Non, io prefere le appartamento de 630 euros."
+        ],
+        "hint": "Pensa al forma in que tu vole conservar le accordo.",
+        "why": "«Lo» reprende le facto que le precio include le calefaction. «Non ancora» indica lo que manca."
+      }
+    ],
+    "closing": "Certo. Io le scribera hodie e te inviara su responsa."
+  },
+  {
+    "id": "parada-temporari",
+    "level": 6,
+    "title": "Ubi attende nos le autobus?",
+    "speaker": "Sara",
+    "goal": "Tu accompania un gruppo al museo. Verifica le annuncio pro le linea 4 de hodie e invia al gruppo le parada e le hora.",
+    "image": "lectura-le-ultime-autobus",
+    "turns": [
+      {
+        "line": "Mira, duo avisos sur le porta del hotel. Un dice «Linea 4, ab hodie» e le altere «Linea 7, ab deman».",
+        "reply": "Nos prende le 4. Que dice le aviso que entra in vigor hodie?",
+        "choices": [
+          "Nos prende le 7. Lege le aviso que vale ab deman.",
+          "Nos prende le 4. Que dice le aviso que entra in vigor hodie?",
+          "Lege le duo avisos. Nos prendera le 7 hodie."
+        ],
+        "hint": "Combina le numero de tu linea con le die del visita.",
+        "why": "«Que entra in vigor hodie» identifica le aviso que se applica al viage de tu gruppo."
+      },
+      {
+        "line": "«Le parada ante le hotel es claudite durante le obras.» E nostre gruppo attende justo hic!",
+        "reply": "Alora nos non pote prender le autobus hic.",
+        "tiles": [
+          "Alora nos",
+          "non pote",
+          "prender le autobus",
+          "hic."
+        ],
+        "hint": "Nega le possibilitate de partir de iste parada.",
+        "why": "«Non» precede «pote». Le clausura concerne le parada, non tote le linea."
+      },
+      {
+        "line": "Un momento, il ha ancora un phrase. «Parada temporari ante le theatro. Partita a nove horas.» Ubi attende nos, alora?",
+        "reply": "Nos attende ante le theatro.",
+        "gap": "Nos attende ante le ___.",
+        "words": [
+          "theatro"
+        ],
+        "hint": "Cerca le edificio mentionate post «Parada temporari».",
+        "why": "«Ante» situa le parada in fronte del edificio, al exterior."
+      },
+      {
+        "line": "Nos ha ancora vinti minutas. Que va tu scriber al gruppo?",
+        "reply": "Linea 4. Attende ante le theatro. Le autobus parti a nove horas.",
+        "choices": [
+          "Linea 4. Attende ante le theatro. Le autobus parti a nove horas.",
+          "Linea 4. Attende ante le hotel. Le autobus parti a nove horas.",
+          "Linea 4. Attende ante le theatro. Le autobus parti a nove e vinti."
+        ],
+        "hint": "Distingue le hora de partita del tempore que resta.",
+        "why": "Il resta vinti minutas ante le partita. Le hora annunciate non cambia."
+      }
+    ],
+    "closing": "Ben, io va cercar ante le hotel le personas que non ha vidite tu message."
+  },
+  {
+    "id": "photo-del-inventrice",
+    "level": 6,
+    "title": "Un photo pro le articulo",
+    "speaker": "Rui",
+    "goal": "Tu redige un articulo. Eva permitte publicar su parolas, ma non su portrait. Usa un photo del robot e invia le texto a Eva.",
+    "image": "lectura-le-inventores",
+    "turns": [
+      {
+        "line": "Io ha duo photos de heri. In un, Eva monstra le robot. In le altere, on vide solo le robot. Qual prefere tu?",
+        "reply": "Illo que monstra solo le robot. Eva non vole que nos publica su portrait.",
+        "choices": [
+          "Illo que monstra solo le robot. Eva non vole que nos publica su portrait.",
+          "Illo in que Eva tene le robot. On vide ben su facie.",
+          "Usa ambe photos, un al initio e un al fin."
+        ],
+        "hint": "Respecta le decision de Eva re su imagine.",
+        "why": "«Que monstra solo le robot» identifica le photo que nos pote publicar."
+      },
+      {
+        "line": "Dunque, debe io eliminar anque le parolas de Eva?",
+        "reply": "Non, su parolas pote esser publicate.",
+        "tiles": [
+          "Non,",
+          "su parolas",
+          "pote esser",
+          "publicate."
+        ],
+        "hint": "Distingue le permission de citar Eva del permission de monstrar su facie.",
+        "why": "«Pote esser publicate» es passive. Le parolas recipe le action de publicar."
+      },
+      {
+        "line": "Que scribe io sub le photo? Io vole que le lectores sape qui ha construite le robot.",
+        "reply": "Ecce le robot que Eva ha construite.",
+        "gap": "Ecce le robot ___ Eva ha construite.",
+        "words": [
+          "que"
+        ],
+        "hint": "Uni le duo ideas. Eva ha construite le robot.",
+        "why": "«Que» reprende «le robot», le objecto directe de «ha construite»."
+      },
+      {
+        "line": "Ben. Le articulo es preste. Qui recipera le texto ante le publication?",
+        "reply": "Io lo inviara a Eva pro verificar le citationes.",
+        "choices": [
+          "Io lo inviara solo al photographo pro verificar le imagine.",
+          "Io lo inviara a Eva pro verificar le citationes.",
+          "Io lo inviara a Eva post le publication."
+        ],
+        "hint": "Qui pote verificar le parolas del interview ante le publication?",
+        "why": "«Lo» substitue «le texto». Eva potera verificar su parolas ante que le publico los lege."
+      }
+    ],
+    "closing": "Perfecte. Intertanto io preparara le photo del robot."
+  }
+]

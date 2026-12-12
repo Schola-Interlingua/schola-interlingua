@@ -22,6 +22,9 @@ void main() {
   ) async {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     addTearDown(tester.view.resetViewInsets);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    tester.view.devicePixelRatio = 1;
     for (final size in const [
       Size(320, 568),
       Size(390, 844),
@@ -30,6 +33,7 @@ void main() {
       Size(1024, 768),
       Size(1440, 900),
     ]) {
+      tester.view.physicalSize = size;
       await tester.binding.setSurfaceSize(size);
       final controller = AppController();
       await tester.runAsync(controller.loadVocab);
@@ -48,6 +52,8 @@ void main() {
           '/decks/theme/basico1',
           '/jocos/wordsearch',
           '/review',
+          '/practica',
+          '/reading/le-ultime-autobus',
           '/settings',
           '/entrar',
         ]) {

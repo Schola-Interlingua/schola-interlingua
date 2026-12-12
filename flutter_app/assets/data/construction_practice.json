@@ -1,0 +1,1504 @@
+[
+  {
+    "id": "lection1-order-1",
+    "sourceSlug": "lection1",
+    "mode": "order",
+    "prompt": "Presenta Ana como un amica.",
+    "answers": [
+      "Ana es un amica."
+    ],
+    "tiles": [
+      "Ana",
+      "es",
+      "un amica."
+    ],
+    "hint": "Comencia con le nomine del persona.",
+    "explanation": "«Un» introduce «amica». On usa le mesme articulo in «un amico»."
+  },
+  {
+    "id": "lection1-order-2",
+    "sourceSlug": "lection1",
+    "mode": "order",
+    "prompt": "Explica proque nos practica. Comencia con «Nos».",
+    "answers": [
+      "Nos practica pro meliorar nostre expression."
+    ],
+    "tiles": [
+      "Nos",
+      "practica",
+      "pro",
+      "meliorar",
+      "nostre expression."
+    ],
+    "hint": "Que vole nos meliorar?",
+    "explanation": "«Pro» introduce le scopo. Le verbo que seque, «meliorar», resta in le infinitivo."
+  },
+  {
+    "id": "lection2-order-1",
+    "sourceSlug": "lection2",
+    "mode": "order",
+    "prompt": "Conta como comencia le die de Pedro.",
+    "answers": [
+      "Pedro se evelia a septe horas."
+    ],
+    "tiles": [
+      "Pedro",
+      "se",
+      "evelia",
+      "a septe horas."
+    ],
+    "hint": "Mitte le pronomine reflexive ante le verbo.",
+    "explanation": "«Se» refere a Pedro. Si io parla de me mesme, io dice «io me evelia»."
+  },
+  {
+    "id": "lection2-order-2",
+    "sourceSlug": "lection2",
+    "mode": "order",
+    "prompt": "Explica proque Pedro prende un libro.",
+    "answers": [
+      "Pedro prende un libro pro leger."
+    ],
+    "tiles": [
+      "Pedro",
+      "prende",
+      "un libro",
+      "pro leger."
+    ],
+    "hint": "Mitte le objecto de «prende» ante le scopo.",
+    "explanation": "«Prende» indica le action de Pedro. «Pro leger» explica su intention."
+  },
+  {
+    "id": "lection3-order-1",
+    "sourceSlug": "lection3",
+    "mode": "order",
+    "prompt": "Ubi es le catto? Comencia con le animal.",
+    "answers": [
+      "Le catto es sub le sedia."
+    ],
+    "tiles": [
+      "Le catto",
+      "es",
+      "sub",
+      "le sedia."
+    ],
+    "hint": "Qual parola indica un position inferior?",
+    "explanation": "«Sub le sedia» indica le loco del catto. «Sur le sedia» indicarea un altere position."
+  },
+  {
+    "id": "lection3-order-2",
+    "sourceSlug": "lection3",
+    "mode": "order",
+    "prompt": "Describe le dormitorio. Comencia con le loco.",
+    "answers": [
+      "Sur le lecto il ha duo cossinos rubie."
+    ],
+    "tiles": [
+      "Sur le lecto",
+      "il ha",
+      "duo",
+      "cossinos rubie."
+    ],
+    "hint": "Post le loco, annuncia lo que existe.",
+    "explanation": "«Il ha» introduce le objectos. Solmente «cossinos» prende le marca del plural."
+  },
+  {
+    "id": "lection4-order-1",
+    "sourceSlug": "lection4",
+    "mode": "order",
+    "prompt": "Indica le hora de tu jentaculo. Comencia con «Io» e termina con le hora.",
+    "answers": [
+      "Io mangia pan con butyro a octo e medie."
+    ],
+    "tiles": [
+      "Io",
+      "mangia",
+      "pan con butyro",
+      "a octo e medie."
+    ],
+    "hint": "Que mangia tu? Quando?",
+    "explanation": "«A» precede le hora de un evento. «E medie» adde trenta minutas."
+  },
+  {
+    "id": "lection4-order-2",
+    "sourceSlug": "lection4",
+    "mode": "order",
+    "prompt": "Describe tu rutina. Comencia con le hora e termina con le modo.",
+    "answers": [
+      "A septe horas io me vesti rapidemente."
+    ],
+    "tiles": [
+      "A septe horas",
+      "io",
+      "me",
+      "vesti",
+      "rapidemente."
+    ],
+    "hint": "Le pronomine reflexive de «io» es «me».",
+    "explanation": "«Me» precede «vesti». Pro formar «rapidemente», adde «-mente» a «rapide» sin eliminar le «e»."
+  },
+  {
+    "id": "lection5-order-1",
+    "sourceSlug": "lection5",
+    "mode": "order",
+    "prompt": "Ordina un pizza. Nomina le pizza ante le ingrediente.",
+    "answers": [
+      "Io vole un pizza con tomate."
+    ],
+    "tiles": [
+      "Io",
+      "vole",
+      "un pizza",
+      "con tomate."
+    ],
+    "hint": "Que vole tu? Con que ingrediente?",
+    "explanation": "«Con» liga le pizza a su ingrediente. Pro adder un secunde ingrediente, dice «con tomate e caseo»."
+  },
+  {
+    "id": "lection5-order-2",
+    "sourceSlug": "lection5",
+    "mode": "order",
+    "prompt": "Indica tu preferentia al fin del prandio. Comencia con «Io».",
+    "answers": [
+      "Io prefere biber aqua frigide."
+    ],
+    "tiles": [
+      "Io",
+      "prefere",
+      "biber",
+      "aqua frigide."
+    ],
+    "hint": "Mitte le action post «prefere».",
+    "explanation": "In «prefere biber», le secunde verbo conserva su «-r». «Frigide» describe le aqua."
+  },
+  {
+    "id": "lection6-order-1",
+    "sourceSlug": "lection6",
+    "mode": "order",
+    "prompt": "Guida un tourista. Comencia con le museo.",
+    "answers": [
+      "Le museo se trova detra le libreria."
+    ],
+    "tiles": [
+      "Le museo",
+      "se trova",
+      "detra",
+      "le libreria."
+    ],
+    "hint": "Termina con le loco que servi de referentia.",
+    "explanation": "«Se trova» indica le position del museo. «Detra» e «ante» indica positiones opposite."
+  },
+  {
+    "id": "lection6-order-2",
+    "sourceSlug": "lection6",
+    "mode": "order",
+    "prompt": "Presenta le museo le plus cognoscite. Comencia con «Isto».",
+    "answers": [
+      "Isto es le plus famose museo del citate."
+    ],
+    "tiles": [
+      "Isto",
+      "es",
+      "le plus famose",
+      "museo",
+      "del citate."
+    ],
+    "hint": "Qual museo occupa le prime loco in fama?",
+    "explanation": "«Le plus famose» exprime un superlativo. «Del citate» delimita le gruppo de museos."
+  },
+  {
+    "id": "lection7-order-1",
+    "sourceSlug": "lection7",
+    "mode": "order",
+    "prompt": "Compara le temperatura de duo saisones. Comencia con le estate.",
+    "answers": [
+      "Le estate es plus calide que le hiberno."
+    ],
+    "tiles": [
+      "Le estate",
+      "es",
+      "plus calide",
+      "que",
+      "le hiberno."
+    ],
+    "hint": "Mitte «que» ante le secunde saison.",
+    "explanation": "In «plus calide que», «plus» indica un grado superior e «que» introduce le termino de comparation."
+  },
+  {
+    "id": "lection7-order-2",
+    "sourceSlug": "lection7",
+    "mode": "order",
+    "prompt": "Describe un cambio del tempore. Comencia con le frequentia.",
+    "answers": [
+      "A vices le vento deveni multo forte."
+    ],
+    "tiles": [
+      "A vices",
+      "le vento",
+      "deveni",
+      "multo forte."
+    ],
+    "hint": "Quando eveni isto? Que cambia?",
+    "explanation": "«A vices» indica le frequentia. «Multo» indica le grado de fortia del vento."
+  },
+  {
+    "id": "lection8-order-1",
+    "sourceSlug": "lection8",
+    "mode": "order",
+    "prompt": "Dice como tu vole pagar le camisa. Comencia con «Io» e termina con le medio de pagamento.",
+    "answers": [
+      "Io vole pagar le camisa con un carta de credito."
+    ],
+    "tiles": [
+      "Io",
+      "vole",
+      "pagar",
+      "le camisa",
+      "con un carta de credito."
+    ],
+    "hint": "Post «vole», usa le infinitivo. Termina con le medio de pagamento.",
+    "explanation": "«Pagar» conserva le «-r» post «vole». «Con» introduce le medio de pagamento."
+  },
+  {
+    "id": "lection8-order-2",
+    "sourceSlug": "lection8",
+    "mode": "order",
+    "prompt": "Annuncia un disconto. Comencia con le venditor e termina con le clientes.",
+    "answers": [
+      "Le venditor offere un disconto de dece per cento al clientes fidel."
+    ],
+    "tiles": [
+      "Le venditor",
+      "offere",
+      "un disconto",
+      "de dece per cento",
+      "al clientes fidel."
+    ],
+    "hint": "Indica primo lo que le venditor offere, pois le quantitate e le destinatarios.",
+    "explanation": "«De dece per cento» precisa le valor del disconto. «Al» combina «a» e «le»."
+  },
+  {
+    "id": "lection9-order-1",
+    "sourceSlug": "lection9",
+    "mode": "order",
+    "prompt": "Annuncia un plano de viage. Comencia con «Nos».",
+    "answers": [
+      "Nos va reservar duo sedes pro venerdi."
+    ],
+    "tiles": [
+      "Nos",
+      "va",
+      "reservar",
+      "duo sedes",
+      "pro venerdi."
+    ],
+    "hint": "Mitte le numero ante le nomine e le die al fin.",
+    "explanation": "«Va» con le infinitivo «reservar» presenta un action futur. «Duo» precede le nomine plural."
+  },
+  {
+    "id": "lection9-order-2",
+    "sourceSlug": "lection9",
+    "mode": "order",
+    "prompt": "Indica le duration approximate del viage. Comencia con le trajecto.",
+    "answers": [
+      "Le trajecto dura circa quatro horas."
+    ],
+    "tiles": [
+      "Le trajecto",
+      "dura",
+      "circa",
+      "quatro horas."
+    ],
+    "hint": "Que parola indica que le duration non es exacte?",
+    "explanation": "«Circa» precede le quantitate e indica un estimation del tempore necessari."
+  },
+  {
+    "id": "lection10-order-1",
+    "sourceSlug": "lection10",
+    "mode": "order",
+    "prompt": "Indica duo passatempores. Comencia con «Io» e termina con le sport.",
+    "answers": [
+      "Io ama leger libros e jocar al football."
+    ],
+    "tiles": [
+      "Io",
+      "ama",
+      "leger libros",
+      "e",
+      "jocar al football."
+    ],
+    "hint": "Le duo actiones depende de «ama».",
+    "explanation": "«Leger» e «jocar» es duo infinitivos unite per «e». Le duo actiones ha le mesme subjecto."
+  },
+  {
+    "id": "lection10-order-2",
+    "sourceSlug": "lection10",
+    "mode": "order",
+    "prompt": "Indica le tempore e pois le activitate. Comencia con «Quando» e termina con le compania.",
+    "answers": [
+      "Quando io ha tempore libere, io explora nove instrumentos con mi amicos."
+    ],
+    "tiles": [
+      "Quando",
+      "io ha tempore libere,",
+      "io explora",
+      "nove instrumentos",
+      "con mi amicos."
+    ],
+    "hint": "Le prime parte indica le tempore. Termina con le personas que te accompania.",
+    "explanation": "«Quando» introduce le circumstantia de tempore. «Con mi amicos» indica compania."
+  },
+  {
+    "id": "basico1-order-1",
+    "sourceSlug": "basico1",
+    "mode": "order",
+    "prompt": "Describe le color del pomo.",
+    "answers": [
+      "Le pomo es rubie."
+    ],
+    "tiles": [
+      "Le",
+      "pomo",
+      "es",
+      "rubie."
+    ],
+    "hint": "Comencia con le articulo.",
+    "explanation": "«Le» identifica le pomo. «Rubie» indica su color."
+  },
+  {
+    "id": "basico1-order-2",
+    "sourceSlug": "basico1",
+    "mode": "order",
+    "prompt": "Dice que mangia le puera.",
+    "answers": [
+      "Le puera mangia un orange."
+    ],
+    "tiles": [
+      "Le puera",
+      "mangia",
+      "un",
+      "orange."
+    ],
+    "hint": "Comencia con le persona que mangia.",
+    "explanation": "«Le puera» es le subjecto. «Un orange» indica lo que illa mangia."
+  },
+  {
+    "id": "basico2-order-1",
+    "sourceSlug": "basico2",
+    "mode": "order",
+    "prompt": "Que face le pueras? Usa un pronomine plural.",
+    "answers": [
+      "Illas lege le jornal."
+    ],
+    "tiles": [
+      "Illas",
+      "lege",
+      "le jornal."
+    ],
+    "hint": "Comencia con le pronomine que representa le pueras.",
+    "explanation": "«Illas» representa plure personas de sexo feminin. Le verbo es «lege» con «illa» e con «illas»."
+  },
+  {
+    "id": "basico2-order-2",
+    "sourceSlug": "basico2",
+    "mode": "order",
+    "prompt": "Tu e io scribe a un amica. Comencia con «Nos» e termina con le destinataria.",
+    "answers": [
+      "Nos scribe un littera a un amica."
+    ],
+    "tiles": [
+      "Nos",
+      "scribe",
+      "un littera",
+      "a un amica."
+    ],
+    "hint": "Mitte lo que nos scribe ante le persona que lo recipe.",
+    "explanation": "«Nos» include le persona qui parla. «A» introduce le destinataria del littera."
+  },
+  {
+    "id": "phrases-quotidian-order-1",
+    "sourceSlug": "phrases-quotidian",
+    "mode": "order",
+    "prompt": "Saluta un amico le matino e demanda como ille va.",
+    "answers": [
+      "Bon die! Como va tu?"
+    ],
+    "tiles": [
+      "Bon die!",
+      "Como",
+      "va",
+      "tu?"
+    ],
+    "hint": "Comencia con le salutation. In le question, mitte le verbo ante «tu».",
+    "explanation": "«Bon die!» es un salutation. In «Como va tu?», le subjecto seque le verbo."
+  },
+  {
+    "id": "phrases-quotidian-order-2",
+    "sourceSlug": "phrases-quotidian",
+    "mode": "order",
+    "prompt": "Responde a «Como va tu?» e exprime tu gratitudine.",
+    "answers": [
+      "Io va ben, gratias!"
+    ],
+    "tiles": [
+      "Io",
+      "va",
+      "ben,",
+      "gratias!"
+    ],
+    "hint": "Comencia con «Io» e termina con un parola de cortesia.",
+    "explanation": "«Ben» responde a «como». On adde «gratias» pro regratiar le persona qui demanda."
+  },
+  {
+    "id": "alimentos-order-1",
+    "sourceSlug": "alimentos",
+    "mode": "order",
+    "prompt": "Offere un bibita a un amico. Comencia con «Vole».",
+    "answers": [
+      "Vole tu un tassa de the?"
+    ],
+    "tiles": [
+      "Vole",
+      "tu",
+      "un tassa",
+      "de the?"
+    ],
+    "hint": "Mitte le persona post le verbo e termina con le bibita.",
+    "explanation": "«Un tassa de the» indica le recipiente e su contento. «Vole tu…?» invita le altere persona a responder."
+  },
+  {
+    "id": "alimentos-order-2",
+    "sourceSlug": "alimentos",
+    "mode": "order",
+    "prompt": "Comencia con «Nos» e termina con le ingredientes del salata.",
+    "answers": [
+      "Nos mangia un salata con tomate e cibolla."
+    ],
+    "tiles": [
+      "Nos",
+      "mangia",
+      "un salata",
+      "con tomate e cibolla."
+    ],
+    "hint": "Que mangia nos? Que contine le salata?",
+    "explanation": "«Con» introduce le ingredientes e «e» liga «tomate» a «cibolla»."
+  },
+  {
+    "id": "animales-order-1",
+    "sourceSlug": "animales",
+    "mode": "order",
+    "prompt": "Describe ubi dormi le conilio. Comencia con le animal.",
+    "answers": [
+      "Le conilio dormi sub un arbore."
+    ],
+    "tiles": [
+      "Le conilio",
+      "dormi",
+      "sub",
+      "un arbore."
+    ],
+    "hint": "Mitte le verbo ante le loco.",
+    "explanation": "«Dormi» es le presente de «dormir». «Sub un arbore» indica le loco."
+  },
+  {
+    "id": "animales-order-2",
+    "sourceSlug": "animales",
+    "mode": "order",
+    "prompt": "Describe un visita al zoo. Comencia con «Al zoo» e termina con le leones.",
+    "answers": [
+      "Al zoo nos vide un elephante e duo leones."
+    ],
+    "tiles": [
+      "Al zoo",
+      "nos vide",
+      "un elephante",
+      "e",
+      "duo leones."
+    ],
+    "hint": "Nomina primo le animal que es sol.",
+    "explanation": "«Un» precede le singular «elephante». Post «duo», on usa le plural «leones»."
+  },
+  {
+    "id": "adjectivos1-order-1",
+    "sourceSlug": "adjectivos1",
+    "mode": "order",
+    "prompt": "Describe le temperatura del suppa. Comencia con «Le suppa».",
+    "answers": [
+      "Le suppa es multo calide."
+    ],
+    "tiles": [
+      "Le suppa",
+      "es",
+      "multo",
+      "calide."
+    ],
+    "hint": "Mitte le parola que indica le grado ante le adjectivo.",
+    "explanation": "«Multo» intensifica «calide». Pro indicar un quantitate de suppa, on dice «multe suppa»."
+  },
+  {
+    "id": "adjectivos1-order-2",
+    "sourceSlug": "adjectivos1",
+    "mode": "order",
+    "prompt": "Annuncia le presentia de plure personas. Comencia con «Il ha».",
+    "answers": [
+      "Il ha multe personas in le parco."
+    ],
+    "tiles": [
+      "Il ha",
+      "multe",
+      "personas",
+      "in le parco."
+    ],
+    "hint": "Mitte le quantitate ante le nomine e le loco al fin.",
+    "explanation": "«Multe» describe le quantitate de personas. «Il ha» resta identic in singular e plural."
+  },
+  {
+    "id": "plurales-order-1",
+    "sourceSlug": "plurales",
+    "mode": "order",
+    "prompt": "Indica le color de plure libros. Comencia con le articulo.",
+    "answers": [
+      "Le libros es verde."
+    ],
+    "tiles": [
+      "Le",
+      "libros",
+      "es",
+      "verde."
+    ],
+    "hint": "Qual parola porta le marca del plural?",
+    "explanation": "«Libro» termina in un vocal e prende «-s». «Le» e «verde» resta invariable."
+  },
+  {
+    "id": "plurales-order-2",
+    "sourceSlug": "plurales",
+    "mode": "order",
+    "prompt": "Conta le animales. Comencia con «Nos» e nomina primo le canes.",
+    "answers": [
+      "Nos ha duo canes e tres cattos."
+    ],
+    "tiles": [
+      "Nos",
+      "ha",
+      "duo canes",
+      "e",
+      "tres cattos."
+    ],
+    "hint": "Usa «e» inter le duo gruppos de animales.",
+    "explanation": "«Can» termina in un consonante e prende «-es». «Catto» termina in un vocal e prende «-s»."
+  },
+  {
+    "id": "esser-haber-order-1",
+    "sourceSlug": "esser-haber",
+    "mode": "order",
+    "prompt": "Indica lo que existe in le casa. Comencia con «Il».",
+    "answers": [
+      "Il ha duo dormitorios in le casa."
+    ],
+    "tiles": [
+      "Il",
+      "ha",
+      "duo dormitorios",
+      "in le casa."
+    ],
+    "hint": "Mitte le numero de cameras ante le loco.",
+    "explanation": "«Il ha» annuncia le existentia de alco. «Nos ha» indicarea que le dormitorios es le nostres."
+  },
+  {
+    "id": "esser-haber-order-2",
+    "sourceSlug": "esser-haber",
+    "mode": "order",
+    "prompt": "Presenta le profession de Sara e pois su loco de labor.",
+    "answers": [
+      "Sara es advocato e ha un officio in Roma."
+    ],
+    "tiles": [
+      "Sara",
+      "es",
+      "advocato",
+      "e ha",
+      "un officio",
+      "in Roma."
+    ],
+    "hint": "Usa «es» pro le profession e «ha» pro le possession.",
+    "explanation": "On pote indicar un profession sin articulo post «es». Le secunde verbo, «ha», ha le mesme subjecto, Sara."
+  },
+  {
+    "id": "vestimentos-order-1",
+    "sourceSlug": "vestimentos",
+    "mode": "order",
+    "prompt": "Dice que tu porta quando il pluve. Comencia con le condition.",
+    "answers": [
+      "Quando il pluve, io porta un jaco e bottas."
+    ],
+    "tiles": [
+      "Quando il pluve,",
+      "io",
+      "porta",
+      "un jaco",
+      "e bottas."
+    ],
+    "hint": "Mitte le vestimento del torso ante le calceatura.",
+    "explanation": "«Quando il pluve» situa le action in le tempore. «Porta» indica hic lo que io ha sur le corpore."
+  },
+  {
+    "id": "vestimentos-order-2",
+    "sourceSlug": "vestimentos",
+    "mode": "order",
+    "prompt": "Demanda le loco de tu guantos. Comencia con «Ubi».",
+    "answers": [
+      "Ubi es mi guantos?"
+    ],
+    "tiles": [
+      "Ubi",
+      "es",
+      "mi",
+      "guantos?"
+    ],
+    "hint": "Mitte le verbo ante le gruppo «mi guantos».",
+    "explanation": "«Mi» indica le possessor e precede «guantos». On non adde «-s» a «mi»."
+  },
+  {
+    "id": "adjectivos-possessive-order-1",
+    "sourceSlug": "adjectivos-possessive",
+    "mode": "order",
+    "prompt": "Indica le color del camisa de Ana. Comencia con un possessivo.",
+    "answers": [
+      "Su camisa es blau."
+    ],
+    "tiles": [
+      "Su",
+      "camisa",
+      "es",
+      "blau."
+    ],
+    "hint": "Le camisa pertine a un tertie persona.",
+    "explanation": "«Su» precede le nomine sin articulo. «Su camisa» pote indicar le camisa de Ana."
+  },
+  {
+    "id": "adjectivos-possessive-order-2",
+    "sourceSlug": "adjectivos-possessive",
+    "mode": "order",
+    "prompt": "Describe lo que nostre infantes face. Comencia con le infantes.",
+    "answers": [
+      "Nostre infantes lege lor libros."
+    ],
+    "tiles": [
+      "Nostre",
+      "infantes",
+      "lege",
+      "lor libros."
+    ],
+    "hint": "Nos es le parentes del infantes. Le libros pertine al infantes.",
+    "explanation": "«Nostre» refere a nos. «Lor» indica que le possessores del libros es plure personas."
+  },
+  {
+    "id": "colores-order-1",
+    "sourceSlug": "colores",
+    "mode": "order",
+    "prompt": "Describe duo cappellos del mesme color. Comencia con «Le».",
+    "answers": [
+      "Le duo cappellos es jalne."
+    ],
+    "tiles": [
+      "Le",
+      "duo cappellos",
+      "es",
+      "jalne."
+    ],
+    "hint": "Mitte le color post le verbo.",
+    "explanation": "«Cappellos» es plural. Le adjectivo «jalne» conserva le forma que illo ha in «un cappello jalne»."
+  },
+  {
+    "id": "colores-order-2",
+    "sourceSlug": "colores",
+    "mode": "order",
+    "prompt": "Compara le colores de un camisa e de un gonna. Nomina primo le camisa.",
+    "answers": [
+      "Le camisa es blanc, ma le gonna es nigre."
+    ],
+    "tiles": [
+      "Le camisa",
+      "es blanc,",
+      "ma",
+      "le gonna",
+      "es nigre."
+    ],
+    "hint": "Usa «ma» inter le duo descriptiones.",
+    "explanation": "«Ma» marca le contrasto inter blanc e nigre. Le adjectivos de color non varia con le genere."
+  },
+  {
+    "id": "presente1-order-1",
+    "sourceSlug": "presente1",
+    "mode": "order",
+    "prompt": "Exprime tu desiderio de apprender un lingua. Comencia con «Io».",
+    "answers": [
+      "Io vole apprender interlingua."
+    ],
+    "tiles": [
+      "Io",
+      "vole",
+      "apprender",
+      "interlingua."
+    ],
+    "hint": "Qual verbo exprime le desiderio?",
+    "explanation": "Post «vole», le verbo «apprender» resta in le infinitivo sin preposition."
+  },
+  {
+    "id": "presente1-order-2",
+    "sourceSlug": "presente1",
+    "mode": "order",
+    "prompt": "Dice qui nos pote adjutar e como. Comencia con «Nos».",
+    "answers": [
+      "Nos pote adjutar le infantes a leger."
+    ],
+    "tiles": [
+      "Nos",
+      "pote",
+      "adjutar",
+      "le infantes",
+      "a leger."
+    ],
+    "hint": "Mitte le personas post «adjutar» e le action que illes apprende al fin.",
+    "explanation": "«Pote» es sequite directemente per «adjutar». In «adjutar le infantes a leger», «a» introduce le action."
+  },
+  {
+    "id": "demonstrativos1-order-1",
+    "sourceSlug": "demonstrativos1",
+    "mode": "order",
+    "prompt": "Monstra le libros presso te e indica lor color. Comencia con «Iste».",
+    "answers": [
+      "Iste libros es verde."
+    ],
+    "tiles": [
+      "Iste",
+      "libros",
+      "es",
+      "verde."
+    ],
+    "hint": "Mitte le nomine immediatemente post le demonstrativo.",
+    "explanation": "Ante un nomine plural, «iste» resta invariable. Compara «iste libro» e «iste libros»."
+  },
+  {
+    "id": "demonstrativos1-order-2",
+    "sourceSlug": "demonstrativos1",
+    "mode": "order",
+    "prompt": "Exprime un preferentia pro le objectos plus proxime. Comencia con «Nos».",
+    "answers": [
+      "Nos prefere istos a illos."
+    ],
+    "tiles": [
+      "Nos",
+      "prefere",
+      "istos",
+      "a illos."
+    ],
+    "hint": "Mitte le objectos preferite ante «a».",
+    "explanation": "«Istos» e «illos» representa objectos plural. In «preferer isto a illo», le prime objecto es le preferite."
+  },
+  {
+    "id": "conjunctiones-order-1",
+    "sourceSlug": "conjunctiones",
+    "mode": "order",
+    "prompt": "Explica le motivo del pausa. Comencia con le decision.",
+    "answers": [
+      "Nos face un pausa perque nos es fatigate."
+    ],
+    "tiles": [
+      "Nos face",
+      "un pausa",
+      "perque",
+      "nos es fatigate."
+    ],
+    "hint": "Mitte le causa post le conjunction.",
+    "explanation": "«Perque» introduce le causa del pausa. Le duo partes ha «nos» como subjecto."
+  },
+  {
+    "id": "conjunctiones-order-2",
+    "sourceSlug": "conjunctiones",
+    "mode": "order",
+    "prompt": "Presenta un condition e duo optiones. Comencia con «Si» e termina con le musica.",
+    "answers": [
+      "Si il pluve, nos pote leger o ascoltar musica."
+    ],
+    "tiles": [
+      "Si il pluve,",
+      "nos pote",
+      "leger",
+      "o",
+      "ascoltar musica."
+    ],
+    "hint": "Le duo infinitivos presenta duo possibilitates. Nomina primo le lectura.",
+    "explanation": "«Si» introduce le condition. «O» presenta un election inter duo actiones possibile."
+  },
+  {
+    "id": "questiones-order-1",
+    "sourceSlug": "questiones",
+    "mode": "order",
+    "prompt": "Demanda le numero de personas. Comencia con «Quante».",
+    "answers": [
+      "Quante personas habita in iste casa?"
+    ],
+    "tiles": [
+      "Quante",
+      "personas",
+      "habita",
+      "in iste casa?"
+    ],
+    "hint": "Mitte le nomine del personas contate post «quante».",
+    "explanation": "«Quante» precede le nomine plural «personas». Le responsa pote esser un numero."
+  },
+  {
+    "id": "questiones-order-2",
+    "sourceSlug": "questiones",
+    "mode": "order",
+    "prompt": "Demanda le precio de un libro. Comencia con «Quanto».",
+    "answers": [
+      "Quanto costa iste libro?"
+    ],
+    "tiles": [
+      "Quanto",
+      "costa",
+      "iste",
+      "libro?"
+    ],
+    "hint": "Mitte le verbo ante le objecto cuje precio tu vole saper.",
+    "explanation": "«Quanto» modifica «costa». Compara «Quanto costa le libro?» e «Quante libros compra tu?»"
+  },
+  {
+    "id": "verbos2-order-1",
+    "sourceSlug": "verbos2",
+    "mode": "order",
+    "prompt": "Describe lo que le infantes face post le prandio. Comencia con «Le infantes».",
+    "answers": [
+      "Le infantes dormi post le prandio."
+    ],
+    "tiles": [
+      "Le infantes",
+      "dormi",
+      "post",
+      "le prandio."
+    ],
+    "hint": "Le expression de tempore conclude le phrase.",
+    "explanation": "«Dormir» perde solmente le «-r» in le presente. «Dormi» resta identic con un infante o plure infantes."
+  },
+  {
+    "id": "verbos2-order-2",
+    "sourceSlug": "verbos2",
+    "mode": "order",
+    "prompt": "Conta lo que le coco face ante de preparar le suppa. Comencia con le persona.",
+    "answers": [
+      "Le coco lava le carotas ante de cocinar."
+    ],
+    "tiles": [
+      "Le coco",
+      "lava",
+      "le carotas",
+      "ante de",
+      "cocinar."
+    ],
+    "hint": "Que es lavate? Que action seque?",
+    "explanation": "«Ante de» introduce hic un infinitivo. «Lava» e «cocinar» ha le mesme subjecto."
+  },
+  {
+    "id": "adjectivos2-order-1",
+    "sourceSlug": "adjectivos2",
+    "mode": "order",
+    "prompt": "Describe le gusto del fructo. Comencia con le fructo e termina con le adjectivo.",
+    "answers": [
+      "Le fragas es multo dulce."
+    ],
+    "tiles": [
+      "Le fragas",
+      "es",
+      "multo",
+      "dulce."
+    ],
+    "hint": "Mitte le adverbio de grado ante le adjectivo.",
+    "explanation": "Le plural «fragas» non cambia le adjectivo «dulce». «Multo» indica le grado de dulcor."
+  },
+  {
+    "id": "adjectivos2-order-2",
+    "sourceSlug": "adjectivos2",
+    "mode": "order",
+    "prompt": "Describe un lectura. Comencia con «Nos» e mitte le adjectivo post le nomine.",
+    "answers": [
+      "Nos lege un historia amusante."
+    ],
+    "tiles": [
+      "Nos",
+      "lege",
+      "un historia",
+      "amusante."
+    ],
+    "hint": "Qual parola describe le historia?",
+    "explanation": "«Amusante» describe le historia. Le adjectivo pote sequer le nomine, como in «un historia amusante»."
+  },
+  {
+    "id": "prepositiones-order-1",
+    "sourceSlug": "prepositiones",
+    "mode": "order",
+    "prompt": "Ubi attende vos le autobus? Comencia con «Nos» e termina con le loco.",
+    "answers": [
+      "Nos attende le autobus ante le station."
+    ],
+    "tiles": [
+      "Nos",
+      "attende",
+      "le autobus",
+      "ante",
+      "le station."
+    ],
+    "hint": "Mitte le medio de transporto post le verbo.",
+    "explanation": "«Ante» indica hic un position in le spatio. «Ante le station» responde a «ubi?»."
+  },
+  {
+    "id": "prepositiones-order-2",
+    "sourceSlug": "prepositiones",
+    "mode": "order",
+    "prompt": "Da le direction de un promenada. Comencia con le persona e indica primo le origine.",
+    "answers": [
+      "Ana ambula del museo al parco."
+    ],
+    "tiles": [
+      "Ana",
+      "ambula",
+      "del museo",
+      "al parco."
+    ],
+    "hint": "Le loco de partida precede le destination.",
+    "explanation": "«Del» combina «de» e «le». «Al» combina «a» e «le». Iste duo formas distingue le origine del destination."
+  },
+  {
+    "id": "numeros-order-1",
+    "sourceSlug": "numeros",
+    "mode": "order",
+    "prompt": "Conta le libros sur le tabula. Comencia con «Il ha».",
+    "answers": [
+      "Il ha vinti-tres libros sur le tabula."
+    ],
+    "tiles": [
+      "Il ha",
+      "vinti-tres",
+      "libros",
+      "sur le tabula."
+    ],
+    "hint": "Mitte le numero ante lo que tu conta.",
+    "explanation": "Le tracto de union liga «vinti» e «tres». Le nomine que seque es plural."
+  },
+  {
+    "id": "numeros-order-2",
+    "sourceSlug": "numeros",
+    "mode": "order",
+    "prompt": "Indica le precio total del duo sedias. Comencia con le objectos.",
+    "answers": [
+      "Le duo sedias costa duo centos trenta euros."
+    ],
+    "tiles": [
+      "Le duo sedias",
+      "costa",
+      "duo centos",
+      "trenta",
+      "euros."
+    ],
+    "hint": "Mitte le centos ante le deces e termina con le moneta.",
+    "explanation": "«Duo centos» vale 200. Con «trenta» le total es 230 euros. Le verbo «costa» non cambia in plural."
+  },
+  {
+    "id": "familia-order-1",
+    "sourceSlug": "familia",
+    "mode": "order",
+    "prompt": "Explica qui es tu amita. Comencia con «Mi amita».",
+    "answers": [
+      "Mi amita es le soror de mi matre."
+    ],
+    "tiles": [
+      "Mi amita",
+      "es",
+      "le soror",
+      "de mi matre."
+    ],
+    "hint": "Termina con le persona que liga tu amita a te.",
+    "explanation": "«De» indica le relation de familia. Le soror de tu patre es anque tu amita."
+  },
+  {
+    "id": "familia-order-2",
+    "sourceSlug": "familia",
+    "mode": "order",
+    "prompt": "Presenta le filio de tu oncle. Comencia con «Le filio».",
+    "answers": [
+      "Le filio de mi oncle es mi cosino."
+    ],
+    "tiles": [
+      "Le filio",
+      "de mi oncle",
+      "es",
+      "mi cosino."
+    ],
+    "hint": "Mitte le relation con tu oncle ante le verbo.",
+    "explanation": "«Le filio de mi oncle» es le subjecto complete. «Mi cosino» indica su relation con me."
+  },
+  {
+    "id": "possessives2-order-1",
+    "sourceSlug": "possessives2",
+    "mode": "order",
+    "prompt": "Compara duo bursas. Describe primo tu proprie bursa, pois illo del persona a qui tu parla.",
+    "answers": [
+      "Mi bursa es rubie, ma le tue es verde."
+    ],
+    "tiles": [
+      "Mi bursa",
+      "es rubie,",
+      "ma",
+      "le tue",
+      "es verde."
+    ],
+    "hint": "Mitte le possessivo que substitue «tu bursa» post «ma».",
+    "explanation": "«Mi» accompania «bursa». «Le tue» substitue le gruppo «tu bursa» e evita un repetition."
+  },
+  {
+    "id": "possessives2-order-2",
+    "sourceSlug": "possessives2",
+    "mode": "order",
+    "prompt": "Compara nostre libros con lor libros. Comencia con «Nostre libros».",
+    "answers": [
+      "Nostre libros es plus recente que le lores."
+    ],
+    "tiles": [
+      "Nostre libros",
+      "es plus recente",
+      "que",
+      "le lores."
+    ],
+    "hint": "Qual forma substitue «lor libros»?",
+    "explanation": "«Le lores» substitue plure libros. Le «-s» indica le plural del objectos possedite."
+  },
+  {
+    "id": "verbos3-order-1",
+    "sourceSlug": "verbos3",
+    "mode": "order",
+    "prompt": "Conta lo que tu ha apprendite. Comencia con «Io» e termina con le sport.",
+    "answers": [
+      "Io ha apprendite a jocar al tennis."
+    ],
+    "tiles": [
+      "Io",
+      "ha apprendite",
+      "a",
+      "jocar",
+      "al tennis."
+    ],
+    "hint": "Mitte le preposition inter le participio e le infinitivo.",
+    "explanation": "«Ha apprendite» presenta un action ja completate. «Apprender a» introduce le nove habilitate."
+  },
+  {
+    "id": "verbos3-order-2",
+    "sourceSlug": "verbos3",
+    "mode": "order",
+    "prompt": "Invita un amico a un activitate. Comencia con le imperativo.",
+    "answers": [
+      "Invita tu amico a jocar con nos."
+    ],
+    "tiles": [
+      "Invita",
+      "tu amico",
+      "a",
+      "jocar",
+      "con nos."
+    ],
+    "hint": "Qui recipe le invitation? Que va ille facer?",
+    "explanation": "«Invita» es un imperativo. In «invitar alcuno a jocar», le persona precede le action proponite."
+  },
+  {
+    "id": "datas-tempore-order-1",
+    "sourceSlug": "datas-tempore",
+    "mode": "order",
+    "prompt": "Annuncia le data e le hora de un reunion. Comencia con le evento e termina con le hora.",
+    "answers": [
+      "Le reunion comenciara le cinque de maio a nove horas."
+    ],
+    "tiles": [
+      "Le reunion",
+      "comenciara",
+      "le cinque",
+      "de maio",
+      "a nove horas."
+    ],
+    "hint": "Mitte le die ante le mense.",
+    "explanation": "«Le cinque de maio» usa un numero cardinal pro le die. «A» introduce le hora de initio."
+  },
+  {
+    "id": "datas-tempore-order-2",
+    "sourceSlug": "datas-tempore",
+    "mode": "order",
+    "prompt": "Conta le horario de labor del septimana passate. Comencia con «Nos».",
+    "answers": [
+      "Nos laborava ab lunedi a venerdi."
+    ],
+    "tiles": [
+      "Nos",
+      "laborava",
+      "ab lunedi",
+      "a venerdi."
+    ],
+    "hint": "Exprime le intervallo con le prime die ante le ultime.",
+    "explanation": "«Laborava» situa le action in le passato. «Ab» marca le initio del periodo e «a» su fin."
+  },
+  {
+    "id": "verbos4-order-1",
+    "sourceSlug": "verbos4",
+    "mode": "order",
+    "prompt": "Conta lo que tu faceva heri. Comencia con «Heri» e termina con le hora.",
+    "answers": [
+      "Heri io me levava a sex horas."
+    ],
+    "tiles": [
+      "Heri",
+      "io",
+      "me",
+      "levava",
+      "a sex horas."
+    ],
+    "hint": "Mitte le pronomine reflexive inter le subjecto e le verbo.",
+    "explanation": "«Me» corresponde a «io». «Levava» es le passato de «levar»."
+  },
+  {
+    "id": "verbos4-order-2",
+    "sourceSlug": "verbos4",
+    "mode": "order",
+    "prompt": "Explica quando vos va retornar. Comencia con «Nos» e termina con le tempore.",
+    "answers": [
+      "Nos retornara a casa post le festa."
+    ],
+    "tiles": [
+      "Nos",
+      "retornara",
+      "a casa",
+      "post le festa."
+    ],
+    "hint": "Mitte le destination ante le expression de tempore.",
+    "explanation": "«Retornara» combina «retornar» con «-a» pro exprimer le futuro. «A casa» indica le destination."
+  },
+  {
+    "id": "adverbios1-order-1",
+    "sourceSlug": "adverbios1",
+    "mode": "order",
+    "prompt": "Compara tu comprehension de hodie con illo de heri. Comencia con «Hodie».",
+    "answers": [
+      "Hodie io comprende melio que heri."
+    ],
+    "tiles": [
+      "Hodie",
+      "io",
+      "comprende",
+      "melio",
+      "que heri."
+    ],
+    "hint": "Mitte le comparativo de «ben» post le verbo.",
+    "explanation": "«Melio» describe un progresso in le action de comprender. «Que heri» indica le puncto de comparation."
+  },
+  {
+    "id": "adverbios1-order-2",
+    "sourceSlug": "adverbios1",
+    "mode": "order",
+    "prompt": "Indica que tu soror anque canta ben. Comencia con «Mi soror» e compara la con te.",
+    "answers": [
+      "Mi soror canta tam ben como io."
+    ],
+    "tiles": [
+      "Mi soror",
+      "canta",
+      "tam ben",
+      "como io."
+    ],
+    "hint": "Qual par de parolas exprime equalitate?",
+    "explanation": "«Tam ben como» compara le maniera de cantar. «Io» es le subjecto del verbo implicite «canta»."
+  },
+  {
+    "id": "verbos5-order-1",
+    "sourceSlug": "verbos5",
+    "mode": "order",
+    "prompt": "Exprime un intention. Comencia con «Io» e mitte le pronomine reflexive post le infinitivo.",
+    "answers": [
+      "Io vole effortiar me a parlar plus clarmente."
+    ],
+    "tiles": [
+      "Io",
+      "vole",
+      "effortiar",
+      "me",
+      "a parlar",
+      "plus clarmente."
+    ],
+    "hint": "Le persona qui face le effort es le parlator.",
+    "explanation": "«Vole» es sequite per le infinitivo «effortiar». In «effortiar me», «me» corresponde a «io»."
+  },
+  {
+    "id": "verbos5-order-2",
+    "sourceSlug": "verbos5",
+    "mode": "order",
+    "prompt": "Explica de que depende le precio. Comencia con «Le precio» e termina con le viage.",
+    "answers": [
+      "Le precio depende del duration del viage."
+    ],
+    "tiles": [
+      "Le precio",
+      "depende",
+      "del duration",
+      "del viage."
+    ],
+    "hint": "Le verbo «depender» se construe con «de».",
+    "explanation": "In «depende del duration», «del» combina «de» e «le». Le secunde «del» liga «duration» a «viage»."
+  },
+  {
+    "id": "adverbios2-order-1",
+    "sourceSlug": "adverbios2",
+    "mode": "order",
+    "prompt": "Conta como Ana ha respondite. Comencia con «Ana» e termina con le modo.",
+    "answers": [
+      "Ana ha respondite rapidemente."
+    ],
+    "tiles": [
+      "Ana",
+      "ha",
+      "respondite",
+      "rapidemente."
+    ],
+    "hint": "Mitte le participio inter le auxiliar e le adverbio.",
+    "explanation": "«Rapidemente» describe le action de responder. Le «e» final de «rapide» resta ante «-mente»."
+  },
+  {
+    "id": "adverbios2-order-2",
+    "sourceSlug": "adverbios2",
+    "mode": "order",
+    "prompt": "Explica un cambio de habito. Comencia con «Ab ora in pois» e termina con le modo.",
+    "answers": [
+      "Ab ora in pois nos parlara plus lentemente."
+    ],
+    "tiles": [
+      "Ab ora in pois",
+      "nos",
+      "parlara",
+      "plus",
+      "lentemente."
+    ],
+    "hint": "Mitte le parola que indica le grado immediatemente ante le adverbio.",
+    "explanation": "«Plus lentemente» compara le nove maniera de parlar con le anterior. «Parlara» indica le futuro."
+  },
+  {
+    "id": "occupationes-order-1",
+    "sourceSlug": "occupationes",
+    "mode": "order",
+    "prompt": "Identifica un jornalista per su loco de labor. Comencia con le profession e termina con le jornal.",
+    "answers": [
+      "Le jornalista qui labora in iste citate scribe pro un jornal local."
+    ],
+    "tiles": [
+      "Le jornalista",
+      "qui labora",
+      "in iste citate",
+      "scribe",
+      "pro un jornal local."
+    ],
+    "hint": "Comencia con le profession e mitte le loco post «labora».",
+    "explanation": "«Qui» reprende «le jornalista». «Qui labora in iste citate» precisa de qual jornalista on parla."
+  },
+  {
+    "id": "occupationes-order-2",
+    "sourceSlug": "occupationes",
+    "mode": "order",
+    "prompt": "Presenta le resultato del labor de un ingeniero. Usa le passivo e comencia con le ponte.",
+    "answers": [
+      "Le ponte ha essite projectate per un ingeniero."
+    ],
+    "tiles": [
+      "Le ponte",
+      "ha essite",
+      "projectate",
+      "per",
+      "un ingeniero."
+    ],
+    "hint": "Mitte le persona responsabile al fin.",
+    "explanation": "«Ha essite projectate» presenta le ponte como subjecto del passivo. «Per» introduce le agente."
+  },
+  {
+    "id": "verbos6-order-1",
+    "sourceSlug": "verbos6",
+    "mode": "order",
+    "prompt": "Conta como tu fratre se prepara. Comencia con «Mi fratre» e termina con le tempore.",
+    "answers": [
+      "Mi fratre se rasa ante de exir."
+    ],
+    "tiles": [
+      "Mi fratre",
+      "se",
+      "rasa",
+      "ante de exir."
+    ],
+    "hint": "Mitte le pronomine reflexive ante le verbo «rasa».",
+    "explanation": "«Se» refere al subjecto «mi fratre». In le prime persona, on dice «io me rasa»."
+  },
+  {
+    "id": "verbos6-order-2",
+    "sourceSlug": "verbos6",
+    "mode": "order",
+    "prompt": "Explica qui recipe le litteras e qui los manda. Comencia con «Nos» e termina con «manda».",
+    "answers": [
+      "Nos recipe le litteras que nostre cosina manda."
+    ],
+    "tiles": [
+      "Nos",
+      "recipe",
+      "le litteras",
+      "que",
+      "nostre cosina",
+      "manda."
+    ],
+    "hint": "Mitte le pronomine relative post «le litteras».",
+    "explanation": "«Que» reprende «le litteras» e servi de objecto de «manda». Le subjecto de «manda» es «nostre cosina»."
+  },
+  {
+    "id": "negativos-order-1",
+    "sourceSlug": "negativos",
+    "mode": "order",
+    "prompt": "Dice que tu non comprende le explication. Comencia con «Io» e usa un pronomine objecto.",
+    "answers": [
+      "Io non lo comprende."
+    ],
+    "tiles": [
+      "Io",
+      "non",
+      "lo",
+      "comprende."
+    ],
+    "hint": "Mitte le negation ante le pronomine objecto.",
+    "explanation": "«Lo» representa le explication. «Non» precede le gruppo «lo comprende»."
+  },
+  {
+    "id": "negativos-order-2",
+    "sourceSlug": "negativos",
+    "mode": "order",
+    "prompt": "Dice que nulle persona ha respondite. Comencia con le subjecto negative.",
+    "answers": [
+      "Nemo ha respondite a mi question."
+    ],
+    "tiles": [
+      "Nemo",
+      "ha",
+      "respondite",
+      "a mi question."
+    ],
+    "hint": "Usa un sol parola pro «nulle persona».",
+    "explanation": "«Nemo» es jam negative. Como subjecto ante le verbo, illo non require un altere negation."
+  },
+  {
+    "id": "adverbios3-order-1",
+    "sourceSlug": "adverbios3",
+    "mode": "order",
+    "prompt": "Describe como le inseniante explica le regula. Comencia con le persona e termina con le modo.",
+    "answers": [
+      "Le inseniante explica le regula multo clarmente."
+    ],
+    "tiles": [
+      "Le inseniante",
+      "explica",
+      "le regula",
+      "multo",
+      "clarmente."
+    ],
+    "hint": "Mitte le grado ante le adverbio que describe le action.",
+    "explanation": "«Clarmente» modifica «explica». «Multo» intensifica le adverbio «clarmente»."
+  },
+  {
+    "id": "adverbios3-order-2",
+    "sourceSlug": "adverbios3",
+    "mode": "order",
+    "prompt": "Informa le gruppo de un cambio recente. Comencia con «Recentemente» e termina con le participio «modificate».",
+    "answers": [
+      "Recentemente le horario ha essite completemente modificate."
+    ],
+    "tiles": [
+      "Recentemente",
+      "le horario",
+      "ha essite",
+      "completemente",
+      "modificate."
+    ],
+    "hint": "Mitte le adverbio de grado justo ante le participio «modificate».",
+    "explanation": "«Recentemente» indica quando le cambio occurreva. «Completemente» indica le extension del cambio."
+  },
+  {
+    "id": "prender-casa-order-1",
+    "sourceSlug": "prender-casa",
+    "mode": "order",
+    "prompt": "Explica a que servi le spongia. Comencia con le objecto.",
+    "answers": [
+      "Iste spongia servi pro lavar le calices."
+    ],
+    "tiles": [
+      "Iste spongia",
+      "servi",
+      "pro",
+      "lavar",
+      "le calices."
+    ],
+    "hint": "Mitte le scopo post le verbo «servi».",
+    "explanation": "«Servir pro» introduce le function de un objecto. «Lavar» conserva le forma infinitive."
+  },
+  {
+    "id": "prender-casa-order-2",
+    "sourceSlug": "prender-casa",
+    "mode": "order",
+    "prompt": "Identifica le persona per un objecto que le pertine. Comencia con «Le femina».",
+    "answers": [
+      "Le femina cuje bursa es sur le sofa parla al telephono."
+    ],
+    "tiles": [
+      "Le femina",
+      "cuje",
+      "bursa",
+      "es sur le sofa",
+      "parla",
+      "al telephono."
+    ],
+    "hint": "Mitte le possessivo relative ante «bursa».",
+    "explanation": "«Cuje» liga le bursa a su proprietaria. Le verbo principal del phrase es «parla»."
+  },
+  {
+    "id": "technologia-order-1",
+    "sourceSlug": "technologia",
+    "mode": "order",
+    "prompt": "Explica ubi se trova le documento recipite. Comencia con «Le documento» e termina con le loco.",
+    "answers": [
+      "Le documento que tu me ha mandate es in iste dossier."
+    ],
+    "tiles": [
+      "Le documento",
+      "que",
+      "tu me",
+      "ha mandate",
+      "es",
+      "in iste dossier."
+    ],
+    "hint": "Mitte le phrase relative inter le subjecto e «es».",
+    "explanation": "«Que» representa le documento mandate. «Me» indica le persona qui lo ha recipite."
+  },
+  {
+    "id": "technologia-order-2",
+    "sourceSlug": "technologia",
+    "mode": "order",
+    "prompt": "Describe como le photos es conservate. Comencia con le photos e termina con le loco.",
+    "answers": [
+      "Le photos es salvate automaticamente sur le disco dur.",
+      "Le photos es automaticamente salvate sur le disco dur."
+    ],
+    "tiles": [
+      "Le photos",
+      "es",
+      "salvate",
+      "automaticamente",
+      "sur le disco dur."
+    ],
+    "hint": "Mitte le adverbio de modo ante o post le participio.",
+    "explanation": "«Es salvate» exprime le passivo. Pro formar «automaticamente» a partir de «automatic», on insere «a» ante «-mente»."
+  }
+]

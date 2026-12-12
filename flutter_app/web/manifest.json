@@ -1,11 +1,11 @@
 {
-    "name": "flutter_app",
-    "short_name": "flutter_app",
+    "name": "Schola Interlingua",
+    "short_name": "Schola Interlingua",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#163966",
+    "theme_color": "#163966",
+    "description": "Apprende Interlingua con lectiones, lecturas, audio e exercitios interactive.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

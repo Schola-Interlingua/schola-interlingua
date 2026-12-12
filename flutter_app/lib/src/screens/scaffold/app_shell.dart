@@ -1,4 +1,4 @@
-import 'dart:ui';
+import '../../app_state.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -25,7 +25,13 @@ class _AppShellState extends State<AppShell> {
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool compact = constraints.maxWidth < 430;
         final double horizontalPadding = compact ? 12 : 16;
-        final double bottomNavHeight = compact ? 104 : 112;
+        final wide = constraints.maxWidth >= 900;
+        final path = GoRouterState.of(context).uri.path;
+        final double maxWidth = switch (path) {
+          '/review' || '/practica' || '/settings' || '/jocos/wordsearch' => 800,
+          _ when path.endsWith('/quiz') || path.startsWith('/appendix/') => 800,
+          _ => 1120,
+        };
 
         return Scaffold(
           backgroundColor: Colors.transparent,
@@ -60,11 +66,11 @@ class _AppShellState extends State<AppShell> {
                             horizontalPadding,
                             compact ? 18 : 24,
                             horizontalPadding,
-                            bottomNavHeight,
+                            24,
                           ),
                           child: Center(
                             child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 1200),
+                              constraints: BoxConstraints(maxWidth: maxWidth),
                               child: widget.child,
                             ),
                           ),
@@ -72,18 +78,18 @@ class _AppShellState extends State<AppShell> {
                       ),
                     ),
                   ),
+                  if (!wide && MediaQuery.viewInsetsOf(context).bottom == 0)
+                    SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 600),
+                          child: const _Navigation(),
+                        ),
+                      ),
+                    ),
                 ],
-              ),
-              Positioned(
-                left: horizontalPadding,
-                right: horizontalPadding,
-                bottom: compact ? 12 : 16,
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 620),
-                    child: const _BottomNavBar(),
-                  ),
-                ),
               ),
             ],
           ),
@@ -132,35 +138,60 @@ class _Header extends StatelessWidget {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
     final bool compact = MediaQuery.sizeOf(context).width < 560;
 
-    return SafeArea(
-      bottom: false,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1240),
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(24, compact ? 16 : 20, 76, 12),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: () => context.go('/'),
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    return Material(
+      color: AppTheme.cardColor(context),
+      shape: Border(bottom: BorderSide(color: AppTheme.borderColor(context))),
+      child: SafeArea(
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1152),
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: compact ? 4 : 10,
+              ),
               child: Row(
                 children: [
-                  AppLogo(
-                    size: compact ? 46 : 52,
-                    padding: const EdgeInsets.all(3),
-                    radius: 14,
-                  ),
-                  const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      'Schola Interlingua',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: dark ? AppTheme.darkText : AppTheme.text,
-                        fontSize: compact ? 18 : 21,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.5,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => context.go('/'),
+                      child: Row(
+                        children: [
+                          AppLogo(
+                            size: compact ? 38 : 44,
+                            padding: const EdgeInsets.all(3),
+                            radius: 11,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Schola Interlingua',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppTheme.textColor(context),
+                                fontSize: compact ? 18 : 21,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -.55,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
+                    ),
+                  ),
+                  if (wide) const SizedBox(width: 500, child: _Navigation()),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: dark ? 'Modo clar' : 'Modo obscur',
+                    onPressed: AppStateScope.of(context).toggleDarkMode,
+                    icon: Icon(
+                      dark
+                          ? Icons.light_mode_outlined
+                          : Icons.dark_mode_outlined,
                     ),
                   ),
                 ],
@@ -185,12 +216,12 @@ class _NavItemData {
   final String route;
 }
 
-class _BottomNavBar extends StatelessWidget {
-  const _BottomNavBar();
+class _Navigation extends StatelessWidget {
+  const _Navigation();
 
   @override
   Widget build(BuildContext context) {
-    final String location = GoRouterState.of(context).uri.toString();
+    final String location = GoRouterState.of(context).uri.path;
     final bool compact = MediaQuery.sizeOf(context).width < 430;
     final List<_NavItemData> items = <_NavItemData>[
       const _NavItemData(label: 'Domo', icon: Icons.home_rounded, route: '/'),
@@ -211,52 +242,46 @@ class _BottomNavBar extends StatelessWidget {
       ),
     ];
 
-    return SafeArea(
-      top: false,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? AppTheme.darkCard.withValues(alpha: 0.96)
-                  : Colors.white.withValues(alpha: 0.96),
-              borderRadius: BorderRadius.circular(28),
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    return Container(
+      padding: const EdgeInsets.all(5),
+      decoration: wide
+          ? null
+          : BoxDecoration(
+              color: AppTheme.cardColor(context),
+              borderRadius: BorderRadius.circular(22),
               border: Border.all(color: AppTheme.borderColor(context)),
               boxShadow: AppTheme.glassShadow(context),
             ),
-            child: Row(
-              children: items.map((item) {
-                final bool selected =
-                    location == item.route ||
-                    (item.route == '/course' &&
-                        (location.startsWith('/course') ||
-                            location.startsWith('/decks') ||
-                            location.startsWith('/level/') ||
-                            location.startsWith('/lesson/') ||
-                            location.startsWith('/session/') ||
-                            location.startsWith('/reading/') ||
-                            location.startsWith('/appendix/'))) ||
-                    (item.route == '/jocos/wordsearch' &&
-                        location.startsWith('/jocos')) ||
-                    (item.route == '/settings' &&
-                        location.startsWith('/settings'));
-                return Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: compact ? 2 : 4),
-                    child: _BottomNavButton(
-                      item: item,
-                      selected: selected,
-                      compact: compact,
-                    ),
-                  ),
-                );
-              }).toList(),
+      child: Row(
+        children: items.map((item) {
+          final bool selected =
+              location == item.route ||
+              (item.route == '/course' &&
+                  (location == '/review' ||
+                      location == '/practica' ||
+                      location.startsWith('/dialogos') ||
+                      location.startsWith('/course') ||
+                      location.startsWith('/decks') ||
+                      location.startsWith('/level/') ||
+                      location.startsWith('/lesson/') ||
+                      location.startsWith('/session/') ||
+                      location.startsWith('/reading/') ||
+                      location.startsWith('/appendix/'))) ||
+              (item.route == '/jocos/wordsearch' &&
+                  location.startsWith('/jocos')) ||
+              (item.route == '/settings' && location.startsWith('/settings'));
+          return Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: compact ? 2 : 4),
+              child: _BottomNavButton(
+                item: item,
+                selected: selected,
+                compact: compact,
+              ),
             ),
-          ),
-        ),
+          );
+        }).toList(),
       ),
     );
   }
@@ -275,43 +300,58 @@ class _BottomNavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(compact ? 18 : 20),
-      onTap: () => context.go(item.route),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.symmetric(
-          horizontal: compact ? 6 : 10,
-          vertical: compact ? 10 : 12,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(compact ? 18 : 20),
-          color: selected ? AppTheme.primaryLight : Colors.transparent,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(
-              item.icon,
-              size: compact ? 18 : 20,
-              color: selected ? Colors.white : AppTheme.mutedTextColor(context),
-            ),
-            SizedBox(height: compact ? 4 : 6),
-            Text(
-              item.label,
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => context.go(item.route),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 6 : 10,
+            vertical: compact ? 7 : 10,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            color: selected ? AppTheme.primaryLight : Colors.transparent,
+          ),
+          child: Flex(
+            direction: wide ? Axis.horizontal : Axis.vertical,
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(
+                item.icon,
+                size: 21,
                 color: selected
                     ? Colors.white
                     : AppTheme.mutedTextColor(context),
-                fontWeight: FontWeight.w700,
-                fontSize: compact ? 11.5 : 14,
-                height: 1.1,
               ),
-            ),
-          ],
+              SizedBox(width: 7, height: compact ? 3 : 5),
+              Flexible(
+                fit: FlexFit.loose,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    item.label,
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: selected
+                          ? Colors.white
+                          : AppTheme.mutedTextColor(context),
+                      fontWeight: FontWeight.w700,
+                      fontSize: compact ? 12 : 14,
+                      height: 1.1,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

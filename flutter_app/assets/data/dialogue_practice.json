@@ -1,0 +1,903 @@
+[
+  {
+    "id": "lection1-dialogue-1",
+    "sourceSlug": "lection1",
+    "mode": "dialogue",
+    "context": "Tu es Maria. Tu habita in Buenos Aires.\nJuan — Salute, Maria! Io habita in Córdoba.",
+    "prompt": "Juan — E tu, ubi habita tu?",
+    "answers": [
+      "Io habita in Buenos Aires."
+    ],
+    "choices": [
+      "Io habita in Córdoba.",
+      "Io habita in Buenos Aires.",
+      "Io es Maria."
+    ],
+    "hint": "«Ubi» demanda un loco. Qui habita in Córdoba?",
+    "explanation": "Juan habita in Córdoba. Tu parla de tu proprie citate. Dice «io habita in» ante le nomine del citate."
+  },
+  {
+    "id": "lection1-dialogue-2",
+    "sourceSlug": "lection1",
+    "mode": "dialogue",
+    "context": "Tu es con tu amica Ana. Juan arriva.\nTu — Salute, Juan!",
+    "prompt": "Juan — Qui es illa?",
+    "answers": [
+      "Illa es Ana, mi amica."
+    ],
+    "choices": [
+      "Illa es Ana, mi amica.",
+      "Io es Ana.",
+      "Ille es Juan, mi amico."
+    ],
+    "hint": "Juan indica le femina al latere de te.",
+    "explanation": "«Illa» indica Ana. «Io» indica le persona qui parla. «Mi amica» explica como tu cognosce Ana."
+  },
+  {
+    "id": "lection2-dialogue-1",
+    "sourceSlug": "lection2",
+    "mode": "dialogue",
+    "context": "Pedro se evelia. Tu reguarda le horologio. Il es 7 h.",
+    "prompt": "Pedro — Que hora es il?",
+    "answers": [
+      "Il es septe horas."
+    ],
+    "choices": [
+      "A septe horas.",
+      "Io me leva a septe horas.",
+      "Il es septe horas."
+    ],
+    "hint": "Pedro vole saper le hora actual, non le hora de un activitate.",
+    "explanation": "«Il es septe horas» da le hora actual. «A septe horas» indica quando un cosa eveni."
+  },
+  {
+    "id": "lection2-dialogue-2",
+    "sourceSlug": "lection2",
+    "mode": "dialogue",
+    "context": "Tu es Pedro. Tu es ancora in lecto e lege un libro.\nMatre — Bon matino, Pedro!",
+    "prompt": "Matre — Que face tu?",
+    "answers": [
+      "Io lege un libro."
+    ],
+    "choices": [
+      "Io dormi.",
+      "Io aperi le porta.",
+      "Io lege un libro."
+    ],
+    "hint": "Reguarda lo que tu ha in le manos.",
+    "explanation": "Pedro lege. Le presente de «leger» es «lege» con «io» e con «ille»."
+  },
+  {
+    "id": "lection3-dialogue-1",
+    "sourceSlug": "lection3",
+    "mode": "dialogue",
+    "context": "Il es matino. Felix dormi sub le tabula.\nAna — Io non vide le catto sur le sofa.",
+    "prompt": "Ana — Ubi es Felix?",
+    "answers": [
+      "Sub le tabula."
+    ],
+    "choices": [
+      "Sub le tabula.",
+      "Sur le sofa.",
+      "Sur le tabula."
+    ],
+    "hint": "Cerca le loco inter le tabula e le solo.",
+    "explanation": "«Sub» indica un position inferior. Felix dormi sub le tabula. Le cossinos pote esser sur le sofa."
+  },
+  {
+    "id": "lection3-dialogue-2",
+    "sourceSlug": "lection3",
+    "mode": "dialogue",
+    "context": "Tu invita un amico a tu reunion de sabbato.\nTu — Nos ha un parve reunion in le salon.",
+    "prompt": "Luis — Quando es le reunion?",
+    "answers": [
+      "Le sabbato."
+    ],
+    "choices": [
+      "In le salon.",
+      "Le sabbato.",
+      "Con mi amicos."
+    ],
+    "hint": "Que parola indica un die?",
+    "explanation": "«Quando» demanda le tempore. «Le sabbato» indica le die e «in le salon» indica le loco."
+  },
+  {
+    "id": "lection4-dialogue-1",
+    "sourceSlug": "lection4",
+    "mode": "dialogue",
+    "context": "Tu prende le autobus a octo horas e arriva al officio trenta minutas plus tarde.",
+    "prompt": "Carla — A que hora arriva tu al officio?",
+    "answers": [
+      "A octo e medie."
+    ],
+    "choices": [
+      "A octo e medie.",
+      "A octo horas.",
+      "A septe e medie."
+    ],
+    "hint": "Le hora de partida e le hora de arrivata es differente.",
+    "explanation": "Trenta minutas es un medie hora. Post «octo» on adde «e medie» pro indicar 8 h 30."
+  },
+  {
+    "id": "lection4-dialogue-2",
+    "sourceSlug": "lection4",
+    "mode": "dialogue",
+    "context": "Tu termina tu labor e vade al studio de yoga.\nLeo — Io fini mi labor e retorna a casa.",
+    "prompt": "Hugo — E tu, que face tu post le labor?",
+    "answers": [
+      "Io practica yoga."
+    ],
+    "choices": [
+      "Io responde a messages durante le labor.",
+      "Io practica yoga.",
+      "Io me vesti ante le jentaculo."
+    ],
+    "hint": "«Post» indica lo que seque.",
+    "explanation": "Tu practica yoga post le labor. «Durante» indica le mesme periodo e «ante» indica un momento anterior."
+  },
+  {
+    "id": "lection5-dialogue-1",
+    "sourceSlug": "lection5",
+    "mode": "dialogue",
+    "context": "In le pizzeria tu vole un pizza con tomate, ma tu non vole caseo.",
+    "prompt": "Servitor — Como vole vos le pizza?",
+    "answers": [
+      "Con tomate e sin caseo, per favor."
+    ],
+    "choices": [
+      "Con caseo e sin tomate, per favor.",
+      "Con tomate e caseo, per favor.",
+      "Con tomate e sin caseo, per favor."
+    ],
+    "hint": "Un ingrediente debe restar e le altere debe mancar.",
+    "explanation": "«Con» include le tomate. «Sin» exclude le caseo. Tu pote usar le mesme forma pro demandar un caffe sin sucro."
+  },
+  {
+    "id": "lection5-dialogue-2",
+    "sourceSlug": "lection5",
+    "mode": "dialogue",
+    "context": "Tu fini le cena. Tu vole un bibita calide.\nServitor — Nos ha aqua frigide, gelato e caffe calide.",
+    "prompt": "Servitor — Que prefere vos?",
+    "answers": [
+      "Io prefere un caffe, gratias."
+    ],
+    "choices": [
+      "Un gelato, per favor.",
+      "Io prefere un caffe, gratias.",
+      "Io prefere aqua frigide."
+    ],
+    "hint": "Cerca un cosa que on pote biber e que non es frigide.",
+    "explanation": "Le caffe es le sol bibita calide del lista. «Io prefere» introduce le option que tu elige."
+  },
+  {
+    "id": "lection6-dialogue-1",
+    "sourceSlug": "lection6",
+    "mode": "dialogue",
+    "context": "Tu es in Buenos Aires. Tu attende un amica al Placia de Maio, ante le Casa Rosate.\nAna — Io es detra le Casa Rosate e io non te vide.",
+    "prompt": "Ana — Ubi es tu?",
+    "answers": [
+      "Ante le Casa Rosate."
+    ],
+    "choices": [
+      "Detra le Casa Rosate.",
+      "In le Casa Rosate.",
+      "Ante le Casa Rosate."
+    ],
+    "hint": "Tu e Ana es a lateres opposite del edificio.",
+    "explanation": "«Ante» indica le fronte del edificio. «Detra» indica le latere opposite. Ana debe venir al placia pro trovar te."
+  },
+  {
+    "id": "lection6-dialogue-2",
+    "sourceSlug": "lection6",
+    "mode": "dialogue",
+    "context": "Tu e Eva vole visitar le museo. Le autobus va al museo. Le traino va al station e le metro es clause.",
+    "prompt": "Eva — Qual medio de transporto nos duce directemente al museo?",
+    "answers": [
+      "Nos prende le autobus."
+    ],
+    "choices": [
+      "Nos prende le autobus.",
+      "Nos prende le traino.",
+      "Nos prende le metro."
+    ],
+    "hint": "Cerca le destination de cata vehiculo.",
+    "explanation": "Solmente le autobus va directemente al museo. «Al» es le contraction de «a» e «le»."
+  },
+  {
+    "id": "lection7-dialogue-1",
+    "sourceSlug": "lection7",
+    "mode": "dialogue",
+    "context": "Tu e Ana vole promenar si le celo es clar e le vento es suave. Hodie il pluve. Deman le celo essera clar e le vento essera suave.",
+    "prompt": "Ana — Quando pote nos promenar?",
+    "answers": [
+      "Deman, si le celo es clar."
+    ],
+    "choices": [
+      "Hodie, durante le pluvia.",
+      "Hodie, perque le celo es clar.",
+      "Deman, si le celo es clar."
+    ],
+    "hint": "Qual die corresponde al duo conditiones?",
+    "explanation": "Le conditiones es favorabile deman. «Si» introduce un condition. «Si le celo es clar» indica in qual caso vos pote promenar."
+  },
+  {
+    "id": "lection7-dialogue-2",
+    "sourceSlug": "lection7",
+    "mode": "dialogue",
+    "context": "A Buenos Aires il face 32 grados. A Córdoba il face 20 grados.\nElena — Io ha mi jaco con me.",
+    "prompt": "Elena — In qual citate face il plus calor?",
+    "answers": [
+      "A Buenos Aires."
+    ],
+    "choices": [
+      "A Córdoba.",
+      "A Buenos Aires.",
+      "In ambe citates il face le mesme calor."
+    ],
+    "hint": "Compara le duo temperaturas.",
+    "explanation": "32 grados es plus que 20 grados. «Plus» indica un quantitate superior. «Minus» indica un quantitate inferior."
+  },
+  {
+    "id": "lection8-dialogue-1",
+    "sourceSlug": "lection8",
+    "mode": "dialogue",
+    "context": "Un libro costa 20 euros e un camisa costa 35 euros. Tu compra solmente le libro. Le venditor offere un disconto de 10 per cento.",
+    "prompt": "Venditor — Quanto paga vos pro le libro con le disconto?",
+    "answers": [
+      "Dece-octo euros."
+    ],
+    "choices": [
+      "Dece-octo euros.",
+      "Vinti euros.",
+      "Trenta-cinque euros."
+    ],
+    "hint": "Le disconto es duo euros. Subtrahe lo del precio del libro.",
+    "explanation": "Dece per cento de vinti euros es duo euros. Le expression «con le disconto» indica que tu paga le precio reducite."
+  },
+  {
+    "id": "lection8-dialogue-2",
+    "sourceSlug": "lection8",
+    "mode": "dialogue",
+    "context": "Tu vole conservar un copia digital del recepta.\nVenditora — Io pote imprimer le recepta o mandar lo per e-posta.",
+    "prompt": "Venditora — Como prefere vos reciper lo?",
+    "answers": [
+      "Per e-posta, per favor."
+    ],
+    "choices": [
+      "Sur papiro, per favor.",
+      "Per e-posta, per favor.",
+      "Con mi carta de credito."
+    ],
+    "hint": "Le venditora demanda como mandar le recepta, non como pagar.",
+    "explanation": "«Per e-posta» indica le medio de transmission. «Con mi carta de credito» explica como tu paga."
+  },
+  {
+    "id": "lection9-dialogue-1",
+    "sourceSlug": "lection9",
+    "mode": "dialogue",
+    "context": "Tu reserva un sede pro Córdoba. Tu debe esser ibi venerdi a mediedie. Le trajecto dura quatro horas.",
+    "prompt": "Agente — A que hora vole vos partir pro arrivar exactemente a mediedie?",
+    "answers": [
+      "A octo horas del matino."
+    ],
+    "choices": [
+      "A octo horas del matino.",
+      "A dece-duo horas.",
+      "A quatro horas del postmeridie."
+    ],
+    "hint": "Conta quatro horas retro a partir de mediedie.",
+    "explanation": "Le traino debe partir a octo horas pro arrivar a mediedie. «Pro» con un infinitivo exprime le objectivo del action."
+  },
+  {
+    "id": "lection9-dialogue-2",
+    "sourceSlug": "lection9",
+    "mode": "dialogue",
+    "context": "Tu ha reservate tu sede sur le sito web del compania ferroviari.\nLucia — Io ha comprate mi billet al station.",
+    "prompt": "Lucia — E tu, ubi ha tu reservate tu sede?",
+    "answers": [
+      "Sur le sito web del compania."
+    ],
+    "choices": [
+      "Al station, como tu.",
+      "Le proxime venerdi.",
+      "Sur le sito web del compania."
+    ],
+    "hint": "Lucia parla de duo reservationes. Identifica le tue.",
+    "explanation": "«Sur le sito web» indica ubi tu ha facite le reservation. «Le proxime venerdi» responderea a «quando»."
+  },
+  {
+    "id": "lection10-dialogue-1",
+    "sourceSlug": "lection10",
+    "mode": "dialogue",
+    "context": "Le sabbato tu joca al football in le parco. Post le joco tu bibe un caffe con tu amicos.",
+    "prompt": "Nico — Que face tu e tu amicos post le joco?",
+    "answers": [
+      "Nos bibe un caffe."
+    ],
+    "choices": [
+      "Nos comencia le joco.",
+      "Nos vade al parco pro jocar.",
+      "Nos bibe un caffe."
+    ],
+    "hint": "Nico vole cognoscer le action que seque le joco.",
+    "explanation": "«Post le joco» indica le momento de prender le caffe. Usa «nos» pro includer te e tu amicos in le responsa."
+  },
+  {
+    "id": "lection10-dialogue-2",
+    "sourceSlug": "lection10",
+    "mode": "dialogue",
+    "context": "Tu explica un projecto a un amica.\nTu — Io codifica un application web in Python pro organisar mi libros.",
+    "prompt": "Marta — A que servi tu application?",
+    "answers": [
+      "A organisar mi libros."
+    ],
+    "choices": [
+      "A organisar mi libros.",
+      "Io lo codifica in Python.",
+      "Io lo usa in mi tempore libere."
+    ],
+    "hint": "Marta demanda le function del application.",
+    "explanation": "«Servir a» con un infinitivo indica le function. Python es le linguage que tu usa pro crear le application."
+  },
+  {
+    "id": "basico1-dialogue-1",
+    "sourceSlug": "basico1",
+    "mode": "dialogue",
+    "context": "Un pomo rubie e un orange es sur le tabula.\nRosa — Io mangia le orange. Le pomo es pro te.",
+    "prompt": "Rosa — Que mangia tu?",
+    "answers": [
+      "Io mangia le pomo."
+    ],
+    "choices": [
+      "Io mangia le orange.",
+      "Io mangia le pomo.",
+      "Tu mangia le pomo."
+    ],
+    "hint": "Rosa ha prendite le orange. Que resta pro te?",
+    "explanation": "«Io» indica qui parla. Tu responde «io mangia le pomo» perque Rosa mangia le orange."
+  },
+  {
+    "id": "basico2-dialogue-1",
+    "sourceSlug": "basico2",
+    "mode": "dialogue",
+    "context": "Duo pueras es in le restaurante. Illas lege le menu. Duo pueros lege le jornal.",
+    "prompt": "Lina — Que lege le pueras?",
+    "answers": [
+      "Illas lege le menu."
+    ],
+    "choices": [
+      "Illas lege le menu.",
+      "Illas lege le jornal.",
+      "Illes lege le jornal."
+    ],
+    "hint": "Identifica le gruppo de personas e lo que illas ha in le manos.",
+    "explanation": "«Illas» representa le duo pueras. Le verbo «lege» ha le mesme forma con «illa» e «illas»."
+  },
+  {
+    "id": "phrases-quotidian-dialogue-1",
+    "sourceSlug": "phrases-quotidian",
+    "mode": "dialogue",
+    "context": "Un amico te da un libro.\nTu — Multe gratias!\nLeo — De nihil!",
+    "prompt": "Hugo — Nos nos vide deman. A deman!",
+    "answers": [
+      "A deman, Hugo!"
+    ],
+    "choices": [
+      "De nihil, Hugo!",
+      "A deman, Hugo!",
+      "Pardono, Hugo!"
+    ],
+    "hint": "Le gratias es jam date. Ora Hugo dice adeo.",
+    "explanation": "«A deman» es un salutation pro prender congedo quando on va vider le altere persona le die sequente."
+  },
+  {
+    "id": "alimentos-dialogue-1",
+    "sourceSlug": "alimentos",
+    "mode": "dialogue",
+    "context": "Tu prepara le jentaculo.\nSofia — Io vole pan con butyro e un vitro de lacte.",
+    "prompt": "Marco — Que vole Sofia biber?",
+    "answers": [
+      "Un vitro de lacte."
+    ],
+    "choices": [
+      "Pan con butyro.",
+      "Un vitro de aqua.",
+      "Un vitro de lacte."
+    ],
+    "hint": "«Biber» se refere a un liquido. Que bibita ha Sofia demandate?",
+    "explanation": "Sofia vole biber lacte e mangiar pan. «Un vitro de» indica le quantitate de bibita."
+  },
+  {
+    "id": "animales-dialogue-1",
+    "sourceSlug": "animales",
+    "mode": "dialogue",
+    "context": "In le parco tu vide un can sur le herba, un anate in le aqua e un catto sub un arbore.",
+    "prompt": "Hugo — Qual animal es in le aqua?",
+    "answers": [
+      "Le anate."
+    ],
+    "choices": [
+      "Le can.",
+      "Le anate.",
+      "Le catto."
+    ],
+    "hint": "Cerca «in le aqua» in le description.",
+    "explanation": "Le anate es in le aqua. «In», «sur» e «sub» te adjuta a distinguer le position de cata animal."
+  },
+  {
+    "id": "adjectivos1-dialogue-1",
+    "sourceSlug": "adjectivos1",
+    "mode": "dialogue",
+    "context": "Tu porta duo saccos. Un sacco es plen de libros. Le altere contine solmente un camisa.\nEva — Le sacco de libros es multo pesante.",
+    "prompt": "Eva — Qual es le plus legier?",
+    "answers": [
+      "Le sacco con le camisa."
+    ],
+    "choices": [
+      "Le sacco con le libros.",
+      "Ambe es equalmente pesante.",
+      "Le sacco con le camisa."
+    ],
+    "hint": "«Legier» es le contrario de «pesante».",
+    "explanation": "Un camisa pesa minus que un sacco plen de libros. «Le plus legier» indica le sacco de minor peso."
+  },
+  {
+    "id": "plurales-dialogue-1",
+    "sourceSlug": "plurales",
+    "mode": "dialogue",
+    "context": "Un cliente vole duo pomos verde. Le venditor ha un sol pomo rubie e duo pomos verde.",
+    "prompt": "Cliente — Pote vos dar me le duo fructos verde?",
+    "answers": [
+      "Ecce le duo pomos verde."
+    ],
+    "choices": [
+      "Ecce le duo pomos verde.",
+      "Ecce le pomo rubie.",
+      "Ecce le duo pomos verdes."
+    ],
+    "hint": "Le substantivo indica le numero. Que eveni con le adjectivo?",
+    "explanation": "«Pomo» deveni «pomos» al plural. Le adjectivo «verde» resta invariabile, mesmo con duo fructos."
+  },
+  {
+    "id": "colores-dialogue-1",
+    "sourceSlug": "colores",
+    "mode": "dialogue",
+    "context": "Un cappello blau es sur le sedia. Un cappello jalne es sur le tabula.\nAna — Mi cappello es sur le sedia.",
+    "prompt": "Luis — De que color es le cappello de Ana?",
+    "answers": [
+      "Illo es blau."
+    ],
+    "choices": [
+      "Illo es jalne.",
+      "Illo es verde.",
+      "Illo es blau."
+    ],
+    "hint": "Cerca le color del objecto que es sur le sedia.",
+    "explanation": "Le cappello sur le sedia es blau. «Illo» permitte parlar del cappello sin repeter su nomine."
+  },
+  {
+    "id": "familia-dialogue-1",
+    "sourceSlug": "familia",
+    "mode": "dialogue",
+    "context": "Tu monstra un photo de familia.\nTu — Iste es mi matre. Le puero al latere de illa es su filio. Io es su filia.",
+    "prompt": "Ana — Qui es le puero pro te?",
+    "answers": [
+      "Ille es mi fratre."
+    ],
+    "choices": [
+      "Ille es mi filio.",
+      "Ille es mi fratre.",
+      "Ille es mi patre."
+    ],
+    "hint": "Tu e le puero ha le mesme matre.",
+    "explanation": "Le filio de tu matre es tu fratre. Le relation cambia secundo le persona qui parla del puero."
+  },
+  {
+    "id": "adjectivos-possessive-dialogue-1",
+    "sourceSlug": "adjectivos-possessive",
+    "mode": "dialogue",
+    "context": "Tu es con tu fratre. Vos ha un sol can. Vostre vicina ha duo cattos.",
+    "prompt": "Vicina — De qui es iste can?",
+    "answers": [
+      "Illo es nostre can."
+    ],
+    "choices": [
+      "Illo es nostre can.",
+      "Illo es vostre can.",
+      "Illo es lor can."
+    ],
+    "hint": "Tu responde in nomine de te e de tu fratre.",
+    "explanation": "«Nostre» include qui parla e un altere persona. «Vostre» indica le possessor o le possessores a qui on parla."
+  },
+  {
+    "id": "esser-haber-dialogue-1",
+    "sourceSlug": "esser-haber",
+    "mode": "dialogue",
+    "context": "Un amica cerca un loco pro leger. Tu vide duo sedias libere presso le fenestra.",
+    "prompt": "Eva — Il ha sedias libere?",
+    "answers": [
+      "Si, il ha duo presso le fenestra."
+    ],
+    "choices": [
+      "Si, il es duo presso le fenestra.",
+      "Si, il ha duo presso le fenestra.",
+      "No, le sedias es occupate."
+    ],
+    "hint": "Reprende le expression de existentia que Eva usa.",
+    "explanation": "«Il ha» indica que alcun cosa existe. Le expression resta identic in «il ha un sedia» e «il ha duo sedias»."
+  },
+  {
+    "id": "vestimentos-dialogue-1",
+    "sourceSlug": "vestimentos",
+    "mode": "dialogue",
+    "context": "Tu es preste pro exir. Il pluve e tu vole proteger te contra le pluvia.\nMarta — Ecce tu cravata, tu parapluvia e tu guantos.",
+    "prompt": "Marta — Que pote io aperir pro te ante que tu exi?",
+    "answers": [
+      "Le parapluvia, per favor."
+    ],
+    "choices": [
+      "Le parapluvia, per favor.",
+      "Le guantos, per favor.",
+      "Le cravata, per favor."
+    ],
+    "hint": "Qual objecto pote on aperir supra le capite?",
+    "explanation": "On aperi un parapluvia pro proteger se contra le pluvia. On porta guantos al manos e un cravata al collo."
+  },
+  {
+    "id": "questiones-dialogue-1",
+    "sourceSlug": "questiones",
+    "mode": "dialogue",
+    "context": "Tu vole prender un traino. Tu cognosce le destination, ma tu non cognosce le hora de partida.",
+    "prompt": "Agente — Qual information manca a vos?",
+    "answers": [
+      "Quando parti le traino?"
+    ],
+    "choices": [
+      "Ubi es le station?",
+      "Quanto costa le billet?",
+      "Quando parti le traino?"
+    ],
+    "hint": "Elige le question que demanda un momento.",
+    "explanation": "«Quando» demanda le tempore. «Ubi» demanda un loco e «quanto» pote demandar un precio."
+  },
+  {
+    "id": "prepositiones-dialogue-1",
+    "sourceSlug": "prepositiones",
+    "mode": "dialogue",
+    "context": "Tu da instructiones a un amico. Le libreria, le caffe e le banca es in iste ordine sur le mesme latere del strata.",
+    "prompt": "Hugo — Ubi es le caffe in relation al duo altere edificios?",
+    "answers": [
+      "Inter le libreria e le banca."
+    ],
+    "choices": [
+      "Ante le libreria e le banca.",
+      "Longe del libreria e del banca.",
+      "Inter le libreria e le banca."
+    ],
+    "hint": "Imagina le tres edificios in un linea. Le caffe es in le medio.",
+    "explanation": "«Inter» presenta duo limites. Pro indicar un loco in le medio, usa «inter» ante le prime limite e «e» ante le secunde."
+  },
+  {
+    "id": "presente1-dialogue-1",
+    "sourceSlug": "presente1",
+    "mode": "dialogue",
+    "context": "Tu adjuta in un bibliotheca cata sabbato.\nEva — Io lege historias al infantes. Tu e Hugo ordina le libros.",
+    "prompt": "Eva — Que face vos duo cata sabbato?",
+    "answers": [
+      "Nos ordina le libros."
+    ],
+    "choices": [
+      "Nos ordina le libros.",
+      "Nos ordinar le libros.",
+      "Nos lege historias al infantes."
+    ],
+    "hint": "Parla pro te e Hugo. Le activitate se repete cata septimana.",
+    "explanation": "«Ordinar» perde le «r» al presente. «Nos ordina» exprime vostre habito. Eva es le persona qui lege historias."
+  },
+  {
+    "id": "demonstrativos1-dialogue-1",
+    "sourceSlug": "demonstrativos1",
+    "mode": "dialogue",
+    "context": "Tu tene un libro verde. Un libro rubie es sur un planca distante. Tu vole comprar le libro que tu tene.",
+    "prompt": "Venditor — Prefere vos le libro in vostre mano o le libro sur le planca?",
+    "answers": [
+      "Io prefere iste libro verde."
+    ],
+    "choices": [
+      "Io prefere ille libro rubie.",
+      "Io prefere iste libro verde.",
+      "Io prefere ille libro sur le planca."
+    ],
+    "hint": "Pensa al distantia inter te e le libro que tu vole.",
+    "explanation": "«Iste» indica le libro proxime a te. «Ille» ante «libro» indica hic le libro plus distante."
+  },
+  {
+    "id": "conjunctiones-dialogue-1",
+    "sourceSlug": "conjunctiones",
+    "mode": "dialogue",
+    "context": "Tu e tu amico compara vostre habitos. Tu bibe caffe cata matino. Tu amico non bibe jammais caffe.",
+    "prompt": "Eva — Como pote tu exprimer le contrasto in un sol phrase?",
+    "answers": [
+      "Io bibe caffe, ma mi amico non lo bibe."
+    ],
+    "choices": [
+      "Io bibe caffe, ma mi amico non lo bibe.",
+      "Io bibe caffe perque mi amico non lo bibe.",
+      "Io bibe caffe si mi amico non lo bibe."
+    ],
+    "hint": "Cerca un conjunction que oppone duo ideas sin indicar causa ni condition.",
+    "explanation": "«Ma» introduce un contrasto. «Perque» indica un causa e «si» introduce un condition."
+  },
+  {
+    "id": "verbos2-dialogue-1",
+    "sourceSlug": "verbos2",
+    "mode": "dialogue",
+    "context": "Tu prepara le cena.\nMarta — Io lava le tomates e tu seca le tomates. Postea nos prepara le salata.",
+    "prompt": "Marta — Que face tu immediatemente post que io lava le tomates?",
+    "answers": [
+      "Io seca le tomates."
+    ],
+    "choices": [
+      "Io lava le tomates.",
+      "Io seca le tomates.",
+      "Io servi le salata."
+    ],
+    "hint": "Distingue le action de Marta del action que illa te confide.",
+    "explanation": "«Secar» significa remover le aqua. «Io seca» es le presente. «Post que» introduce le action anterior."
+  },
+  {
+    "id": "adjectivos2-dialogue-1",
+    "sourceSlug": "adjectivos2",
+    "mode": "dialogue",
+    "context": "Tu cerca un regalo pro un amico qui ama rider. Le librero te monstra un libro de historias amusante e un manual de grammatica.",
+    "prompt": "Librero — Que sorta de libro cerca vos?",
+    "answers": [
+      "Un libro amusante."
+    ],
+    "choices": [
+      "Un manual de grammatica.",
+      "Un libro multo triste.",
+      "Un libro amusante."
+    ],
+    "hint": "Qual adjectivo exprime le effecto que tu vole producer?",
+    "explanation": "Un libro «amusante» pote facer rider. Le adjectivo describe le libro e resta invariabile in «historias amusante»."
+  },
+  {
+    "id": "numeros-dialogue-1",
+    "sourceSlug": "numeros",
+    "mode": "dialogue",
+    "context": "Tu compra tres billetes a septe euros cata un. Le venditor te demanda le summa exacte.",
+    "prompt": "Venditor — Quanto costa le tres billetes in total?",
+    "answers": [
+      "Vinti-un euros."
+    ],
+    "choices": [
+      "Dece euros.",
+      "Vinti-un euros.",
+      "Vinti-tres euros."
+    ],
+    "hint": "Conta septe euros tres vices.",
+    "explanation": "Septe plus septe plus septe face vinti-un. On scribe «vinti-un» con un tracto de union inter le decena e le unitate."
+  },
+  {
+    "id": "possessives2-dialogue-1",
+    "sourceSlug": "possessives2",
+    "mode": "dialogue",
+    "context": "Un amico trova tres libros. Le duo libros blau te pertine. Le libro verde pertine a Ana.",
+    "prompt": "Hugo — Qual libros es le tues?",
+    "answers": [
+      "Le mies es le duo blau."
+    ],
+    "choices": [
+      "Le mie es le duo blau.",
+      "Le mies es le libro verde.",
+      "Le mies es le duo blau."
+    ],
+    "hint": "Tu responde in le prime persona e parla de plus de un libro.",
+    "explanation": "«Le mies» substitue «mi libros». In le forma independente, le «s» indica plure objectos. Pro un sol libro tu dicerea «le mie»."
+  },
+  {
+    "id": "verbos3-dialogue-1",
+    "sourceSlug": "verbos3",
+    "mode": "dialogue",
+    "context": "Un amica te invita a un curso de cocina. Tu sape jam preparar le pasta, ma tu vole apprender a facer pan.",
+    "prompt": "Ana — Qual es tu objectivo in iste curso?",
+    "answers": [
+      "Io vole apprender a facer pan."
+    ],
+    "choices": [
+      "Io vole apprender a facer pan.",
+      "Io vole apprender pro facer pan.",
+      "Io vole apprender a preparar le pasta."
+    ],
+    "hint": "Elige le nove habilitate e le preposition que liga «apprender» a un action.",
+    "explanation": "«Voler» es sequite directemente per «apprender». «Apprender a» introduce le habilitate que tu vole acquirer."
+  },
+  {
+    "id": "datas-tempore-dialogue-1",
+    "sourceSlug": "datas-tempore",
+    "mode": "dialogue",
+    "context": "Un message annuncia un cambio. Le reunion del 12 de novembre a tres horas es transferite al die sequente, un medie hora plus tarde.",
+    "prompt": "Luca — Que debe io notar in mi calendario?",
+    "answers": [
+      "Le dece-tres de novembre a tres e medie."
+    ],
+    "choices": [
+      "Le dece-duo de novembre a tres e medie.",
+      "Le dece-tres de novembre a duo e medie.",
+      "Le dece-tres de novembre a tres e medie."
+    ],
+    "hint": "Modifica le die e pois adde trenta minutas al hora original.",
+    "explanation": "Le die sequente es le dece-tres. «A tres e medie» indica le nove hora del reunion. Le preposition «a» introduce le hora del evento."
+  },
+  {
+    "id": "verbos4-dialogue-1",
+    "sourceSlug": "verbos4",
+    "mode": "dialogue",
+    "context": "Tu e tu soror debe partir de casa a septe horas. Vos decide levar vos un hora ante le partida.",
+    "prompt": "Patre — Quando debe vos levar vos deman?",
+    "answers": [
+      "Nos nos leva a sex horas."
+    ],
+    "choices": [
+      "Nos se leva a sex horas.",
+      "Nos nos leva a sex horas.",
+      "Nos nos leva a septe horas."
+    ],
+    "hint": "Parla pro ambe personas e calcula le hora de levar vos.",
+    "explanation": "In «nos nos leva» le prime «nos» indica qui face le action e le secunde es reflexive. Sex horas es un hora ante le partida."
+  },
+  {
+    "id": "adverbios1-dialogue-1",
+    "sourceSlug": "adverbios1",
+    "mode": "dialogue",
+    "context": "Tu practica le pronunciation cata die. Le septimana passate tu faceva octo errores in un texto. Hodie tu face solmente duo in le mesme texto.",
+    "prompt": "Inseniante — Como lege tu ora in comparation con le septimana passate?",
+    "answers": [
+      "Io lege melio que antea."
+    ],
+    "choices": [
+      "Io lege melio que antea.",
+      "Io lege tanto mal como antea.",
+      "Io lege pejo que antea."
+    ],
+    "hint": "Le numero de errores ha diminuite. Compara le maniera de leger.",
+    "explanation": "«Melio» es un comparative de «ben». Tu lege melio perque tu face minus errores in le mesme texto."
+  },
+  {
+    "id": "verbos5-dialogue-1",
+    "sourceSlug": "verbos5",
+    "mode": "dialogue",
+    "context": "Tu ha comprate un camisa troppo parve. Tu vole cambiar lo pro un camisa plus grande del mesme color.\nVenditor — Nos pote reimbursar vos o excambiar le camisa.",
+    "prompt": "Venditor — Que prefere vos facer?",
+    "answers": [
+      "Io prefere excambiar lo pro un camisa plus grande."
+    ],
+    "choices": [
+      "Io prefere reciper mi moneta.",
+      "Io prefere excambiar lo pro un camisa plus grande.",
+      "Io prefere excambia lo pro un camisa plus grande."
+    ],
+    "hint": "Retene le intention de obtener un altere camisa. Qual forma verbal seque «prefere»?",
+    "explanation": "«Io prefere excambiar lo» indica le action desirate. «Excambiar» resta al infinitivo e «lo» representa le camisa."
+  },
+  {
+    "id": "adverbios2-dialogue-1",
+    "sourceSlug": "adverbios2",
+    "mode": "dialogue",
+    "context": "Tu debe arrivar al theatro a octo horas precise. Le portas se aperi solmente a ille hora.\nTu — Io non pote arrivar ni antea ni plus tarde.",
+    "prompt": "Eva — A que hora debe io esser ibi pro incontrar te?",
+    "answers": [
+      "Exactemente a octo horas."
+    ],
+    "choices": [
+      "Exactemente a octo horas.",
+      "Circa octo horas.",
+      "Al minus un hora antea."
+    ],
+    "hint": "Distingue un hora precise de un estimation.",
+    "explanation": "«Exactemente» exclude un approximation. Le «e» final de «exacte» resta ante «mente». «Circa» permitte un variation."
+  },
+  {
+    "id": "occupationes-dialogue-1",
+    "sourceSlug": "occupationes",
+    "mode": "dialogue",
+    "context": "Tu presenta Elena a un collega.\nTu — Elena intervista le habitantes de nostre quartiero e scribe articulos pro le jornal local.",
+    "prompt": "Collega — Qual es le occupation de Elena?",
+    "answers": [
+      "Illa es jornalista."
+    ],
+    "choices": [
+      "Illa es inseniante.",
+      "Illa es artista.",
+      "Illa es jornalista."
+    ],
+    "hint": "Lege le parte que explica ubi appare le articulos de Elena.",
+    "explanation": "Un jornalista collige information e scribe pro le pressa. Post «esser» on pote indicar le profession directemente, como in «illa es jornalista»."
+  },
+  {
+    "id": "verbos6-dialogue-1",
+    "sourceSlug": "verbos6",
+    "mode": "dialogue",
+    "context": "Tu soror vive ora in un altere pais. Tu regretta su absentia e tu vole revider la.",
+    "prompt": "Marco — Que senti tu quando tu pensa a tu soror?",
+    "answers": [
+      "Illa me manca multo."
+    ],
+    "choices": [
+      "Mi fratre me manca multo.",
+      "Illa me visita cata matino.",
+      "Illa me manca multo."
+    ],
+    "hint": "Qui es absente? Qui senti iste absentia?",
+    "explanation": "In «illa me manca» le subjecto es le persona absente. «Me» indica qui senti le absentia. Le question concerne tu proprie sentimientos."
+  },
+  {
+    "id": "negativos-dialogue-1",
+    "sourceSlug": "negativos",
+    "mode": "dialogue",
+    "context": "Tu aperi le sala de reunion. Le lumine es accendite, ma le sala es vacue.\nTu — Le portas es aperte.",
+    "prompt": "Mara — Qui es jam in le sala?",
+    "answers": [
+      "Nemo es hic."
+    ],
+    "choices": [
+      "Nemo es hic.",
+      "Nihil es in le sala.",
+      "Le prime invitatos es jam hic."
+    ],
+    "hint": "Mara demanda si un persona ha arrivate.",
+    "explanation": "«Nemo» significa «nulle persona». «Nihil» se refere a cosas. Pro parlar de personas on usa «nemo» o «nulle persona»."
+  },
+  {
+    "id": "adverbios3-dialogue-1",
+    "sourceSlug": "adverbios3",
+    "mode": "dialogue",
+    "context": "Tu amica parla clarmente, ma tanto rapidemente que tu non pote notar su adresse complete. Illa se offere de repeter lo.",
+    "prompt": "Sara — Como debe io parlar iste vice?",
+    "answers": [
+      "Plus lentemente, per favor."
+    ],
+    "choices": [
+      "Plus rapidemente, per favor.",
+      "Plus lentemente, per favor.",
+      "Al mesme velocitate, per favor."
+    ],
+    "hint": "Tu necessita plus tempore pro scriber cata parola.",
+    "explanation": "«Lentemente» describe como Sara debe parlar. «Plus lentemente» demanda un reduction del velocitate. Le «e» final de «lente» resta ante «mente»."
+  },
+  {
+    "id": "prender-casa-dialogue-1",
+    "sourceSlug": "prender-casa",
+    "mode": "dialogue",
+    "context": "Tu visita un parve appartamento. In le salon il ha un sofa que on transforma in un lecto pro le nocte. Il ha anque un sedia de ligno.",
+    "prompt": "Visitator — Qual mobile servi anque como lecto?",
+    "answers": [
+      "Le sofa servi como lecto."
+    ],
+    "choices": [
+      "Le sofa servi como lecto.",
+      "Le sedia servi como lecto.",
+      "Le lecto servi como sedia de ligno."
+    ],
+    "hint": "Le mesme objecto ha un function durante le die e un altere durante le nocte.",
+    "explanation": "«Servir como» introduce le function de un objecto. Le sofa servi pro dormir durante le nocte e pro seder durante le die."
+  },
+  {
+    "id": "technologia-dialogue-1",
+    "sourceSlug": "technologia",
+    "mode": "dialogue",
+    "context": "Tu adjuta un collega a trovar un documento. Le dossier «Viages» contine un photo e un file appellate «Billet.pdf». Le dossier «Photos» contine solmente imagines.",
+    "prompt": "Collega — Qual file debe io aperir pro imprimer mi billet?",
+    "answers": [
+      "Aperi «Billet.pdf» in le dossier «Viages»."
+    ],
+    "choices": [
+      "Aperi le photo in le dossier «Viages».",
+      "Aperi «Billet.pdf» in le dossier «Viages».",
+      "Cerca «Billet.pdf» in le dossier «Photos»."
+    ],
+    "hint": "Identifica le nomine del file e pois le dossier que lo contine.",
+    "explanation": "Le dossier contine le files. «Aperi» da un instruction directe. Le nomine del file e le nomine del dossier rende le instruction precise."
+  }
+]

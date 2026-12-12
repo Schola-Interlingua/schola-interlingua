@@ -21,7 +21,12 @@ export async function finalizeWebBuild({ repoDir, buildDir, flutterVersion, comm
   const mainFile = `main.${hash}.dart.js`;
   await writeFile(path.join(buildDir, mainFile), main);
   await writeFile(path.join(buildDir, 'flutter_bootstrap.js'), bootstrap.replaceAll('"main.dart.js"', JSON.stringify(mainFile)));
-  await writeFile(path.join(buildDir, 'index.html'), index.replace('src="flutter_bootstrap.js"', `src="flutter_bootstrap.js?v=${hash}"`));
+  // Let the browser fetch the versioned code while Flutter initializes.
+  // Only the loader executes it. Keep its script URL identical to the preload.
+  const html = index
+    .replace('</head>', `  <link rel="preload" as="script" href="${mainFile}">\n</head>`)
+    .replace('src="flutter_bootstrap.js"', `src="flutter_bootstrap.js?v=${hash}"`);
+  await writeFile(path.join(buildDir, 'index.html'), html);
   for (const entry of staticEntries) {
     await cp(path.join(repoDir, 'public', entry), path.join(buildDir, entry), { recursive: true });
   }

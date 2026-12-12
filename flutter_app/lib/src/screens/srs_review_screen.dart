@@ -7,6 +7,7 @@ import '../app_state.dart';
 import '../models/srs_models.dart';
 import '../services/exportable_vocab_catalog.dart';
 import '../services/option_audio_service.dart';
+import '../services/random_sample.dart';
 import '../theme/app_theme.dart';
 
 class SrsReviewScreen extends StatefulWidget {
@@ -136,7 +137,20 @@ class _SrsReviewScreenState extends State<SrsReviewScreen> {
     final String correctChoice = currentCard.term;
 
     if (_choices.isEmpty) {
-      _choices = _buildChoices(controller.srsReviewCards, currentCard);
+      // Four distinct words guarantee three alternatives even when the
+      // correct word is in the sample. No need to build every review card.
+      final sample = sampleWithoutReplacement(
+        controller.vocabularyWords,
+        4,
+        _random,
+      );
+      _choices = [
+        currentCard.term,
+        ...sample
+            .map((word) => word.term)
+            .where((term) => term != currentCard.term)
+            .take(3),
+      ]..shuffle(_random);
     }
 
     return ScholaCard(
@@ -148,6 +162,11 @@ class _SrsReviewScreenState extends State<SrsReviewScreen> {
           Text(
             'Carta ${_index + 1} de ${_sessionCardIds.length}',
             style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 18),
+          LinearProgressIndicator(
+            value: (_index + 1) / _sessionCardIds.length,
+            semanticsLabel: widget.title,
           ),
           const SizedBox(height: 18),
           Text(
@@ -194,17 +213,33 @@ class _SrsReviewScreenState extends State<SrsReviewScreen> {
                     alignment: Alignment.centerLeft,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 18,
-                      vertical: 22,
+                      vertical: 16,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),
-                  child: Text(
-                    choice,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleLarge?.copyWith(color: foreground),
+                  child: Row(
+                    children: [
+                      Icon(
+                        _selectedChoice != null && isCorrect
+                            ? Icons.check_circle_rounded
+                            : selected
+                            ? Icons.cancel_rounded
+                            : Icons.circle_outlined,
+                        color: foreground,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          choice,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleLarge?.copyWith(color: foreground),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -213,19 +248,6 @@ class _SrsReviewScreenState extends State<SrsReviewScreen> {
         ],
       ),
     );
-  }
-
-  List<String> _buildChoices(
-    List<ExportableVocabCard> allCards,
-    ExportableVocabCard currentCard,
-  ) {
-    final List<String> distractors =
-        allCards
-            .where((ExportableVocabCard card) => card.id != currentCard.id)
-            .map((ExportableVocabCard card) => card.term)
-            .toList()
-          ..shuffle(_random);
-    return <String>[currentCard.term, ...distractors.take(3)]..shuffle(_random);
   }
 
   void _handleChoice({

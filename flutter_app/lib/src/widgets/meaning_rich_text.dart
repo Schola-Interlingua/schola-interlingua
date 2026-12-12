@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
@@ -9,11 +10,10 @@ Future<void> showWordMeaningMenu({
   required BuildContext context,
   required Offset globalPosition,
   required String word,
+  bool unfocus = false,
 }) async {
   final AppController controller = AppStateScope.of(context);
-  final String clean = word
-      .replaceAll(RegExp(r'[^\wáéíóúüñ-]', unicode: true), '')
-      .toLowerCase();
+  final clean = AppController.normalizeTerm(word);
   final String? translation = controller.resolveMeaning(
     clean,
     controller.selectedLanguage,
@@ -22,6 +22,7 @@ Future<void> showWordMeaningMenu({
     return;
   }
 
+  if (unfocus) FocusScope.of(context).unfocus();
   final bool isFavorite = controller.isFavoriteWord(clean);
   final RenderBox overlay =
       Overlay.of(context).context.findRenderObject()! as RenderBox;
@@ -113,58 +114,105 @@ Future<void> showWordMeaningMenu({
   );
 }
 
-class MeaningRichText extends StatelessWidget {
+class MeaningRichText extends StatefulWidget {
   const MeaningRichText({super.key, required this.text, this.style});
 
   final String text;
   final TextStyle? style;
 
   @override
-  Widget build(BuildContext context) {
-    final AppController controller = AppStateScope.of(context);
-    final String lang = controller.selectedLanguage;
-    final TextStyle baseStyle =
-        style ??
-        Theme.of(context).textTheme.bodyLarge ??
-        const TextStyle(fontSize: 16, height: 1.7);
-    final List<String> tokens = RegExp(
-      r'\w+|\s+|[^\s\w]+',
-      unicode: true,
-    ).allMatches(text).map((m) => m.group(0)!).toList();
+  State<MeaningRichText> createState() => _MeaningRichTextState();
+}
 
-    return Wrap(
-      children: tokens.map((String token) {
-        final String clean = token
-            .replaceAll(RegExp(r'[^\wáéíóúüñ-]', unicode: true), '')
-            .toLowerCase();
-        final String? translation = controller.resolveMeaning(clean, lang);
-        if (translation == null || translation.trim().isEmpty) {
-          return Text(token, style: baseStyle);
-        }
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: (TapDownDetails details) {
-            showWordMeaningMenu(
-              context: context,
-              globalPosition: details.globalPosition,
-              word: clean,
-            );
-          },
-          child: MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: Text(
-              token,
-              style: baseStyle.copyWith(
-                decoration: TextDecoration.underline,
-                decorationStyle: TextDecorationStyle.dotted,
-                decorationColor: AppTheme.interactiveTextColor(context),
-                color: AppTheme.interactiveTextColor(context),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        );
-      }).toList(),
+class _MeaningRichTextState extends State<MeaningRichText> {
+  static final _word = RegExp(r'[\p{L}\d]+(?:-[\p{L}\d]+)*', unicode: true);
+  final _taps = <TapGestureRecognizer>[];
+  (AppController, bool, String, String, Color)? _rendered;
+  TextSpan? _paragraph;
+
+  void _clearRecognizers() {
+    for (final tap in _taps) {
+      tap.dispose();
+    }
+    _taps.clear();
+  }
+
+  @override
+  void dispose() {
+    _clearRecognizers();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = AppStateScope.of(context);
+    final activeColor = AppTheme.interactiveTextColor(context);
+    final key = (
+      controller,
+      controller.vocabLoaded,
+      controller.selectedLanguage,
+      widget.text,
+      activeColor,
     );
+    // Progress and favorite notifications do not change word availability.
+    if (_rendered != key) {
+      _clearRecognizers();
+      _paragraph = _buildParagraph(controller, activeColor);
+      _rendered = key;
+    }
+    return Text.rich(
+      _paragraph!,
+      style: widget.style ?? Theme.of(context).textTheme.bodyLarge,
+    );
+  }
+
+  TextSpan _buildParagraph(AppController controller, Color activeColor) {
+    final text = widget.text;
+    // Resolve repeated words once, including misses. Retain only recognizers
+    // used by the displayed paragraph after this build.
+    final byWord = <String, TapGestureRecognizer?>{};
+    final activeStyle = TextStyle(
+      decoration: TextDecoration.underline,
+      decorationStyle: TextDecorationStyle.dotted,
+      decorationColor: activeColor.withValues(alpha: .65),
+      color: activeColor,
+    );
+    // Keep punctuation and spaces in the same paragraph as the tappable
+    // words so Flutter can break lines normally on small screens.
+    final spans = <TextSpan>[];
+    var start = 0;
+    for (final match in _word.allMatches(text)) {
+      final word = match.group(0)!;
+      final clean = word.toLowerCase();
+      final tap = byWord.putIfAbsent(clean, () {
+        if (controller.resolveMeaning(clean, controller.selectedLanguage) ==
+            null) {
+          return null;
+        }
+        final recognizer = TapGestureRecognizer()
+          ..onTapUp = (details) => showWordMeaningMenu(
+            context: context,
+            globalPosition: details.globalPosition,
+            word: clean,
+          );
+        _taps.add(recognizer);
+        return recognizer;
+      });
+      if (tap == null) continue;
+      if (start < match.start) {
+        spans.add(TextSpan(text: text.substring(start, match.start)));
+      }
+      spans.add(
+        TextSpan(
+          text: word,
+          style: activeStyle,
+          recognizer: tap,
+          mouseCursor: SystemMouseCursors.click,
+        ),
+      );
+      start = match.end;
+    }
+    if (start < text.length) spans.add(TextSpan(text: text.substring(start)));
+    return TextSpan(children: spans);
   }
 }

@@ -185,8 +185,9 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     if (message.startsWith('AuthException(') && message.endsWith(')')) {
-      final RegExpMatch? match =
-          RegExp(r'message:\s*([^,]+)').firstMatch(message);
+      final RegExpMatch? match = RegExp(
+        r'message:\s*([^,]+)',
+      ).firstMatch(message);
       final String? extracted = match?.group(1)?.trim();
       if (extracted != null && extracted.isNotEmpty) {
         message = extracted;
@@ -228,6 +229,16 @@ class _LoginPanel extends StatelessWidget {
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.asset(
+                    'assets/images/course/riviera.webp',
+                    fit: BoxFit.cover,
+                    height: 120,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+                const SizedBox(height: 20),
                 Text(
                   'Entrar',
                   textAlign: TextAlign.center,

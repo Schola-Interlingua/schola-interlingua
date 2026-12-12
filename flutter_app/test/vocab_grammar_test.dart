@@ -10,51 +10,57 @@ import 'package:schola_interlingua_flutter/src/widgets/lesson_grammar.dart';
 import 'package:schola_interlingua_flutter/src/widgets/practice_panel.dart';
 
 void main() {
-  test(
-    'vocabulary notes cover grammatical units and belong to real course items',
-    () {
-      final courseSlugs = courseLevels
-          .expand((level) => level.sections)
-          .expand((section) => section.items)
-          .where((item) => item.kind == CourseItemKind.vocabulary)
-          .map((item) => item.slug)
-          .toSet();
-      expect(vocabGrammarTopics.length, 25);
-      expect(courseSlugs, containsAll(vocabGrammarTopics.keys));
-      expect(
-        vocabGrammarTopics.keys,
-        containsAll([
-          'plurales',
-          'adjectivos-possessive',
-          'possessives2',
-          'numeros',
-          'prepositiones',
-          'questiones',
-          'demonstrativos1',
-          'conjunctiones',
-          'presente1',
-          'verbos2',
-          'verbos3',
-          'verbos4',
-          'verbos5',
-          'verbos6',
-          'adverbios1',
-          'adverbios2',
-          'adverbios3',
-          'negativos',
-          'datas-tempore',
-        ]),
-      );
-      for (final topics in vocabGrammarTopics.values) {
-        for (final topic in topics) {
-          expect(topic.explanation!.split(' ').length, lessThanOrEqualTo(65));
-          expect(Uri.parse(topic.source!).host, 'www.interlingua.com');
-          expect(topic.sections, isNotEmpty);
-          expect(topic.examples.length, inInclusiveRange(2, 3));
-        }
+  test('all 33 vocabulary units have interactive grammar notes', () {
+    final courseSlugs = courseLevels
+        .expand((level) => level.sections)
+        .expand((section) => section.items)
+        .where((item) => item.kind == CourseItemKind.vocabulary)
+        .map((item) => item.slug)
+        .toSet();
+    expect(vocabGrammarTopics.length, 33);
+    expect(vocabGrammarTopics.keys.toSet(), equals(courseSlugs));
+    expect(
+      vocabGrammarTopics.keys,
+      containsAll([
+        'phrases-quotidian',
+        'alimentos',
+        'animales',
+        'vestimentos',
+        'familia',
+        'occupationes',
+        'prender-casa',
+        'technologia',
+        'plurales',
+        'adjectivos-possessive',
+        'possessives2',
+        'numeros',
+        'prepositiones',
+        'questiones',
+        'demonstrativos1',
+        'conjunctiones',
+        'presente1',
+        'verbos2',
+        'verbos3',
+        'verbos4',
+        'verbos5',
+        'verbos6',
+        'adverbios1',
+        'adverbios2',
+        'adverbios3',
+        'negativos',
+        'datas-tempore',
+      ]),
+    );
+    for (final topics in vocabGrammarTopics.values) {
+      expect(topics, hasLength(1));
+      for (final topic in topics) {
+        expect(topic.explanation!.split(' ').length, lessThanOrEqualTo(65));
+        expect(Uri.parse(topic.source!).host, 'www.interlingua.com');
+        expect(topic.sections, isNotEmpty);
+        expect(topic.examples.length, inInclusiveRange(2, 3));
       }
-    },
-  );
+    }
+  });
 
   testWidgets(
     'all vocabulary notes appear before practice and explore at 320px',
@@ -89,6 +95,14 @@ void main() {
         );
         final topic = entry.value.single;
         expect(find.text(topic.explanation!), findsOneWidget);
+        expect(find.text('UMI · ${topic.sections}'), findsOneWidget);
+        expect(
+          tester
+              .widget<Text>(find.byKey(const Key('lesson-grammar-result')))
+              .data,
+          topic.examples.first.after,
+          reason: 'Switching to ${entry.key} resets the previous example',
+        );
         for (var index = 0; index < topic.examples.length; index++) {
           final option = find.byKey(ValueKey('lesson-grammar-example-$index'));
           await tester.ensureVisible(option);
@@ -110,14 +124,14 @@ void main() {
         expect(find.byKey(const Key('grammar-progress')), findsNothing);
         expect(tester.takeException(), isNull, reason: entry.key);
       }
-      // A lexical topic should not retain the previous unit's grammar card.
+      // The extra dictionary entries are outside the course and have no note.
       await tester.pumpWidget(
         AppStateScope(
           controller: controller,
           child: const MaterialApp(
             home: Scaffold(
               body: SingleChildScrollView(
-                child: VocabLessonScreen(slug: 'animales'),
+                child: VocabLessonScreen(slug: 'extra'),
               ),
             ),
           ),

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../data/web_content_loader.dart';
 import '../models/web_content_models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/completion_panel.dart';
+import '../widgets/learning_practice_panel.dart';
 import '../widgets/meaning_rich_text.dart';
+import '../widgets/story_image.dart';
 
 class ReadingScreen extends StatefulWidget {
   const ReadingScreen({super.key, required this.slug});
@@ -63,7 +66,15 @@ class _ReadingScreenState extends State<ReadingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  const SizedBox(height: 4),
+                  if (GoRouter.maybeOf(context)?.canPop() == true)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        onPressed: () => context.pop(),
+                        label: const Text('Retornar'),
+                      ),
+                    ),
                   CompletionBanner(
                     itemKey: 'reading:$slug',
                     message: 'Le lectura es complete!',
@@ -83,13 +94,11 @@ class _ReadingScreenState extends State<ReadingScreen> {
                             ? Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
-                                  _ReadingBody(reading: reading),
                                   if (reading.imageAsset != null) ...<Widget>[
-                                    const SizedBox(height: 24),
-                                    _ReadingImage(
-                                      imageAsset: reading.imageAsset!,
-                                    ),
+                                    StoryImage(imageAsset: reading.imageAsset!),
+                                    const SizedBox(height: 16),
                                   ],
+                                  _ReadingBody(reading: reading),
                                 ],
                               )
                             : Row(
@@ -108,7 +117,7 @@ class _ReadingScreenState extends State<ReadingScreen> {
                                     const SizedBox(width: 32),
                                     Expanded(
                                       flex: 2,
-                                      child: _ReadingImage(
+                                      child: StoryImage(
                                         imageAsset: reading.imageAsset!,
                                       ),
                                     ),
@@ -118,6 +127,8 @@ class _ReadingScreenState extends State<ReadingScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 24),
+                  LearningPracticePanel(slug: slug),
                   const SizedBox(height: 24),
                   CompletionPanel(
                     itemKey: 'reading:$slug',
@@ -180,27 +191,6 @@ class _ReadingBody extends StatelessWidget {
             ),
           )
           .toList(),
-    );
-  }
-}
-
-class _ReadingImage extends StatelessWidget {
-  const _ReadingImage({required this.imageAsset});
-
-  final String imageAsset;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppTheme.borderColor(context)),
-        boxShadow: AppTheme.glassShadow(context),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: Image.asset(imageAsset, fit: BoxFit.cover),
-      ),
     );
   }
 }

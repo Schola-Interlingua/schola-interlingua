@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
 final class AppTheme {
-  static const Color primary = Color(0xFF0A2F57);
-  static const Color primaryLight = Color(0xFF1A5D96);
+  static const Color primary = Color(0xFF163966);
+  static const Color primaryLight = Color(0xFF1461B5);
   static const Color primaryDark = Color(0xFF061C33);
-  static const Color background = Color(0xFFF3F5F8);
-  static const Color backgroundSecondary = Color(0xFFF7F9FC);
-  static const Color text = Color(0xFF18314E);
+  static const Color background = Color(0xFFEEF3FA);
+  static const Color backgroundSecondary = Color(0xFFF6F9FE);
+  static const Color text = Color(0xFF142E50);
   static const Color textMuted = Color(0xFF52647A);
   static const Color card = Color(0xFFFFFFFF);
-  static const Color border = Color(0xFFDCE3ED);
+  static const Color border = Color(0xFFDDE6F2);
   static const Color darkBackground = Color(0xFF0C1420);
-  static const Color darkBackgroundSecondary = Color(0xFF182638);
-  static const Color darkCard = Color(0xFF121F30);
+  static const Color darkBackgroundSecondary = Color(0xFF152840);
+  static const Color darkCard = Color(0xFF142339);
   static const Color darkText = Color(0xFFEAF3FF);
   static const Color darkTextMuted = Color(0xFFABC0D8);
   static const Color darkBorder = Color(0xFF2A3B50);
@@ -30,6 +30,16 @@ final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.brightness == Brightness.dark
+            ? const Color(0xFF5FD9C1)
+            : const Color(0xFF008574),
+        linearTrackColor: scheme.brightness == Brightness.dark
+            ? darkBorder
+            : border,
+        linearMinHeight: 7,
+        borderRadius: BorderRadius.circular(12),
+      ),
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
       dividerColor: border,
@@ -97,19 +107,19 @@ final class AppTheme {
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontSize: 34,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: text,
           height: 1.2,
         ),
         headlineMedium: TextStyle(
           fontSize: 28,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: text,
           height: 1.25,
         ),
         titleLarge: TextStyle(
           fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: text,
         ),
         bodyLarge: TextStyle(fontSize: 16, color: text, height: 1.7),
@@ -130,6 +140,16 @@ final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.brightness == Brightness.dark
+            ? const Color(0xFF5FD9C1)
+            : const Color(0xFF008574),
+        linearTrackColor: scheme.brightness == Brightness.dark
+            ? darkBorder
+            : border,
+        linearMinHeight: 7,
+        borderRadius: BorderRadius.circular(12),
+      ),
       colorScheme: scheme,
       scaffoldBackgroundColor: darkBackground,
       canvasColor: darkBackground,
@@ -199,24 +219,24 @@ final class AppTheme {
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontSize: 34,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: darkText,
           height: 1.2,
         ),
         headlineMedium: TextStyle(
           fontSize: 28,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: darkText,
           height: 1.25,
         ),
         headlineSmall: TextStyle(
           fontSize: 24,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: darkText,
         ),
         titleLarge: TextStyle(
           fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: darkText,
         ),
         bodyLarge: TextStyle(fontSize: 16, color: darkText, height: 1.7),
@@ -268,7 +288,7 @@ final class AppTheme {
 
   static List<BoxShadow> glassShadow(BuildContext context) => <BoxShadow>[
     BoxShadow(
-      color: Colors.black.withValues(
+      color: primaryDark.withValues(
         alpha: Theme.of(context).brightness == Brightness.dark ? 0.12 : 0.035,
       ),
       blurRadius: 16,
@@ -296,7 +316,7 @@ class ScholaCard extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: Padding(
-          padding: padding ?? EdgeInsets.all(compact ? 20 : 28),
+          padding: padding ?? EdgeInsets.all(compact ? 17 : 24),
           child: child,
         ),
       ),

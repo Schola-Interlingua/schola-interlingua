@@ -1,11 +1,27 @@
-enum PracticeMode { cloze, dictation }
+enum PracticeMode {
+  cloze('Completar phrases'),
+  dictation('Dictato'),
+  dialogue('Dialogo'),
+  order('Ordinar parolas'),
+  rewrite('Reformular'),
+  reading('Comprension');
+
+  const PracticeMode(this.label);
+  final String label;
+
+  bool get isApplication =>
+      this == dialogue || this == order || this == rewrite;
+}
 
 enum PracticeEventKind { answer, hint, reveal, audio }
 
+final _answerPunctuation = RegExp(r'''[.,!?;:“”"…]''');
+final _answerSpaces = RegExp(r'\s+');
+
 String normalizePracticeAnswer(String input) => input
     .toLowerCase()
-    .replaceAll(RegExp(r'''[.,!?;:“”"…]'''), '')
-    .replaceAll(RegExp(r'\s+'), ' ')
+    .replaceAll(_answerPunctuation, '')
+    .replaceAll(_answerSpaces, ' ')
     .trim();
 
 class LearningActivity {
@@ -18,6 +34,10 @@ class LearningActivity {
     required this.explanation,
     this.audioAsset,
     this.sourceText,
+    this.context,
+    this.hint,
+    this.choices = const [],
+    this.tiles = const [],
   });
   final String id;
   final String sourceSlug;
@@ -27,10 +47,15 @@ class LearningActivity {
   final String explanation;
   final String? audioAsset;
   final String? sourceText;
-  bool accepts(String value) => answers.any(
-    (answer) =>
-        normalizePracticeAnswer(answer) == normalizePracticeAnswer(value),
-  );
+  final String? context;
+  final String? hint;
+  final List<String> choices;
+  final List<String> tiles;
+
+  bool accepts(String value) {
+    final input = normalizePracticeAnswer(value);
+    return answers.any((answer) => normalizePracticeAnswer(answer) == input);
+  }
 }
 
 /// New practice has its own local history; it does not advance vocabulary SRS.

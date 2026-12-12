@@ -10,12 +10,24 @@ class LessonPart {
     required this.index,
     required this.activities,
     required this.terms,
+    this.applications = const [],
     this.grammarIndex,
   });
   final String id;
   final int index;
   final List<LearningActivity> activities;
   final List<String> terms;
+  final List<LearningActivity> applications;
+
+  // Use an applied task before listening and, in the shortest topics, another
+  // halfway through. Saved sessions retain their original sequence of IDs.
+  Iterable<LearningActivity> get sequence sync* {
+    if (applications.isNotEmpty) yield applications.first;
+    yield* activities.take(2);
+    yield* applications.skip(1);
+    yield* activities.skip(2);
+  }
+
   final int? grammarIndex;
 }
 
@@ -71,12 +83,27 @@ List<LessonPart> _buildParts(LearningActivityCatalog catalog, String slug) {
     }
     wordGroups[smallest].add(term);
   }
+  // Keep existing part IDs, grammar, word groups and dictations intact.
+  final applications = List.generate(count, (_) => <LearningActivity>[]);
+  final dialogues = catalog.forSource(slug, PracticeMode.dialogue);
+  final orders = catalog.forSource(slug, PracticeMode.order);
+  final extras = [
+    ...dialogues.take(1),
+    ...orders.take(1),
+    ...catalog.forSource(slug, PracticeMode.rewrite),
+    ...orders.skip(1),
+    ...dialogues.skip(1),
+  ];
+  for (var i = 0; i < extras.length; i++) {
+    applications[i % count].add(extras[i]);
+  }
   return List.unmodifiable([
     for (var i = 0; i < count; i++)
       LessonPart(
         id: '$slug-part-${i + 1}',
         index: i,
         activities: List.unmodifiable(chunks[i]),
+        applications: List.unmodifiable(applications[i]),
         terms: List.unmodifiable(wordGroups[i]),
         grammarIndex: i < topics.length ? i : null,
       ),

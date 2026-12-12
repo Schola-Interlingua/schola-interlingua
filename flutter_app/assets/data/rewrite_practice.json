@@ -1,0 +1,520 @@
+[
+  {
+    "id": "lection1-rewrite-1",
+    "sourceSlug": "lection1",
+    "mode": "rewrite",
+    "context": "Io habita in Buenos Aires.",
+    "prompt": "Substitue «Io» per «Nos».",
+    "answers": [
+      "Nos habita in Buenos Aires."
+    ],
+    "hint": "Cambia solmente le persona qui parla.",
+    "explanation": "«Nos» include le parlator e al minus un altere persona. «Habita» ha le mesme forma con «io» e «nos»."
+  },
+  {
+    "id": "lection2-rewrite-1",
+    "sourceSlug": "lection2",
+    "mode": "rewrite",
+    "context": "Pedro se leva a septe horas.",
+    "prompt": "Raconta lo que Pedro face in le prime persona. Comencia con «Io».",
+    "answers": [
+      "Io me leva a septe horas."
+    ],
+    "hint": "Le pronomine ante «leva» debe corresponder a «io».",
+    "explanation": "Pedro se leva, ma io me leva. Le pronomine reflexive cambia con le subjecto."
+  },
+  {
+    "id": "lection3-rewrite-1",
+    "sourceSlug": "lection3",
+    "mode": "rewrite",
+    "context": "Le cossino es rubie.",
+    "prompt": "Pone le phrase in plural.",
+    "answers": [
+      "Le cossinos es rubie."
+    ],
+    "hint": "Solmente le nomine del objecto cambia.",
+    "explanation": "Le forma plural es «cossinos». Le articulo, le verbo e le color resta identic."
+  },
+  {
+    "id": "lection4-rewrite-1",
+    "sourceSlug": "lection4",
+    "mode": "rewrite",
+    "context": "Io vade al officio in autobus.",
+    "prompt": "Cambia le medio de transporto. Usa «a pede».",
+    "answers": [
+      "Io vade al officio a pede."
+    ],
+    "hint": "Substitue le duo ultime parolas.",
+    "explanation": "«In autobus» indica un vehiculo. «A pede» indica que tu cammina."
+  },
+  {
+    "id": "lection5-rewrite-1",
+    "sourceSlug": "lection5",
+    "mode": "rewrite",
+    "context": "Io prefere aqua frigide.",
+    "prompt": "Nega le phrase con «non».",
+    "answers": [
+      "Io non prefere aqua frigide."
+    ],
+    "hint": "Pone le negation ante le verbo.",
+    "explanation": "«Non» precede «prefere». Le negation se refere al preferentia."
+  },
+  {
+    "id": "lection6-rewrite-1",
+    "sourceSlug": "lection6",
+    "mode": "rewrite",
+    "context": "Le museo se trova ante le placia.",
+    "prompt": "Cambia le position. Usa «detra» in loco de «ante».",
+    "answers": [
+      "Le museo se trova detra le placia."
+    ],
+    "hint": "Mantene «se trova».",
+    "explanation": "«Ante» e «detra» indica positiones opposite in relation al placia."
+  },
+  {
+    "id": "lection7-rewrite-1",
+    "sourceSlug": "lection7",
+    "mode": "rewrite",
+    "context": "Il face calor in le estate.",
+    "prompt": "Parla del hiberno. Cambia «calor» in «frigido» e «estate» in «hiberno».",
+    "answers": [
+      "Il face frigido in le hiberno."
+    ],
+    "hint": "Comencia con «Il face».",
+    "explanation": "Le construction impersonal «il face» permitte describer le tempore sin nominar un agente."
+  },
+  {
+    "id": "lection8-rewrite-1",
+    "sourceSlug": "lection8",
+    "mode": "rewrite",
+    "context": "Io compra un camisa.",
+    "prompt": "Exprime un intention. Insere «vole» e adapta le verbo que seque.",
+    "answers": [
+      "Io vole comprar un camisa."
+    ],
+    "hint": "Post «vole», usa le infinitivo.",
+    "explanation": "«Vole» es in le presente. «Comprar» indica le action que io vole facer."
+  },
+  {
+    "id": "lection9-rewrite-1",
+    "sourceSlug": "lection9",
+    "mode": "rewrite",
+    "context": "Nos viagia in traino.",
+    "prompt": "Pone le verbo in le futuro simple.",
+    "answers": [
+      "Nos viagiara in traino."
+    ],
+    "hint": "Adde un vocal al fin del infinitivo «viagiar».",
+    "explanation": "Le futuro simple se forma con le infinitivo e le termination -a. Viagiar deveni viagiara."
+  },
+  {
+    "id": "lection10-rewrite-1",
+    "sourceSlug": "lection10",
+    "mode": "rewrite",
+    "context": "Io lege libros e io joca al football.",
+    "prompt": "Evita le repetition del subjecto. Comencia con «Io lege».",
+    "answers": [
+      "Io lege libros e joca al football."
+    ],
+    "hint": "Le mesme persona face le duo actiones.",
+    "explanation": "«E» liga duo actiones con un sol subjecto. Il non es necessari repeter «io»."
+  },
+  {
+    "id": "basico1-rewrite-1",
+    "sourceSlug": "basico1",
+    "mode": "rewrite",
+    "context": "Io vide un puera.",
+    "prompt": "Nos cognosce jam le puera. Usa le articulo definite.",
+    "answers": [
+      "Io vide le puera."
+    ],
+    "hint": "Cambia solmente «un».",
+    "explanation": "«Un puera» introduce un persona. «Le puera» indica que nos sape jam de qui on parla."
+  },
+  {
+    "id": "basico2-rewrite-1",
+    "sourceSlug": "basico2",
+    "mode": "rewrite",
+    "context": "Ana e Rosa lege.",
+    "prompt": "Substitue le duo nomines per un sol pronomine feminin plural.",
+    "answers": [
+      "Illas lege."
+    ],
+    "hint": "Le singular es «illa».",
+    "explanation": "«Illas» representa Ana e Rosa. Le forma «lege» non cambia."
+  },
+  {
+    "id": "phrases-quotidian-rewrite-1",
+    "sourceSlug": "phrases-quotidian",
+    "mode": "rewrite",
+    "context": "Como va tu?",
+    "prompt": "Saluta un gruppo. Substitue «tu» per le pronomine plural.",
+    "answers": [
+      "Como va vos?"
+    ],
+    "hint": "Usa le secunde persona plural.",
+    "explanation": "«Vos» permitte adressar se a plure personas. Le forma «va» resta le mesme."
+  },
+  {
+    "id": "alimentos-rewrite-1",
+    "sourceSlug": "alimentos",
+    "mode": "rewrite",
+    "context": "Io vole pan con caseo.",
+    "prompt": "Pede le pan sol. Usa le contrario de «con».",
+    "answers": [
+      "Io vole pan sin caseo."
+    ],
+    "hint": "Qual preposition indica absentia?",
+    "explanation": "«Sin» exclude un ingrediente. Le resto del demanda non cambia."
+  },
+  {
+    "id": "animales-rewrite-1",
+    "sourceSlug": "animales",
+    "mode": "rewrite",
+    "context": "Le catto dormi.",
+    "prompt": "Parla de duo cattos. Comencia con «Le duo».",
+    "answers": [
+      "Le duo cattos dormi."
+    ],
+    "hint": "Le nomine fini in vocal.",
+    "explanation": "Adde -s a «catto» pro formar le plural. Le verbo «dormi» resta invariabile."
+  },
+  {
+    "id": "adjectivos1-rewrite-1",
+    "sourceSlug": "adjectivos1",
+    "mode": "rewrite",
+    "context": "Le caffe es calide.",
+    "prompt": "Intensifica «calide» con «multo».",
+    "answers": [
+      "Le caffe es multo calide."
+    ],
+    "hint": "Pone le adverbio justo ante le adjectivo.",
+    "explanation": "«Multo» indica le grado de calor. «Multe» indicarea un quantitate, como in «multe tassas»."
+  },
+  {
+    "id": "plurales-rewrite-1",
+    "sourceSlug": "plurales",
+    "mode": "rewrite",
+    "context": "Le flor es blanc.",
+    "prompt": "Pone le phrase in plural.",
+    "answers": [
+      "Le flores es blanc."
+    ],
+    "hint": "Observa le ultime littera de «flor».",
+    "explanation": "Post un consonante on adde -es. «Flor» deveni «flores» e «blanc» resta invariabile."
+  },
+  {
+    "id": "esser-haber-rewrite-1",
+    "sourceSlug": "esser-haber",
+    "mode": "rewrite",
+    "context": "Io ha un libro.",
+    "prompt": "Exprime le existentia del libro sin indicar le possessor. Comencia con «Il».",
+    "answers": [
+      "Il ha un libro."
+    ],
+    "hint": "Le verbo resta «ha».",
+    "explanation": "«Io ha» indica possession. «Il ha» indica que un cosa existe."
+  },
+  {
+    "id": "vestimentos-rewrite-1",
+    "sourceSlug": "vestimentos",
+    "mode": "rewrite",
+    "context": "Le jaco es grande.",
+    "prompt": "Compara le jaco con le camisa. Usa «plus … que».",
+    "answers": [
+      "Le jaco es plus grande que le camisa."
+    ],
+    "hint": "Pone «plus» ante le adjectivo.",
+    "explanation": "«Plus grande» indica le differentia de dimension. «Que» introduce le secunde objecto."
+  },
+  {
+    "id": "adjectivos-possessive-rewrite-1",
+    "sourceSlug": "adjectivos-possessive",
+    "mode": "rewrite",
+    "context": "Le libro de Maria es hic.",
+    "prompt": "Usa le possessivo ante «libro».",
+    "answers": [
+      "Su libro es hic."
+    ],
+    "hint": "Substitue «Le libro de Maria» per duo parolas.",
+    "explanation": "«Su» ante le nomine indica le possessor. Le contexto nos dice que le libro es de Maria."
+  },
+  {
+    "id": "colores-rewrite-1",
+    "sourceSlug": "colores",
+    "mode": "rewrite",
+    "context": "Le camisa es blau.",
+    "prompt": "Pone solmente «camisa» in plural. Conserva le articulo.",
+    "answers": [
+      "Le camisas es blau."
+    ],
+    "hint": "Pone le substantivo in plural.",
+    "explanation": "Le substantivo deveni «camisas». Le adjectivo de color non prende le marca del plural."
+  },
+  {
+    "id": "presente1-rewrite-1",
+    "sourceSlug": "presente1",
+    "mode": "rewrite",
+    "context": "Nos vole apprender interlingua.",
+    "prompt": "Describe le action in curso. Elimina «vole» e usa le presente simple.",
+    "answers": [
+      "Nos apprende interlingua."
+    ],
+    "hint": "Elimina le -r final del infinitivo.",
+    "explanation": "«Apprender» deveni «apprende». Le presente es identic pro tote le personas."
+  },
+  {
+    "id": "demonstrativos1-rewrite-1",
+    "sourceSlug": "demonstrativos1",
+    "mode": "rewrite",
+    "context": "Iste libros es nove.",
+    "prompt": "Indica libros distante. Usa le demonstrativo de distantia ante le nomine.",
+    "answers": [
+      "Ille libros es nove."
+    ],
+    "hint": "Le demonstrativo es hic un adjectivo.",
+    "explanation": "Ante «libros», le adjectivo «ille» resta invariabile. Le pronomine independente pote prender un -s."
+  },
+  {
+    "id": "conjunctiones-rewrite-1",
+    "sourceSlug": "conjunctiones",
+    "mode": "rewrite",
+    "context": "Il pluve. Nos exi.",
+    "prompt": "Uni le duo phrases con «ma» in le mesme ordine.",
+    "answers": [
+      "Il pluve, ma nos exi."
+    ],
+    "hint": "Le secunde idea contrasta con le prime.",
+    "explanation": "«Ma» marca un contrasto. On poterea expectar que le pluvia nos impedirea de exir."
+  },
+  {
+    "id": "questiones-rewrite-1",
+    "sourceSlug": "questiones",
+    "mode": "rewrite",
+    "context": "Le traino parti a octo horas.",
+    "prompt": "Demanda le hora con «Quando». Pone le verbo ante le subjecto.",
+    "answers": [
+      "Quando parti le traino?"
+    ],
+    "hint": "Substitue «a octo horas» per un parola interrogative al initio.",
+    "explanation": "«Quando» demanda un momento. «Parti» precede «le traino» in iste question."
+  },
+  {
+    "id": "verbos2-rewrite-1",
+    "sourceSlug": "verbos2",
+    "mode": "rewrite",
+    "context": "Le infante vole dormir.",
+    "prompt": "Elimina «vole» e pone «dormir» in le presente.",
+    "answers": [
+      "Le infante dormi."
+    ],
+    "hint": "Le infinitivo fini in -ir.",
+    "explanation": "Le presente de «dormir» es «dormi». Solmente le -r final dispare."
+  },
+  {
+    "id": "adjectivos2-rewrite-1",
+    "sourceSlug": "adjectivos2",
+    "mode": "rewrite",
+    "context": "Le ponte es plus large que le strata.",
+    "prompt": "Exprime equalitate con «tanto … como».",
+    "answers": [
+      "Le ponte es tanto large como le strata."
+    ],
+    "hint": "Pone «tanto» ante «large».",
+    "explanation": "«Tanto large como» attribue le mesme largor al ponte e al strata."
+  },
+  {
+    "id": "prepositiones-rewrite-1",
+    "sourceSlug": "prepositiones",
+    "mode": "rewrite",
+    "context": "Le farmacia es vicino al banca.",
+    "prompt": "Situa le farmacia inter duo edificios. Usa «inter le banca e le schola».",
+    "answers": [
+      "Le farmacia es inter le banca e le schola."
+    ],
+    "hint": "Substitue tote le expression que comencia con «vicino».",
+    "explanation": "«Inter» introduce le duo punctos de referentia e «e» los uni."
+  },
+  {
+    "id": "numeros-rewrite-1",
+    "sourceSlug": "numeros",
+    "mode": "rewrite",
+    "context": "Nos compra 23 billetes.",
+    "prompt": "Scribe le numero in litteras.",
+    "answers": [
+      "Nos compra vinti-tres billetes.",
+      "Nos compra vinti tres billetes.",
+      "Nos compra vinti e tres billetes."
+    ],
+    "hint": "Comencia con le nomine del decena.",
+    "explanation": "On pote scriber «vinti-tres» o «vinti e tres». «Billetes» resta in plural."
+  },
+  {
+    "id": "familia-rewrite-1",
+    "sourceSlug": "familia",
+    "mode": "rewrite",
+    "context": "Mi soror labora hic.",
+    "prompt": "Parla in nomine de tu fratres e de te. Usa le possessivo de «nos».",
+    "answers": [
+      "Nostre soror labora hic."
+    ],
+    "hint": "Le possessor es un gruppo que include te.",
+    "explanation": "«Nostre» precede «soror». Il ha plure possessores, ma un sol soror."
+  },
+  {
+    "id": "possessives2-rewrite-1",
+    "sourceSlug": "possessives2",
+    "mode": "rewrite",
+    "context": "Tu libro es verde. Mi libro es rubie.",
+    "prompt": "Rescribe solmente le secunde phrase sin repeter «libro». Usa le articulo definite.",
+    "answers": [
+      "Le mie es rubie."
+    ],
+    "hint": "Usa le forma independente de «mi».",
+    "explanation": "«Le mie» reprende «mi libro». Le forma breve «mi» ha besonio de un nomine."
+  },
+  {
+    "id": "verbos3-rewrite-1",
+    "sourceSlug": "verbos3",
+    "mode": "rewrite",
+    "context": "Nos studia. Nos vole viver in Italia.",
+    "prompt": "Exprime le scopo del studio. Comencia con «Nos studia pro» e substitue «Nos vole viver» per le infinitivo correspondente.",
+    "answers": [
+      "Nos studia pro viver in Italia."
+    ],
+    "hint": "Le secunde action indica le objectivo del studio.",
+    "explanation": "«Pro viver» exprime le fin del action. Le verbo post «pro» es in le infinitivo."
+  },
+  {
+    "id": "datas-tempore-rewrite-1",
+    "sourceSlug": "datas-tempore",
+    "mode": "rewrite",
+    "context": "Le curso comencia a tres horas.",
+    "prompt": "Situa le evento in le passato simple. Comencia con «Heri» e conserva le hora al fin.",
+    "answers": [
+      "Heri le curso comenciava a tres horas."
+    ],
+    "hint": "Sustitue -r in «comenciar» per -va.",
+    "explanation": "«Heri» situa le evento in le passato. «Comenciava» exprime le tempore del action."
+  },
+  {
+    "id": "verbos4-rewrite-1",
+    "sourceSlug": "verbos4",
+    "mode": "rewrite",
+    "context": "Nos nos leva a sex horas.",
+    "prompt": "Reconta le mesme rutina con «Illa».",
+    "answers": [
+      "Illa se leva a sex horas."
+    ],
+    "hint": "Le prime «nos» es le subjecto. Le secunde es reflexive.",
+    "explanation": "«Illa» es le subjecto e «se» indica que illa face le action super se mesme."
+  },
+  {
+    "id": "adverbios1-rewrite-1",
+    "sourceSlug": "adverbios1",
+    "mode": "rewrite",
+    "context": "Ana canta ben.",
+    "prompt": "Exprime superioritate in relation a me. Usa «melio» e termina con «que io».",
+    "answers": [
+      "Ana canta melio que io."
+    ],
+    "hint": "Substitue «ben» per su comparativo.",
+    "explanation": "«Melio» compara le maniera de cantar. «Que io» introduce le altere persona."
+  },
+  {
+    "id": "verbos5-rewrite-1",
+    "sourceSlug": "verbos5",
+    "mode": "rewrite",
+    "context": "Io vole usar le machina.",
+    "prompt": "Substitue «le machina» per «lo». Pone le pronomine post le infinitivo.",
+    "answers": [
+      "Io vole usar lo."
+    ],
+    "hint": "Le pronomine debe sequer «usar».",
+    "explanation": "«Lo» representa le machina. In iste construction le objecto pronominal pote sequer le infinitivo."
+  },
+  {
+    "id": "adverbios2-rewrite-1",
+    "sourceSlug": "adverbios2",
+    "mode": "rewrite",
+    "context": "Le traino es rapide.",
+    "prompt": "Describe le movimento. Comencia con «Le traino passa» e forma un adverbio in -mente.",
+    "answers": [
+      "Le traino passa rapidemente."
+    ],
+    "hint": "Conserva le -e de «rapide».",
+    "explanation": "«Rapide» describe le traino. «Rapidemente» describe como illo passa."
+  },
+  {
+    "id": "occupationes-rewrite-1",
+    "sourceSlug": "occupationes",
+    "mode": "rewrite",
+    "context": "Le jornalista prepara le articulo.",
+    "prompt": "Usa le passivo in le presente. Comencia con «Le articulo» e indica le agente con «per».",
+    "answers": [
+      "Le articulo es preparate per le jornalista."
+    ],
+    "hint": "Usa «esser» e le participio passate de «preparar».",
+    "explanation": "Le articulo deveni le subjecto. «Es preparate» indica le action e «per le jornalista» identifica le agente."
+  },
+  {
+    "id": "verbos6-rewrite-1",
+    "sourceSlug": "verbos6",
+    "mode": "rewrite",
+    "context": "Io scribe le message.",
+    "prompt": "Usa le perfecto con «ha» e le participio regular de «scriber».",
+    "answers": [
+      "Io ha scribite le message."
+    ],
+    "hint": "Le infinitivo in -er forma hic un participio in -ite.",
+    "explanation": "In «ha scribite», «ha» es le auxiliar e «scribite» es le participio passate."
+  },
+  {
+    "id": "negativos-rewrite-1",
+    "sourceSlug": "negativos",
+    "mode": "rewrite",
+    "context": "Alcuno aperi le porta.",
+    "prompt": "Nega le existentia de un agente. Comencia con «Nemo».",
+    "answers": [
+      "Nemo aperi le porta."
+    ],
+    "hint": "Le subjecto contine jam le negation.",
+    "explanation": "«Nemo» significa que nulle persona aperi le porta. Un altere negation non es necessari."
+  },
+  {
+    "id": "adverbios3-rewrite-1",
+    "sourceSlug": "adverbios3",
+    "mode": "rewrite",
+    "context": "Le responsa es perfecte.",
+    "prompt": "Describe como illa responde. Comencia con «Illa responde» e usa un adverbio in -mente.",
+    "answers": [
+      "Illa responde perfectemente."
+    ],
+    "hint": "Parti del adjectivo «perfecte».",
+    "explanation": "Le suffixo -mente transforma «perfecte» in «perfectemente», que modifica «responde»."
+  },
+  {
+    "id": "prender-casa-rewrite-1",
+    "sourceSlug": "prender-casa",
+    "mode": "rewrite",
+    "context": "Io compra un sedia. Le sedia es de ligno.",
+    "prompt": "Uni le duo phrases sin repeter «sedia». Usa «que» e conserva le ordine.",
+    "answers": [
+      "Io compra un sedia que es de ligno."
+    ],
+    "hint": "Le secunde phrase describe le objecto del prime.",
+    "explanation": "Le pronomine relative «que» reprende «un sedia» e introduce un description."
+  },
+  {
+    "id": "technologia-rewrite-1",
+    "sourceSlug": "technologia",
+    "mode": "rewrite",
+    "context": "Le technico reparava le machina.",
+    "prompt": "Usa le passivo in le passato. Comencia con «Le machina» e indica le agente con «per».",
+    "answers": [
+      "Le machina esseva reparate per le technico."
+    ],
+    "hint": "Pone «esser» in le passato simple.",
+    "explanation": "«Esseva» situa le action in le passato. «Reparate» es le participio de «reparar»."
+  }
+]

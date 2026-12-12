@@ -24,7 +24,7 @@ class ContentPlaceholderScreen extends StatelessWidget {
       title: 'Lectura',
       slug: slug,
       summary:
-          'Aqui venira le renderer de textos in Interlingua con consultation de significato per parola e accesso contextual a Chatina.',
+          'Aqui venira le renderer de textos in Interlingua con consultation de significato per parola.',
     );
   }
 
@@ -55,19 +55,9 @@ class ContentPlaceholderScreen extends StatelessWidget {
               const SizedBox(height: 12),
               Text(summary),
               const SizedBox(height: 20),
-              Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: <Widget>[
-                  TextButton(
-                    onPressed: () => context.go('/chat'),
-                    child: const Text('Aperi Chatina'),
-                  ),
-                  TextButton(
-                    onPressed: () => context.go('/course'),
-                    child: const Text('Retornar al curso'),
-                  ),
-                ],
+              TextButton(
+                onPressed: () => context.go('/course'),
+                child: const Text('Retornar al curso'),
               ),
             ],
           ),

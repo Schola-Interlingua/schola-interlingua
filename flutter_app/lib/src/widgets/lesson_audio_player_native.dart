@@ -1,10 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../theme/app_theme.dart';
 
 class LessonAudioPlayer extends StatefulWidget {
-  const LessonAudioPlayer({super.key, required this.assetPath});
+  const LessonAudioPlayer({
+    super.key,
+    required this.assetPath,
+    this.createPlayer,
+  });
+
+  @visibleForTesting
+  final AudioPlayer Function()? createPlayer;
 
   final String assetPath;
 
@@ -14,27 +23,72 @@ class LessonAudioPlayer extends StatefulWidget {
 
 class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
   late final AudioPlayer _player;
+  late final Stream<Duration> _positions;
+  late final StreamSubscription<ProcessingState> _playback;
+  Duration? _preview;
+  int _generation = 0;
   bool _ready = false;
+  bool _failed = false;
 
   @override
   void initState() {
     super.initState();
-    _player = AudioPlayer();
+    _player = widget.createPlayer?.call() ?? AudioPlayer();
+    // One stable subscription for the lifetime of the control. The short
+    // recordings otherwise produce about 800 slider rebuilds each.
+    _positions = _player.createPositionStream(
+      minPeriod: const Duration(milliseconds: 100),
+    );
+    _playback = _player.processingStateStream.listen((state) {
+      // just_audio leaves playing true after completion, including its timer.
+      if (state == ProcessingState.completed && _player.playing) {
+        unawaited(_player.pause());
+      }
+    });
     _load();
   }
 
+  @override
+  void didUpdateWidget(covariant LessonAudioPlayer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.assetPath != widget.assetPath) _load();
+  }
+
   Future<void> _load() async {
-    await _player.setAsset(widget.assetPath);
-    if (mounted) {
-      setState(() {
-        _ready = true;
-      });
+    final generation = ++_generation;
+    _ready = false;
+    _failed = false;
+    _preview = null;
+    try {
+      if (_player.playing) await _player.pause();
+      if (!mounted || generation != _generation) return;
+      await _player.setAsset(widget.assetPath);
+      if (mounted && generation == _generation) setState(() => _ready = true);
+    } catch (_) {
+      if (mounted && generation == _generation) setState(() => _failed = true);
+    }
+  }
+
+  Future<void> _toggle() async {
+    if (_failed) {
+      final loading = _load();
+      setState(() {});
+      await loading;
+    } else if (_player.playing) {
+      await _player.pause();
+    } else {
+      final generation = _generation;
+      if (_player.processingState == ProcessingState.completed) {
+        await _player.seek(Duration.zero);
+      }
+      if (mounted && generation == _generation) await _player.play();
     }
   }
 
   @override
   void dispose() {
-    _player.dispose();
+    unawaited(_playback.cancel());
+    unawaited(_player.dispose());
     super.dispose();
   }
 
@@ -58,17 +112,18 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
             builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
               final bool playing = snapshot.data ?? false;
               return IconButton(
-                onPressed: !_ready
-                    ? null
-                    : () async {
-                        if (playing) {
-                          await _player.pause();
-                        } else {
-                          await _player.play();
-                        }
-                      },
+                onPressed: _ready || _failed ? _toggle : null,
+                tooltip: _failed
+                    ? 'Reprobar'
+                    : playing
+                    ? 'Pausa'
+                    : 'Ascoltar',
                 icon: Icon(
-                  playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  _failed
+                      ? Icons.refresh_rounded
+                      : playing
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
                 ),
               );
             },
@@ -84,7 +139,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                     final Duration total =
                         durationSnapshot.data ?? Duration.zero;
                     return StreamBuilder<Duration>(
-                      stream: _player.positionStream,
+                      stream: _positions,
                       initialData: Duration.zero,
                       builder:
                           (
@@ -92,7 +147,9 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                             AsyncSnapshot<Duration> positionSnapshot,
                           ) {
                             final Duration position =
-                                positionSnapshot.data ?? Duration.zero;
+                                _preview ??
+                                positionSnapshot.data ??
+                                Duration.zero;
                             final double max = total.inMilliseconds > 0
                                 ? total.inMilliseconds.toDouble()
                                 : 1;
@@ -133,15 +190,23 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                                   child: Slider(
                                     value: value,
                                     max: max,
-                                    onChanged: !_ready
+                                    onChanged: !_ready || total == Duration.zero
                                         ? null
-                                        : (double newValue) async {
-                                            await _player.seek(
-                                              Duration(
-                                                milliseconds: newValue.round(),
-                                              ),
+                                        : (value) => setState(() {
+                                            _preview = Duration(
+                                              milliseconds: value.round(),
                                             );
-                                          },
+                                          }),
+                                    // Preview the thumb locally; seek once on release.
+                                    onChangeEnd: (value) {
+                                      if (!_ready) return;
+                                      setState(() => _preview = null);
+                                      unawaited(
+                                        _player.seek(
+                                          Duration(milliseconds: value.round()),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
                                 Padding(

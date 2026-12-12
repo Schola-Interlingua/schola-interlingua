@@ -77,26 +77,24 @@ class WebContentLoader {
   }
 
   static Future<Map<String, dynamic>> _loadContent() async {
+    // Share only in-flight work. A subsequent route can use the parsed data
+    // directly, without depending on the original caller's async context.
+    final cached = _content;
+    if (cached != null) return cached;
+    final loading = _contentFuture ??= _loadContentInternal();
     try {
-      if (_content != null) return _content!;
-      final Future<Map<String, dynamic>> inFlight = _contentFuture ??=
-          _loadContentInternal();
-      try {
-        return await inFlight;
-      } finally {
-        if (identical(_contentFuture, inFlight) && _content == null) {
-          _contentFuture = null;
-        }
-      }
-    } catch (error, stackTrace) {
-      throw StateError('loadContent: $error\n$stackTrace');
+      return _content = await loading;
+    } finally {
+      if (identical(loading, _contentFuture)) _contentFuture = null;
     }
   }
 
   static Future<Map<String, dynamic>> _loadContentInternal() async {
-    final String raw = await rootBundle.loadString('assets/data/content.json');
-    _content = jsonDecode(raw) as Map<String, dynamic>;
-    return _content!;
+    final raw = await rootBundle.loadString(
+      'assets/data/content.json',
+      cache: false,
+    );
+    return jsonDecode(raw) as Map<String, dynamic>;
   }
 
   static List<String> _stringList(dynamic value) {

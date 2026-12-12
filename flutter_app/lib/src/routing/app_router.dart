@@ -3,14 +3,14 @@ import 'package:go_router/go_router.dart';
 
 import '../data/course_seed.dart';
 import '../screens/appendix_screen.dart';
-import '../screens/chatina_screen.dart';
 import '../screens/course_screen.dart';
+import '../screens/conversations_screen.dart';
 import '../screens/decks_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/guided_session_screen.dart';
-import '../screens/level_screen.dart';
 import '../screens/lesson_screen.dart';
 import '../screens/login_screen.dart';
+import '../screens/practice_screen.dart';
 import '../screens/reading_screen.dart';
 import '../screens/scaffold/app_shell.dart';
 import '../screens/settings_screen.dart';
@@ -98,6 +98,25 @@ final class AppRouter {
         },
       ),
       GoRoute(
+        path: '/practica',
+        builder: (context, state) => _withShell(const PracticeScreen()),
+      ),
+      GoRoute(
+        path: '/dialogos',
+        builder: (context, state) => _withShell(
+          ConversationsScreen(
+            level:
+                int.tryParse(state.uri.queryParameters['nivello'] ?? '') ?? 1,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/dialogos/:id',
+        builder: (context, state) => _withShell(
+          ConversationsScreen(sceneId: state.pathParameters['id']),
+        ),
+      ),
+      GoRoute(
         path: '/review',
         builder: (BuildContext context, GoRouterState state) {
           return _withShell(const SrsReviewScreen());
@@ -108,7 +127,7 @@ final class AppRouter {
         builder: (BuildContext context, GoRouterState state) {
           final String slug = state.pathParameters['slug']!;
           final level = courseLevels.firstWhere((level) => level.slug == slug);
-          return _withShell(LevelScreen(level: level));
+          return _withShell(CourseScreen(level: level));
         },
       ),
       GoRoute(
@@ -138,12 +157,8 @@ final class AppRouter {
           return _withShell(AppendixScreen(slug: slug));
         },
       ),
-      GoRoute(
-        path: '/chat',
-        builder: (BuildContext context, GoRouterState state) {
-          return _withShell(const ChatinaScreen());
-        },
-      ),
+      // Keep old bookmarks usable after retiring the assistant.
+      GoRoute(path: '/chat', redirect: (_, _) => '/'),
       GoRoute(
         path: '/jocos/wordsearch',
         builder: (BuildContext context, GoRouterState state) {

@@ -1,3 +1,4 @@
+import '../widgets/story_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../app_state.dart';
@@ -76,12 +77,14 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
 
   Future<void> load() async {
     final slug = widget.slug;
-    await Future.wait([store.load(), history.load()]);
-    final loadedCatalog =
-        await (widget.activityCatalog ?? LearningActivityCatalog.load());
-    final loadedContent = slug.startsWith('lection')
-        ? await WebContentLoader.loadLection(slug)
-        : null;
+    final (_, _, loadedCatalog, loadedContent) = await (
+      store.load(),
+      history.load(),
+      widget.activityCatalog ?? LearningActivityCatalog.load(),
+      slug.startsWith('lection')
+          ? WebContentLoader.loadLection(slug)
+          : Future<ParsedLectionContent?>.value(),
+    ).wait;
     if (!mounted || slug != widget.slug) return;
     catalog = loadedCatalog;
     content = loadedContent;
@@ -119,7 +122,7 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
     if (!mounted || slug != widget.slug) return;
     final controller = AppStateScope.of(context);
     controller.registerVocabularySeen(slug);
-    if (parts.every((part) => store.completedParts(slug).contains(part.id)) &&
+    if (store.nextPartIndex(slug, parts.length) == parts.length &&
         !controller.isCompleted('lesson:$slug')) {
       controller.markCompleted('lesson:$slug');
     }
@@ -158,7 +161,7 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
       steps: [
         'intro',
         if (part.grammarIndex != null) 'grammar',
-        ...part.activities.map((a) => a.id),
+        ...part.sequence.map((a) => a.id),
         if (prior != null) prior.id,
         'finish',
       ],
@@ -194,9 +197,7 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
         }
       });
       if (next.steps[next.index] == 'finish' &&
-          parts.every(
-            (part) => store.completedParts(widget.slug).contains(part.id),
-          ) &&
+          store.nextPartIndex(widget.slug, parts.length) == parts.length &&
           !AppStateScope.of(context).isCompleted('lesson:${widget.slug}')) {
         AppStateScope.of(context).markCompleted('lesson:${widget.slug}');
       }
@@ -359,11 +360,12 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
     final words = <String>{
       if (session!.partId != null) ...parts[session!.partIndex].terms,
     };
+    final applications = <String>{};
     for (final id in session!.steps) {
       final activity = catalog.activityById(id);
-      if (activity != null &&
-          activity.sourceSlug == widget.slug &&
-          activity.mode == PracticeMode.dictation) {
+      if (activity == null || activity.sourceSlug != widget.slug) continue;
+      if (activity.mode.isApplication) applications.add(activity.mode.label);
+      if (activity.mode == PracticeMode.dictation) {
         words.add(activity.answers.first);
       }
     }
@@ -376,6 +378,24 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
             firstContext ? 'Ascolta e lege' : 'Explora le parolas',
             style: Theme.of(context).textTheme.titleLarge,
           ),
+          if (applications.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              applications.join(' · '),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: AppTheme.interactiveTextColor(context),
+              ),
+            ),
+          ],
+          if (firstContext && content?.imageAsset != null) ...[
+            const SizedBox(height: 16),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: StoryImage(imageAsset: content!.imageAsset!),
+              ),
+            ),
+          ],
           if (firstContext && content?.audioAsset != null) ...[
             const SizedBox(height: 16),
             LessonAudioPlayer(
@@ -453,6 +473,7 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
                   [
                     if (part.grammarIndex != null)
                       topics[part.grammarIndex!].title,
+                    for (final a in part.applications) a.mode.label,
                     ...part.terms.take(3),
                   ].join(' · '),
                 ),

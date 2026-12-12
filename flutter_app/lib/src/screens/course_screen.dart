@@ -15,7 +15,8 @@ import '../theme/app_theme.dart';
 import '../widgets/completion_panel.dart';
 
 class CourseScreen extends StatefulWidget {
-  const CourseScreen({super.key});
+  const CourseScreen({super.key, this.level});
+  final CourseLevel? level;
 
   @override
   State<CourseScreen> createState() => _CourseScreenState();
@@ -23,8 +24,11 @@ class CourseScreen extends StatefulWidget {
 
 class _CourseScreenState extends State<CourseScreen> {
   Future<LearningActivityCatalog> load() async {
-    await GuidedSessionStore.instance.load();
-    return LearningActivityCatalog.load();
+    final (_, catalog) = await (
+      GuidedSessionStore.instance.load(),
+      LearningActivityCatalog.load(),
+    ).wait;
+    return catalog;
   }
 
   late Future<LearningActivityCatalog> loading = load();
@@ -49,19 +53,45 @@ class _CourseScreenState extends State<CourseScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const CompletionBanner(
-                itemKey: 'course:main',
-                message: 'Le curso es complete!',
-              ),
-              const ContinueLearning(),
+              if (widget.level == null) ...[
+                const CompletionBanner(
+                  itemKey: 'course:main',
+                  message: 'Le curso es complete!',
+                ),
+                const ContinueLearning(),
+                Row(
+                  children: [
+                    const Expanded(child: _DecksEntry()),
+                    const SizedBox(width: 8),
+                    PopupMenuButton<CourseLevel>(
+                      tooltip: 'Ir a un nivello',
+                      icon: const Icon(Icons.format_list_numbered_rounded),
+                      onSelected: (level) =>
+                          context.push('/level/${level.slug}'),
+                      itemBuilder: (_) => [
+                        for (final level in courseLevels)
+                          PopupMenuItem(value: level, child: Text(level.title)),
+                      ],
+                    ),
+                  ],
+                ),
+              ] else
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => context.go('/course'),
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    label: const Text('Retornar al curso'),
+                  ),
+                ),
               if (failed)
                 TextButton(
                   onPressed: () => setState(() => loading = load()),
                   child: const Text('Recargar le partes'),
                 ),
-              const _DecksEntry(),
               const SizedBox(height: 18),
-              for (final level in courseLevels)
+              for (final level
+                  in widget.level == null ? courseLevels : [widget.level!])
                 _LevelPath(level: level, catalog: catalog),
               const SizedBox(height: 12),
             ],
@@ -104,6 +134,9 @@ class _LevelPath extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = AppStateScope.of(context);
     final items = level.sections.expand((section) => section.items).toList();
+    final done = items
+        .where((i) => controller.isCompleted(_completionKey(i)))
+        .length;
     final nextIndex = items.indexWhere(
       (item) => !controller.isCompleted(_completionKey(item)),
     );
@@ -126,34 +159,79 @@ class _LevelPath extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
               child: Container(
                 key: ValueKey('course-level-${level.slug}'),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 16,
-                ),
+
                 decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(
+                      'assets/images/course/cover-${switch (level.slug) {
+                        'nivel-1' => 'lection1',
+                        'nivel-2' => 'lection6',
+                        'nivel-3' => 'lection9',
+                        'nivel-4' => 'lectura-le-casa-de-libros',
+                        'nivel-5' => 'lectura-le-inventores',
+                        _ => 'lectura-un-futuro-interlingual',
+                      }}.webp',
+                    ),
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, -.3),
+                  ),
                   color: AppTheme.primary,
                   borderRadius: BorderRadius.circular(18),
                   boxShadow: const [
                     BoxShadow(color: Color(0xFF12385B), offset: Offset(0, 4)),
                   ],
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        level.title,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    gradient: const LinearGradient(
+                      colors: [
+                        Color(0xF5092850),
+                        Color(0xA0092850),
+                        Color(0x33092850),
+                      ],
+                      stops: [0, .44, 1],
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              level.title,
+                              style: Theme.of(context).textTheme.titleLarge
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '$done / ${items.length}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                    const Icon(
-                      Icons.menu_book_rounded,
-                      color: Colors.white70,
-                      size: 24,
-                    ),
-                  ],
+                      const CircleAvatar(
+                        backgroundColor: Color(0xDB102C50),
+                        child: Icon(
+                          Icons.menu_book_rounded,
+                          color: Colors.white,
+                          size: 21,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -279,14 +357,16 @@ class _TopicNode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final fill = completed
         ? const Color(0xFF23794F)
         : next
-        ? const Color(0xFF327BB7)
-        : dark
-        ? const Color(0xFF234B70)
-        : const Color(0xFF2C6292);
+        ? const Color(0xFF1263C4)
+        : switch (item.kind) {
+            CourseItemKind.lesson => const Color(0xFF245DB0),
+            CourseItemKind.vocabulary => const Color(0xFF7153AC),
+            CourseItemKind.reading => const Color(0xFF087975),
+            CourseItemKind.appendix => const Color(0xFF38567D),
+          };
     return Semantics(
       key: ValueKey('course-node-${item.kind.name}-${item.slug}'),
       button: true,

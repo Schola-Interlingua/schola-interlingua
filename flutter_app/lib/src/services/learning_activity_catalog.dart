@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
+import '../data/vocabulary_data.dart';
 import '../models/learning_practice.dart';
 import 'option_audio_service.dart';
 
@@ -16,13 +17,15 @@ class LearningActivityCatalog {
   final List<LearningActivity> activities;
   late final Map<String, LearningActivity> _byId = _indexIds();
   late final Map<String, List<LearningActivity>> _bySource = _indexSources();
-  late final Map<(String, PracticeMode), List<LearningActivity>> _byMode = {
-    for (final entry in _bySource.entries)
-      for (final mode in PracticeMode.values)
-        (entry.key, mode): List.unmodifiable(
-          entry.value.where((activity) => activity.mode == mode),
-        ),
-  };
+  late final _byMode = _indexModes();
+
+  Map<(String, PracticeMode), List<LearningActivity>> _indexModes() {
+    final grouped = <(String, PracticeMode), List<LearningActivity>>{};
+    for (final activity in activities) {
+      (grouped[(activity.sourceSlug, activity.mode)] ??= []).add(activity);
+    }
+    return grouped;
+  }
 
   Map<String, LearningActivity> _indexIds() {
     final result = <String, LearningActivity>{};
@@ -54,14 +57,27 @@ class LearningActivityCatalog {
         throw error;
       });
   static Future<LearningActivityCatalog> _load() async {
-    final files = await Future.wait([
-      rootBundle.loadString('assets/data/learning_activities.json'),
-      rootBundle.loadString('assets/data/vocab.json'),
-      rootBundle.loadString('assets/audios/interlingua/manifest.json'),
-    ]);
+    final (dictionary, files) = await (
+      VocabularyData.load(),
+      Future.wait([
+        rootBundle.loadString(
+          'assets/data/learning_activities.json',
+          cache: false,
+        ),
+        rootBundle.loadString(
+          'assets/audios/interlingua/manifest.json',
+          cache: false,
+        ),
+        for (final name in ['dialogue', 'construction', 'rewrite', 'reading'])
+          rootBundle.loadString(
+            'assets/data/${name}_practice.json',
+            cache: false,
+          ),
+      ]),
+    ).wait;
     final data = jsonDecode(files[0]) as Map<String, dynamic>;
-    final vocab = jsonDecode(files[1]) as Map<String, dynamic>;
-    final manifest = jsonDecode(files[2]) as Map<String, dynamic>;
+    final vocab = dictionary.lessons;
+    final manifest = jsonDecode(files[1]) as Map<String, dynamic>;
     final audioNames = (manifest['entries'] as List)
         .map((item) => item['filename'] as String)
         .toSet();
@@ -80,8 +96,8 @@ class LearningActivityCatalog {
     for (final entry in vocab.entries) {
       if (entry.key == 'extra') continue;
       final seen = <String>{};
-      for (final item in entry.value as List) {
-        final term = item['term'] as String;
+      for (final item in entry.value) {
+        final term = item['term']!;
         final key = OptionAudioService.normalizeOptionText(term);
         if (!seen.add(key) || !audioNames.contains('$key.wav')) continue;
         activities.add(
@@ -97,14 +113,35 @@ class LearningActivityCatalog {
         );
       }
     }
+    for (final file in files.skip(2)) {
+      for (final item
+          in (jsonDecode(file) as List).cast<Map<String, dynamic>>()) {
+        activities.add(
+          LearningActivity(
+            id: item['id'] as String,
+            sourceSlug: item['sourceSlug'] as String,
+            mode: PracticeMode.values.byName(item['mode'] as String),
+            prompt: item['prompt'] as String,
+            context: item['context'] as String?,
+            answers: List<String>.unmodifiable(item['answers'] as List),
+            choices: List<String>.unmodifiable(
+              item['choices'] as List? ?? const [],
+            ),
+            tiles: List<String>.unmodifiable(
+              item['tiles'] as List? ?? const [],
+            ),
+            hint: item['hint'] as String,
+            explanation: item['explanation'] as String,
+          ),
+        );
+      }
+    }
     return LearningActivityCatalog(
-      List.unmodifiable(activities),
+      activities,
       termsBySource: {
         for (final entry in vocab.entries)
           if (entry.key != 'extra')
-            entry.key: [
-              for (final item in entry.value as List) item['term'] as String,
-            ],
+            entry.key: [for (final item in entry.value) item['term']!],
       },
     );
   }
